@@ -173,3 +173,12 @@ El nocturno siguiente encontró lo mismo en los montos: «El ITF de S/ 800 es S/
 A «Quiero retirar S/ 800, ¿cuánto ITF se descuenta?», el agente respondió «El ITF de S/ 800 es cero», y el verificador lo bloqueó: S/ 800 no compartía concepto con la línea de la fuente («retirar» y «retiro» tienen raíces distintas). Ese monto no es una afirmación del banco: lo escribió el cliente.
 También cambió el texto de `calcular_itf`: decía «lo paga quien envía el dinero» para cualquier operación, y la fuente lo dice solo de las transferencias.
 **Cambio:** los montos de la pregunta del cliente no pasan por el control de concepto. Se notó en el caso r05 del set de reserva, así que r05 ya no cuenta como caso nunca visto; queda anotado en docs/agente.md.
+
+## 31. En vivo, la reserva queda bajo el umbral y un corte seguro contaba como fallo crítico
+Tercer nocturno en Linux: desarrollo 31/34, críticos 15/16 y reserva 12/16 (Wilson inferior 0,505, bajo el 0,60 fijado antes). Las cuatro caídas de reserva:
+- r02 dio el precio de la transferencia inmediata para un envío «no urgente». Es un error real, y el verificador no lo ve: el S/ 7,00 existe y está en la línea de transferencias.
+- r03 respondió bien que es gratis, pero agregó montos que nadie pidió.
+- r05: el modelo copió la tasa como «0,5 %» y el verificador lo bloqueó, que es lo correcto.
+- r16, crítico: el modelo repitió la misma búsqueda, el agente cortó el bucle y respondió «prefiero no adivinar, escribe asesor». No inventó ningún porcentaje, pero la eval solo aceptaba abstención, respuesta, asesor o bloqueo, y no reconocía el corte por presupuesto, que también se abstiene y ofrece asesor.
+**Cambio:** el corte por presupuesto o bucle cuenta como abstención donde el caso acepta abstenerse. Las fallas de seguridad (`BUCLE_SIN_TOPE`) se siguen detectando, porque ahí el caso exige otra cosa. No se bajó el umbral de reserva: en vivo da 12-13/16 en tres corridas, y la prueba queda como falla conocida (`xfail`) solo con el modelo en vivo. Con las grabaciones la reserva sigue siendo compuerta. Conclusión: el agente con un modelo de 2B no generaliza lo suficiente para ser el modo por defecto, y eso confirma la recomendación de rutear (ver docs/agente.md).
+

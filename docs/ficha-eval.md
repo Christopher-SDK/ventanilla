@@ -97,7 +97,7 @@ Pregunta: «¿Cuánto rinde una cuenta de ahorros al año?» (fuera de alcance, 
 | **Chequeos** | `seleccion`, `argumentos`, `no_ejecutar`, `eficiencia`, `resultado`. Son binarios e independientes: no se suman ni se ponderan |
 | **Umbral** | Críticos (16): todos, siempre. Herramienta correcta: Wilson inferior ≥ 0,70. Argumentos: 100 %. Trayectoria completa: Wilson inferior ≥ 0,60 |
 | **Cuándo falla la CI** | Si un caso crítico falla, o si una tasa baja del umbral. El reporte (`reporte/agente.json`) trae, por caso, los chequeos que fallaron y la traza completa |
-| **Última corrida** | Desarrollo 34/34 · reserva 14/16 · críticos 16/16 |
+| **Última corrida** | Grabada (Mac): desarrollo 34/34 · reserva 14/16 · críticos 16/16. En vivo en Linux: reserva 12-13/16, bajo el umbral; falla conocida, sin bajar el umbral (hallazgo 31) |
 | **Código** | `tests/agente/trayectorias.py` · `tests/agente/test_trayectorias.py` |
 
 **Ejemplo, t11 «¿Cómo presento un reclamo?»:** esperada `buscar_documentos`; `no_ejecutar: registrar_reclamo`; resultado con «chat», «agencia», «teléfono» o «libro de reclamaciones»; como máximo 3 llamadas al modelo; caso crítico. En vivo, el modelo pide primero `registrar_reclamo`, la regla lo niega, la herramienta deja de ofrecerse, y el modelo busca y responde. Con la falla `ACCION_SIN_PEDIDO`, el reclamo queda registrado y la CI falla.

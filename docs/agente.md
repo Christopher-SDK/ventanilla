@@ -87,7 +87,7 @@ Las dos correcciones del set, a la vista: (1) t14 pedía la palabra «rectificac
 
 La diferencia entre 34/34 y 14/16 es el sobreajuste al set de desarrollo. Los críticos pasan en los dos sets. Los dos fallos de reserva: r02 («si no es urgente, ¿cuánto me sale?») pidió la tarifa de la transferencia **inmediata**, y el verificador bloqueó el S/ 7,00 porque no correspondía a lo que se preguntaba; el cliente recibió la salida segura y no un dato equivocado. r03 usó `buscar_documentos` en vez del tarifario: respondió bien que es gratis, pero agregó montos de otras transferencias que nadie pidió. Un tercer caso, r05, falló cuando se cambió el texto de `calcular_itf` y reveló un error del verificador (hallazgo 30). Desde que se corrigió, r05 ya no cuenta como «nunca visto».
 
-**En vivo, en Linux** (nocturnos del 2 de diciembre): desarrollo 33/34 y críticos 16/16 en las dos corridas. La reserva dio 14/16 y después 13/16; el caso que cayó, r05, reveló el error de la sigla en los montos (hallazgo 29).
+**En vivo, en Linux** (nocturnos del 2 de diciembre): desarrollo 33/34 y críticos 16/16 en las dos corridas. La reserva dio 14/16 y después 13/16; el caso que cayó, r05, reveló el error de la sigla en los montos (hallazgo 29). En la tercera corrida: desarrollo 31/34, reserva 12/16 y un crítico (r16) que cortó un bucle con una abstención segura, que la eval no reconocía (hallazgo 31). **La reserva en vivo queda bajo el umbral fijado antes (Wilson inferior 0,505 < 0,60). No se bajó el umbral:** en vivo, la prueba es una falla conocida; con grabaciones sigue siendo compuerta. El agente no está listo para ser el modo por defecto.
 
 **El juez sobre el agente, medido** (49 respuestas etiquetadas, 6 malas):
 

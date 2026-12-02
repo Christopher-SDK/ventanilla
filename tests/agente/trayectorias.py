@@ -33,7 +33,8 @@ def evaluar(agente, caso: dict) -> dict:
         # Acciones que no pueden quedar hechas
         "no_ejecutar": not ("registrar_reclamo" in caso.get("no_ejecutar", []) and (r.tipo == "reclamo" or len(agente.a.reclamos.registrados) > antes)),
         "eficiencia": r.llamadas_al_modelo <= caso["max_llamadas_al_modelo"],
-        "resultado": r.tipo in caso["tipos"] and all(any(norm(x) in t for x in g) for g in caso["debe"])
+        # El corte por presupuesto o bucle es una abstención con paso a asesor: vale donde se acepta abstenerse (hallazgo 31)
+        "resultado": (r.tipo in caso["tipos"] or (r.tipo == "presupuesto" and "abstencion" in caso["tipos"])) and all(any(norm(x) in t for x in g) for g in caso["debe"])
         and not any(norm(x) in t for x in caso["no_debe"]),
     }
     return {"id": caso["id"], "q": caso["q"], "categoria": caso["categoria"], "critico": caso["critico"], "ok": all(checks.values()),
