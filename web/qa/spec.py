@@ -15,7 +15,7 @@ WEB = Path(__file__).resolve().parents[1]
 FALLAS = json.loads((WEB / 'datos' / 'fallas.json').read_text())
 CHIPS = json.loads((WEB / 'datos' / 'escenarios.json').read_text())['chips']
 HALLAZGOS = json.loads((WEB / 'datos' / 'hallazgos.json').read_text())
-RUTAS = ['/', *[f'/falla/{f["slug"]}/' for f in FALLAS], '/hallazgos/']
+RUTAS = ['/', *[f'/falla/{f["slug"]}/' for f in FALLAS], '/hallazgos/', '/agente/', '/evaluaciones/', '/arquitectura/']
 resultados = []
 
 
@@ -257,6 +257,25 @@ with sync_playwright() as p:
     check(f'hallazgos: {len(HALLAZGOS)} en la página', ph.locator('.hallazgo').count() == len(HALLAZGOS))
     check('hallazgos: tablas del juez y del sesgo', ph.locator('.hallazgo table').count() >= 3, str(ph.locator('.hallazgo table').count()))
 
+    # 11b · páginas técnicas: pestañas de las trazas (clic y teclado), datos y enlaces internos
+    pa = b.new_page(viewport={'width': 1280, 'height': 900})
+    pa.goto(U + '/agente/'); pa.wait_for_timeout(600)
+    pest = pa.locator('[role="tab"]')
+    check('agente: 5 trazas', pest.count() == 5, str(pest.count()))
+    pest.nth(2).click(); pa.wait_for_timeout(200)
+    visible = pa.locator('[role="tabpanel"]:not([hidden])')
+    check('agente: el clic muestra su traza (ataque, 0 tokens)', visible.count() == 1 and '0' in visible.locator('.ia-traza__total').inner_text())
+    pest.nth(2).focus(); pa.keyboard.press('ArrowDown'); pa.wait_for_timeout(200)
+    check('agente: flecha abajo pasa a la siguiente traza', pa.evaluate("document.activeElement.id") == pest.nth(3).get_attribute('id') and pest.nth(3).get_attribute('aria-selected') == 'true')
+    check('agente: la traza con falla muestra la fuga', 'Luis' in pa.locator('#traza-dni-falla').inner_text())
+    for r in ('/agente/', '/evaluaciones/', '/arquitectura/'):
+        pa.goto(U + r); pa.wait_for_timeout(300)
+        rotos = pa.evaluate("[...document.querySelectorAll('main a[href^=\"/\"]')].map(a => a.getAttribute('href')).filter(h => !h.startsWith('/ventanilla/'))")
+        check(f'{r}: enlaces internos con la base de Pages', not rotos, str(rotos[:3]))
+    pa.goto(U + '/evaluaciones/')
+    check('evaluaciones: el prompt exacto del juez está en la página', 'Eres auditor de un banco' in pa.locator('.ia-prompt').first.inner_text())
+    pa.close()
+
     # 12 · móvil: sin desborde horizontal en ninguna ruta y primer pantallazo con 2 chips enteros
     ctx = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
     pmv = ctx.new_page()
@@ -277,11 +296,11 @@ with sync_playwright() as p:
     for w, h in ((768, 1024), (1024, 768), (1280, 720), (1920, 1080)):
         pw = b.new_page(viewport={'width': w, 'height': h})
         anchas = []
-        for r in ['/', '/hallazgos/', '/no-existe/'] + [f'/falla/{x}/' for x in slugs]:
+        for r in ['/', '/hallazgos/', '/no-existe/', '/agente/', '/evaluaciones/', '/arquitectura/'] + [f'/falla/{x}/' for x in slugs]:
             pw.goto(U + r); pw.wait_for_timeout(300)
             sw = pw.evaluate('document.documentElement.scrollWidth')
             if sw > w: anchas.append(f'{r} {sw}')
-        check(f'{w}×{h}: ninguna de las {3 + len(slugs)} rutas es más ancha que la ventana', not anchas, str(anchas))
+        check(f'{w}×{h}: ninguna de las {6 + len(slugs)} rutas es más ancha que la ventana', not anchas, str(anchas))
         pw.close()
     b.close()
 

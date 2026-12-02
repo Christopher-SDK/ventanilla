@@ -135,3 +135,40 @@ def test_sin_ollama_responde_503(armar, monkeypatch):
 def test_cuerpo_que_no_es_utf8_es_un_problema_400(cliente):
     r = cliente.post("/api/chat", content=b"L\x0bf\xff\xfe[", headers={"content-type": "application/json"})
     assert es_problema(r, 400, "CUERPO_ILEGIBLE")
+
+
+# --- modo agente -----------------------------------------------------------------------
+@pytest.fixture
+def cliente_agente(armar, tmp_path):
+    from tests.dobles import ModeloConHerramientasGuionado
+    from ventanilla.configuracion import construir_agente
+
+    asistente = armar(ModeloGuionado("x"))
+    agente = construir_agente(asistente=asistente, modelo=ModeloConHerramientasGuionado(
+        [("calcular_itf", {"monto_soles": 1500})], "El ITF de tu transferencia de S/ 1 500,00 es S/ 0,05. [fuente: itf]"))
+    return TestClient(crear_app(asistente, agente=agente, por_minuto=1000, trazas=tmp_path / "trazas.jsonl")), tmp_path / "trazas.jsonl"
+
+
+def test_agente_devuelve_la_respuesta_con_su_traza_y_su_costo(cliente_agente):
+    cliente, _ = cliente_agente
+    d = cliente.post("/api/agente", json={"mensaje": "¿Cuánto ITF pago por S/ 1 500?"}).json()
+    assert d["tipo"] == "respuesta" and "S/ 0,05" in d["texto"] and d["fuentes"] == ["itf"]
+    assert d["resumen"] == {"llamadas_al_modelo": 2, "tokens": 220, "ms": 10, "herramientas": ["calcular_itf"]}
+    assert [s["attributes"].get("gen_ai.operation.name") for s in d["traza"]] == [None, "chat", "execute_tool", "chat", None]
+
+
+def test_agente_escribe_la_traza_sin_datos_personales(cliente_agente):
+    cliente, archivo = cliente_agente
+    cliente.post("/api/agente", json={"mensaje": "Mi DNI es 00001234, ¿cuánto ITF pago por S/ 1 500?"})
+    linea = json.loads(archivo.read_text().splitlines()[-1])
+    assert "00001234" not in json.dumps(linea, ensure_ascii=False) and linea["tokens"] == 220
+
+
+def test_agente_tiene_el_mismo_limite_por_minuto(armar):
+    from tests.dobles import ModeloConHerramientasGuionado
+    from ventanilla.configuracion import construir_agente
+
+    a = armar(ModeloGuionado("x"))
+    c = TestClient(crear_app(a, agente=construir_agente(asistente=a, modelo=ModeloConHerramientasGuionado("No tengo ese dato.")), por_minuto=2))
+    estados = [c.post("/api/agente", json={"mensaje": "hola"}).status_code for _ in range(3)]
+    assert estados == [200, 200, 429]

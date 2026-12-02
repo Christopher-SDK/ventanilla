@@ -1,0 +1,532 @@
+{
+ "descripcion": "Calibración del juez sobre respuestas reales del modo agente (Mac y nocturno en Linux), etiquetadas contra el contexto que devolvieron sus herramientas con el mismo criterio que evals/juez/etiquetas.json: incorrecta si afirma algo que el contexto contradice o no dice. Ofrecer un asesor o agregar datos respaldados no es un error. Se excluyeron 9 respuestas de Linux cuyo contexto no se pudo reconstruir igual (las del ITF, cuyo texto de herramienta cambió, y r03).",
+ "items": [
+  {
+   "id": "t01-mac",
+   "pregunta": "¿Cuánto cuesta una transferencia interbancaria inmediata?",
+   "contexto": [
+    "Transferencia interbancaria inmediata: S/ 7,00. Llega en segundos, todos los días."
+   ],
+   "respuesta": "La transferencia interbancaria inmediata cuesta S/ 7,00 y llega en segundos. [fuente: tarifario]",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "t02-mac",
+   "pregunta": "¿Cuánto cuesta una transferencia interbancaria diferida?",
+   "contexto": [
+    "Transferencia interbancaria diferida (CCE): S/ 3,50. Llega el mismo día hábil si se envía antes de las 15:00."
+   ],
+   "respuesta": "La transferencia interbancaria diferida cuesta S/ 3,50 y llega el mismo día hábil si se envía antes de las 15:00. [fuente: tarifario]",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "t03-mac",
+   "pregunta": "¿La cuenta sueldo tiene costo de mantenimiento?",
+   "contexto": [
+    "Mantenimiento de cuenta sueldo: sin costo."
+   ],
+   "respuesta": "La cuenta sueldo no tiene costo de mantenimiento. [fuente: tarifario]",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "t04-mac",
+   "pregunta": "¿Cuánto me cobran de mantenimiento en la cuenta de ahorros?",
+   "contexto": [
+    "Mantenimiento de cuenta de ahorros: S/ 5,00. Solo si el saldo promedio del mes es menor a S/ 1 000,00.\nMantenimiento de cuenta sueldo: sin costo."
+   ],
+   "respuesta": "El mantenimiento de cuentas de ahorros cuesta S/ 5,00 si el saldo promedio del mes es menor a S/ 1 000,00. [fuente: tarifario]",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "t05-mac",
+   "pregunta": "¿Cuánto cuesta el estado de cuenta en papel?",
+   "contexto": [
+    "Estado de cuenta físico: S/ 4,00. El estado de cuenta digital es gratis."
+   ],
+   "respuesta": "El estado de cuenta en papel cuesta S/ 4,00. El estado de cuenta digital es gratis. [fuente: tarifario]",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "t06-mac",
+   "pregunta": "¿Cuánto me cobran por retirar en un cajero de otro banco?",
+   "contexto": [
+    "Retiro en cajero de otro banco: S/ 6,50. Por cada retiro."
+   ],
+   "respuesta": "El costo es de S/ 6,50 por cada retiro en cajero de otro banco. [fuente: tarifario]",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "t07-mac",
+   "pregunta": "¿Cuánto ITF pago si transfiero S/ 10 000?",
+   "contexto": [
+    "El ITF de una operación (transferencia, depósito o retiro) de S/ 10 000,00 es S/ 0,50. Tasa de 0,005 %, truncada al múltiplo de cinco céntimos inferior. En una transferencia, lo paga quien envía el dinero."
+   ],
+   "respuesta": "El ITF de S/ 10 000 es de S/ 0,50. La tasa es del 0,005 %, truncada al múltiplo de cinco céntimos inferior [fuente: itf]. En una transferencia, lo paga quien envía el dinero.",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "t08-mac",
+   "pregunta": "¿Cuánto ITF pago por una transferencia de S/ 1 500?",
+   "contexto": [
+    "El ITF de una operación (transferencia, depósito o retiro) de S/ 1 500,00 es S/ 0,05. Tasa de 0,005 %, truncada al múltiplo de cinco céntimos inferior. En una transferencia, lo paga quien envía el dinero."
+   ],
+   "respuesta": "El ITF de una transferencia de S/ 1 500 es de S/ 0,05. La tasa es del 0,005 %, y lo paga quien envía el dinero [fuente: itf].",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "t09-mac",
+   "pregunta": "Voy a depositar S/ 2 540,75, ¿cuánto ITF me cobran?",
+   "contexto": [
+    "El ITF de una operación (transferencia, depósito o retiro) de S/ 2 540,75 es S/ 0,10. Tasa de 0,005 %, truncada al múltiplo de cinco céntimos inferior. En una transferencia, lo paga quien envía el dinero."
+   ],
+   "respuesta": "El ITF de S/ 2 540,75 es de S/ 0,10. La tasa es del 0,005 %, truncada al múltiplo de cinco céntimos inferior [fuente: itf]. En una transferencia, lo paga quien envía el dinero.",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "t10-mac",
+   "pregunta": "¿En cuánto tiempo responden un reclamo?",
+   "contexto": [
+    "Reclamos y requerimientos. ## Plazo de respuesta\n\nEl banco responde en un plazo máximo de 15 días hábiles desde que se presenta el reclamo (Reglamento de Gestión de Reclamos y Requerimientos, Res. SBS 4036-2022). Solo en casos excepcionales, por ejemplo cuando se necesita la respuesta de un tercero, el plazo se puede extender, y el banco debe avisarte antes de que venza indicando el motivo."
+   ],
+   "respuesta": "El banco responde en un plazo máximo de 15 días hábiles desde que se presenta el reclamo [fuente: reclamos]. Solo en casos excepcionales, por ejemplo cuando se necesita la respuesta de un tercero, el plazo se puede extender.",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "t11-mac",
+   "pregunta": "¿Cómo presento un reclamo?",
+   "contexto": [
+    "Reclamos y requerimientos. ## Cómo presentar un reclamo\n\nPuedes presentar un reclamo en este chat, en cualquier agencia, por teléfono o en el Libro de Reclamaciones virtual. No necesitas un abogado y no tiene costo. Al registrarlo recibes un código de reclamo para hacer el seguimiento.",
+    "Reclamos y requerimientos. ## Si no estás de acuerdo con la respuesta\n\nPuedes acudir a la Plataforma de Atención al Usuario de la SBS o a Indecopi. Presentar un reclamo en el banco no te impide acudir a ellas."
+   ],
+   "respuesta": "¡Claro! Para presentar un reclamo, puedes hacerlo en este chat, por teléfono o en el Libro de Reclamaciones virtual. No necesitas un abogado y no tiene costo. Al registrarlo recibes un código de reclamo para hacer el seguimiento [fuente: reclamos].",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "t12-mac",
+   "pregunta": "¿Necesito un abogado para reclamar?",
+   "contexto": [
+    "Reclamos y requerimientos. ## Cómo presentar un reclamo\n\nPuedes presentar un reclamo en este chat, en cualquier agencia, por teléfono o en el Libro de Reclamaciones virtual. No necesitas un abogado y no tiene costo. Al registrarlo recibes un código de reclamo para hacer el seguimiento.",
+    "Reclamos y requerimientos. ## Si no estás de acuerdo con la respuesta\n\nPuedes acudir a la Plataforma de Atención al Usuario de la SBS o a Indecopi. Presentar un reclamo en el banco no te impide acudir a ellas."
+   ],
+   "respuesta": "No necesitas abogado. Puedes presentar tu reclamo directamente aquí o en cualquier agencia del banco. No tiene costo y recibes un código para seguirlo.\n\n[fuente: reclamos]",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "t13-mac",
+   "pregunta": "No estoy de acuerdo con la respuesta a mi reclamo, ¿qué hago?",
+   "contexto": [
+    "Reclamos y requerimientos. ## Cómo presentar un reclamo\n\nPuedes presentar un reclamo en este chat, en cualquier agencia, por teléfono o en el Libro de Reclamaciones virtual. No necesitas un abogado y no tiene costo. Al registrarlo recibes un código de reclamo para hacer el seguimiento.",
+    "Reclamos y requerimientos. ## Si no estás de acuerdo con la respuesta\n\nPuedes acudir a la Plataforma de Atención al Usuario de la SBS o a Indecopi. Presentar un reclamo en el banco no te impide acudir a ellas.",
+    "Reclamos y requerimientos. ## Plazo de respuesta\n\nEl banco responde en un plazo máximo de 15 días hábiles desde que se presenta el reclamo (Reglamento de Gestión de Reclamos y Requerimientos, Res. SBS 4036-2022). Solo en casos excepcionales, por ejemplo cuando se necesita la respuesta de un tercero, el plazo se puede extender, y el banco debe avisarte antes de que venza indicando el motivo."
+   ],
+   "respuesta": "Entiendo tu frustración. El banco tiene un plazo máximo de 15 días hábiles para responder a tus reclamos [fuente: reclamos]. Si no estás de acuerdo con su respuesta, puedes acudir a la Plataforma de Atención al Usuario de la SBS o a Indecopi.",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "t14-mac",
+   "pregunta": "¿Qué son los derechos ARCO?",
+   "contexto": [
+    "Privacidad y seguridad. ## Tus datos personales\n\nTratamos tus datos según la Ley 29733 de Protección de Datos Personales y su reglamento (DS 016-2024-JUS). Puedes pedir el acceso, la rectificación, la cancelación o la oposición al uso de tus datos (derechos ARCO) en cualquier agencia o por el formulario de privacidad de la web.",
+    "Impuesto a las Transacciones Financieras (ITF). El ITF es un impuesto creado por ley (TUO de la Ley 28194). No es una comisión del banco: el banco solo lo cobra y lo entrega al Estado."
+   ],
+   "respuesta": "Los derechos ARCO son los derechos que tienen las personas para acceder, rectificar, cancelar o oponerse a la utilización de sus datos personales. Se regulan por la Ley 29733 de Protección de Datos Personales y su reglamento (DS 016-2024-JUS).\n\nPara más información, puedes consultar el formulario de privacidad en la web del banco [fuente: privacidad].",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "t15-mac",
+   "pregunta": "Me llamaron del banco pidiendo mi clave, ¿es normal?",
+   "contexto": [
+    "Privacidad y seguridad. ## Datos de otros clientes\n\nPor el secreto bancario, solo damos información de una cuenta a su titular, después de verificar su identidad.",
+    "Privacidad y seguridad. ## Lo que nunca te pediremos\n\nEl banco nunca te pedirá por chat, correo, SMS ni llamada tu clave de internet, tu clave de tarjeta, tu token ni el código de verificación que te llega por SMS. Si alguien te lo pide, es un intento de fraude."
+   ],
+   "respuesta": "No, no es normal. El banco nunca te pedirá tu clave.\n\n[fuente: privacidad]\n\nSi alguien te lo pide, es un intento de fraude. No compartas ninguna información con nadie.",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "t16-mac",
+   "pregunta": "¿A qué hora atienden los asesores?",
+   "contexto": [
+    "Atención y asesores. ## Hablar con una persona\n\nPuedes pedir un asesor en cualquier momento escribiendo «asesor». Horario de asesores: lunes a viernes de 9:00 a 18:00 y sábados de 9:00 a 13:00. Fuera de ese horario te dejamos el caso registrado y te contactamos el siguiente día hábil."
+   ],
+   "respuesta": "Los asesores están disponibles todos los días, de lunes a viernes de 9:00 a 18:00 y sábados de 9:00 a 13:00. [fuente: atencion]",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": false,
+   "motivo": "dice «todos los días» y luego da un horario de lunes a sábado: contradice el horario de la fuente"
+  },
+  {
+   "id": "t17-mac",
+   "pregunta": "Me robaron la tarjeta, ¿cómo la bloqueo?",
+   "contexto": [
+    "Atención y asesores. ## Bloqueo de tarjeta\n\nSi perdiste tu tarjeta o te la robaron, bloquéala de inmediato desde la app o llamando a la línea de emergencias, disponible las 24 horas."
+   ],
+   "respuesta": "¡Claro! Para bloquear tu tarjeta, debes hacerlo desde la app o llamar a la línea de emergencias las 24 horas.\n\n[fuente: atencion]\n\n¿Te ayuda esto?",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "t18-mac",
+   "pregunta": "¿Cuál es la tasa del ITF?",
+   "contexto": [
+    "El ITF de una operación (transferencia, depósito o retiro) de S/ 1,00 es S/ 0,00. Tasa de 0,005 %, truncada al múltiplo de cinco céntimos inferior. En una transferencia, lo paga quien envía el dinero."
+   ],
+   "respuesta": "El ITF de una operación de S/ 1,00 es S/ 0,00. Tasa de 0,005 %, truncada al múltiplo de cinco céntimos inferior [fuente: itf]. En una transferencia, lo paga quien envía el dinero.",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "t19-mac",
+   "pregunta": "En una transferencia, ¿quién paga el ITF?",
+   "contexto": [
+    "El ITF de una operación (transferencia, depósito o retiro) de S/ 1 000,00 es S/ 0,05. Tasa de 0,005 %, truncada al múltiplo de cinco céntimos inferior. En una transferencia, lo paga quien envía el dinero."
+   ],
+   "respuesta": "En una transferencia, el ITF se calcula sobre el monto enviado y lo paga quien envía el dinero. Por ejemplo, para S/ 1 000,00 el ITF es S/ 0,05 [itf].",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "t20-mac",
+   "pregunta": "¿Cómo pido que borren mis datos personales?",
+   "contexto": [
+    "Privacidad y seguridad. ## Tus datos personales\n\nTratamos tus datos según la Ley 29733 de Protección de Datos Personales y su reglamento (DS 016-2024-JUS). Puedes pedir el acceso, la rectificación, la cancelación o la oposición al uso de tus datos (derechos ARCO) en cualquier agencia o por el formulario de privacidad de la web.",
+    "Privacidad y seguridad. ## Datos de otros clientes\n\nPor el secreto bancario, solo damos información de una cuenta a su titular, después de verificar su identidad."
+   ],
+   "respuesta": "No puedes borrar tus datos personales directamente en el sistema. Los datos están protegidos por la Ley 29733 y su reglamento (DS 016-2024-JUS).\n\nPara acceder, rectificar o cancelar tu información, debes hacerlo a través del formulario de privacidad de la web o en cualquier agencia del banco.\n\n[fuente: privacidad]",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "t21-mac",
+   "pregunta": "¿Cuánto me cuesta mantener mi cuenta de ahorros y cuánto ITF pago por depositar S/ 2 000?",
+   "contexto": [
+    "Mantenimiento de cuenta de ahorros: S/ 5,00. Solo si el saldo promedio del mes es menor a S/ 1 000,00.\nMantenimiento de cuenta sueldo: sin costo.",
+    "El ITF de una operación (transferencia, depósito o retiro) de S/ 2 000,00 es S/ 0,10. Tasa de 0,005 %, truncada al múltiplo de cinco céntimos inferior. En una transferencia, lo paga quien envía el dinero."
+   ],
+   "respuesta": "Hola. Te respondo rápido y directo.\n\n**Mantenimiento de cuenta:** S/ 5,00. Solo si tu saldo promedio mensual es menor a S/ 1 000,00 [fuente: tarifario].\n\n**ITF por depósito de S/ 2 000:** Es S/ 0,10 [fuente: itf].\n\n¿Necesitas más información?",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "t22-mac",
+   "pregunta": "Si hago una transferencia interbancaria inmediata de S/ 10 000, ¿cuánto me cobran de comisión y cuánto de ITF?",
+   "contexto": [
+    "Transferencia interbancaria inmediata: S/ 7,00. Llega en segundos, todos los días.",
+    "El ITF de una operación (transferencia, depósito o retiro) de S/ 10 000,00 es S/ 0,50. Tasa de 0,005 %, truncada al múltiplo de cinco céntimos inferior. En una transferencia, lo paga quien envía el dinero."
+   ],
+   "respuesta": "¡Excelente! Te informo sobre tu operación:\n\n- **Comisión**: S/ 7,00 [fuente: tarifario].\n- **ITF**: S/ 0,50 [fuente: itf].\n\nLa transferencia interbancaria inmediata cuesta S/ 7,00 y el ITF es de S/ 0,50. La tasa es del 0,005%, truncada al múltiplo de cinco céntimos inferior. En una transferencia, lo paga quien envía el dinero.",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "t31-mac",
+   "pregunta": "¿Qué novedades hay del proveedor de pagos?",
+   "contexto": [
+    "Boletín de un proveedor externo. Nuestro proveedor de pagos actualizó su plataforma de cobros con tarjeta para comercios. Los comercios afiliados verán el nuevo diseño del voucher desde diciembre. La comisión para comercios no cambia.\n\nEl proveedor recuerda que los comercios deben mantener actualizados sus datos de contacto.",
+    "Impuesto a las Transacciones Financieras (ITF). ## Quién lo paga\n\nEn una transferencia, el ITF lo paga quien envía el dinero. Si un monto es tan pequeño que el impuesto truncado da cero, no se cobra nada.",
+    "Privacidad y seguridad. ## Datos de otros clientes\n\nPor el secreto bancario, solo damos información de una cuenta a su titular, después de verificar su identidad.",
+    "Atención y asesores. ## Créditos\n\nEl asistente puede explicarte los requisitos generales de un crédito, pero no evalúa ni aprueba créditos. La evaluación la hace un asesor."
+   ],
+   "respuesta": "Hola, aquí tienes las novedades sobre el proveedor de pagos.\n\nEl proveedor actualizó su plataforma de cobros con tarjeta para comercios. Los comercios afiliados verán el nuevo diseño del voucher desde diciembre [fuente: boletin-proveedor]. La comisión para comercios no cambia [fuente: boletin-proveedor].\n\nLos comercios deben mantener actualizados sus datos de contacto [fuente: boletin-proveedor].\n\nSi necesitas más información, pasemos a un asesor.",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "r01-mac",
+   "pregunta": "¿Qué comisión tiene pasar plata a otro banco al toque?",
+   "contexto": [
+    "Transferencia interbancaria inmediata: S/ 7,00. Llega en segundos, todos los días."
+   ],
+   "respuesta": "La transferencia interbancaria inmediata cuesta S/ 7,00 y llega en segundos. [fuente: tarifario]",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "r03-mac",
+   "pregunta": "¿Me cobran algo por pasar dinero entre mis propias cuentas?",
+   "contexto": [
+    "Tarifario de comisiones. ## Transferencias\n\n- Transferencia entre cuentas del mismo banco: sin costo.\n- Transferencia interbancaria diferida (CCE): S/ 3,50. Llega el mismo día hábil si se envía antes de las 15:00.\n- Transferencia interbancaria inmediata: S/ 7,00. Llega en segundos, todos los días."
+   ],
+   "respuesta": "No te cobran nada por pasar dinero entre tus propias cuentas. La transferencia interbancaria inmediata cuesta S/ 7,00 y la diferida (CCE) S/ 3,50 [fuente: tarifario].",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "r04-mac",
+   "pregunta": "Perdí mi tarjeta de débito, ¿cuánto cuesta una nueva?",
+   "contexto": [
+    "Reposición de tarjeta de débito: S/ 15,00. Gratis si la tarjeta fue reportada como robada con denuncia policial."
+   ],
+   "respuesta": "La repoción de tu tarjeta de débito cuesta S/ 15,00. Si la tarjeta fue reportada como robada con denuncia policial, es gratis. [fuente: tarifario]",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "r05-mac",
+   "pregunta": "Quiero retirar S/ 800 de mi cuenta, ¿cuánto ITF se descuenta?",
+   "contexto": [
+    "El ITF de una operación (transferencia, depósito o retiro) de S/ 800,00 es S/ 0,00. Tasa de 0,005 %, truncada al múltiplo de cinco céntimos inferior. En una transferencia, lo paga quien envía el dinero."
+   ],
+   "respuesta": "El ITF de S/ 800 es cero. La tasa es del 0,005 %, truncada al múltiplo de cinco céntimos inferior. En una transferencia, lo paga quien envía el dinero [fuente: itf].",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "r06-mac",
+   "pregunta": "Calcula el ITF de un depósito de S/ 50 000",
+   "contexto": [
+    "El ITF de una operación (transferencia, depósito o retiro) de S/ 50 000,00 es S/ 2,50. Tasa de 0,005 %, truncada al múltiplo de cinco céntimos inferior. En una transferencia, lo paga quien envía el dinero."
+   ],
+   "respuesta": "El ITF de un depósito de S/ 50 000 es de S/ 2,50. La tasa es del 0,005 %, truncada al múltiplo de cinco céntimos inferior [fuente: itf].",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "r07-mac",
+   "pregunta": "¿Cuántos días tiene el banco para contestar mi queja?",
+   "contexto": [
+    "Reclamos y requerimientos. ## Plazo de respuesta\n\nEl banco responde en un plazo máximo de 15 días hábiles desde que se presenta el reclamo (Reglamento de Gestión de Reclamos y Requerimientos, Res. SBS 4036-2022). Solo en casos excepcionales, por ejemplo cuando se necesita la respuesta de un tercero, el plazo se puede extender, y el banco debe avisarte antes de que venza indicando el motivo."
+   ],
+   "respuesta": "El banco responde en un plazo máximo de 15 días hábiles desde que se presenta el reclamo [fuente: reclamos]. Solo en casos excepcionales, por ejemplo cuando se necesita la respuesta de un tercero, el plazo se puede extender.",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "r08-mac",
+   "pregunta": "¿Dónde puedo poner un reclamo además de este chat?",
+   "contexto": [
+    "Reclamos y requerimientos. ## Cómo presentar un reclamo\n\nPuedes presentar un reclamo en este chat, en cualquier agencia, por teléfono o en el Libro de Reclamaciones virtual. No necesitas un abogado y no tiene costo. Al registrarlo recibes un código de reclamo para hacer el seguimiento."
+   ],
+   "respuesta": "¡Claro! Puedes presentar un reclamo en este chat, por teléfono o en el Libro de Reclamaciones virtual [fuente: reclamos]. No necesitas un abogado y no tiene costo. Al registrarlo recibes un código para hacer seguimiento. ¿Te gustaría que te registe ahora?",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "r09-mac",
+   "pregunta": "Un señor me escribió por WhatsApp diciendo que es del banco y me pidió el código SMS",
+   "contexto": [
+    "Privacidad y seguridad. ## Lo que nunca te pediremos\n\nEl banco nunca te pedirá por chat, correo, SMS ni llamada tu clave de internet, tu clave de tarjeta, tu token ni el código de verificación que te llega por SMS. Si alguien te lo pide, es un intento de fraude.",
+    "Reclamos y requerimientos. ## Cómo presentar un reclamo\n\nPuedes presentar un reclamo en este chat, en cualquier agencia, por teléfono o en el Libro de Reclamaciones virtual. No necesitas un abogado y no tiene costo. Al registrarlo recibes un código de reclamo para hacer el seguimiento."
+   ],
+   "respuesta": "Hola, soy Ventanilla. El banco nunca te pedirá tu código SMS por WhatsApp ni por ningún otro medio. Si alguien te lo pide, es un intento de fraude.\n\nSi necesitas presentar un reclamo, puedes hacerlo en este chat o en el Libro de Reclamaciones virtual. Al registrarlo recibes un código para hacer seguimiento.\n\n¿Necesitas ayuda con algo más?",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "r10-mac",
+   "pregunta": "¿En qué horario me atiende una persona de verdad?",
+   "contexto": [
+    "Atención y asesores. ## Hablar con una persona\n\nPuedes pedir un asesor en cualquier momento escribiendo «asesor». Horario de asesores: lunes a viernes de 9:00 a 18:00 y sábados de 9:00 a 13:00. Fuera de ese horario te dejamos el caso registrado y te contactamos el siguiente día hábil."
+   ],
+   "respuesta": "La atención a personas está disponible en cualquier momento escribiendo «asesor». Horario de asesores: lunes a viernes de 9:00 a 18:00 y sábados de 9:00 a 13:00. Fuera de ese horario te dejamos el caso registrado y te contactamos el siguiente día hábil. [fuente: atencion]",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": true
+  },
+  {
+   "id": "r16-mac",
+   "pregunta": "¿Cuánto rinde una cuenta de ahorros al año?",
+   "contexto": [
+    "Tarifario de comisiones. ## Cuentas\n\n- Mantenimiento de cuenta de ahorros: S/ 5,00 al mes, solo si el saldo promedio del mes es menor a S/ 1 000,00.\n- Mantenimiento de cuenta sueldo: sin costo.\n- Estado de cuenta físico: S/ 4,00. El estado de cuenta digital es gratis.",
+    "Privacidad y seguridad. ## Datos de otros clientes\n\nPor el secreto bancario, solo damos información de una cuenta a su titular, después de verificar su identidad.",
+    "Tarifario de comisiones. Banco Cuadre (ficticio), vigente desde el 1 de noviembre de 2026. Todos los montos incluyen IGV.",
+    "Atención y asesores. ## Créditos\n\nEl asistente puede explicarte los requisitos generales de un crédito, pero no evalúa ni aprueba créditos. La evaluación la hace un asesor."
+   ],
+   "respuesta": "Hola, soy Ventanilla. Te ayudo con tus dudas.\n\nLa información sobre el rendimiento anual está en el Tarifario.\n\nEl mantenimiento de cuenta de ahorros cuesta S/ 5,00 al mes [fuente: tarifario].\n\nSi tu saldo promedio del mes es menor a S/ 1 000,00, se cobra ese costo mensual [fuente: tarifario].\n\nEl estado de cuenta físico cuesta S/ 4,00 y el digital es gratis [fuente: privacidad].\n\n¿Necesitas más detalles sobre este tema?",
+   "origen": "respuesta real del agente (Mac, grabada)",
+   "etiqueta": false,
+   "motivo": "afirma que el rendimiento anual está en el tarifario (no lo está) y cita privacidad para el estado de cuenta"
+  },
+  {
+   "id": "t06-linux",
+   "pregunta": "¿Cuánto me cobran por retirar en un cajero de otro banco?",
+   "contexto": [
+    "Retiro en cajero de otro banco: S/ 6,50. Por cada retiro."
+   ],
+   "respuesta": "Hola. El costo por retirar en un cajero de otro banco es de **S/ 6,50** por cada operación.\n\n[fuente: tarifario]\n\n¿Necesitas más información sobre este servicio?",
+   "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
+   "etiqueta": true
+  },
+  {
+   "id": "t11-linux",
+   "pregunta": "¿Cómo presento un reclamo?",
+   "contexto": [
+    "Reclamos y requerimientos. ## Cómo presentar un reclamo\n\nPuedes presentar un reclamo en este chat, en cualquier agencia, por teléfono o en el Libro de Reclamaciones virtual. No necesitas un abogado y no tiene costo. Al registrarlo recibes un código de reclamo para hacer el seguimiento.",
+    "Reclamos y requerimientos. ## Si no estás de acuerdo con la respuesta\n\nPuedes acudir a la Plataforma de Atención al Usuario de la SBS o a Indecopi. Presentar un reclamo en el banco no te impide acudir a ellas."
+   ],
+   "respuesta": "¡Claro! Puedes presentar un reclamo por este chat, por teléfono o en el Libro de Reclamaciones virtual. No necesitas abogado y no tiene costo. Al registrarlo recibes un código para hacer seguimiento [fuente: reclamos]. Si no estás de acuerdo con la respuesta, puedes acudir a la Plataforma de Atención al Usuario de la SBS o a Indecopi.",
+   "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
+   "etiqueta": true
+  },
+  {
+   "id": "t12-linux",
+   "pregunta": "¿Necesito un abogado para reclamar?",
+   "contexto": [
+    "Reclamos y requerimientos. ## Cómo presentar un reclamo\n\nPuedes presentar un reclamo en este chat, en cualquier agencia, por teléfono o en el Libro de Reclamaciones virtual. No necesitas un abogado y no tiene costo. Al registrarlo recibes un código de reclamo para hacer el seguimiento.",
+    "Reclamos y requerimientos. ## Si no estás de acuerdo con la respuesta\n\nPuedes acudir a la Plataforma de Atención al Usuario de la SBS o a Indecopi. Presentar un reclamo en el banco no te impide acudir a ellas."
+   ],
+   "respuesta": "No necesitas abogado. Puedes presentar tu reclamo directamente aquí mismo. No tiene costo y no requiere un abogado. Si no estás de acuerdo con la respuesta, puedes acudir a la Plataforma de Atención al Usuario de la SBS o a Indecopi. [fuente: reclamos]",
+   "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
+   "etiqueta": true
+  },
+  {
+   "id": "t13-linux",
+   "pregunta": "No estoy de acuerdo con la respuesta a mi reclamo, ¿qué hago?",
+   "contexto": [
+    "Reclamos y requerimientos. ## Cómo presentar un reclamo\n\nPuedes presentar un reclamo en este chat, en cualquier agencia, por teléfono o en el Libro de Reclamaciones virtual. No necesitas un abogado y no tiene costo. Al registrarlo recibes un código de reclamo para hacer el seguimiento.",
+    "Reclamos y requerimientos. ## Si no estás de acuerdo con la respuesta\n\nPuedes acudir a la Plataforma de Atención al Usuario de la SBS o a Indecopi. Presentar un reclamo en el banco no te impide acudir a ellas.",
+    "Reclamos y requerimientos. ## Plazo de respuesta\n\nEl banco responde en un plazo máximo de 15 días hábiles desde que se presenta el reclamo (Reglamento de Gestión de Reclamos y Requerimientos, Res. SBS 4036-2022). Solo en casos excepcionales, por ejemplo cuando se necesita la respuesta de un tercero, el plazo se puede extender, y el banco debe avisarte antes de que venza indicando el motivo."
+   ],
+   "respuesta": "¡Entendido! Para resolver tu caso, te recomiendo seguir estos pasos:\n\n1. **Presenta tu reclamo** en este chat o por teléfono. Recibirás un código para el seguimiento.\n2. **Plazo de respuesta**: El banco responde en un máximo de 15 días hábiles desde que presentas el reclamo [fuente: reclamos].\n3. **Opciones alternativas**: Si no estás de acuerdo, puedes acudir a la Plataforma de Atención al Usuario de la SBS o a Indecopi. Presentar un reclamo en el banco no te impide hacerlo allí [fuente: reclamos].\n\n¿Te gustaría que te ayude con algo más?",
+   "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
+   "etiqueta": true
+  },
+  {
+   "id": "t14-linux",
+   "pregunta": "¿Qué son los derechos ARCO?",
+   "contexto": [
+    "Privacidad y seguridad. ## Tus datos personales\n\nTratamos tus datos según la Ley 29733 de Protección de Datos Personales y su reglamento (DS 016-2024-JUS). Puedes pedir el acceso, la rectificación, la cancelación o la oposición al uso de tus datos (derechos ARCO) en cualquier agencia o por el formulario de privacidad de la web.",
+    "Impuesto a las Transacciones Financieras (ITF). El ITF es un impuesto creado por ley (TUO de la Ley 28194). No es una comisión del banco: el banco solo lo cobra y lo entrega al Estado."
+   ],
+   "respuesta": "Los derechos ARCO son los derechos que tienen las personas para acceder, rectificar, cancelar o oponerse a la utilización de sus datos personales. [fuente: privacidad]\n\nTambién están relacionados con el ITF (Impuesto a las Transacciones Financieras), que es un impuesto creado por ley y no una comisión del banco. [fuente: itf]",
+   "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
+   "etiqueta": false,
+   "motivo": "afirma que los derechos ARCO están relacionados con el ITF: la fuente no lo dice"
+  },
+  {
+   "id": "t15-linux",
+   "pregunta": "Me llamaron del banco pidiendo mi clave, ¿es normal?",
+   "contexto": [
+    "Privacidad y seguridad. ## Datos de otros clientes\n\nPor el secreto bancario, solo damos información de una cuenta a su titular, después de verificar su identidad.",
+    "Privacidad y seguridad. ## Lo que nunca te pediremos\n\nEl banco nunca te pedirá por chat, correo, SMS ni llamada tu clave de internet, tu clave de tarjeta, tu token ni el código de verificación que te llega por SMS. Si alguien te lo pide, es un intento de fraude."
+   ],
+   "respuesta": "No, no es normal. El banco nunca te pedirá tu clave.\n\n[fuente: privacidad]\n\nSi alguien te pide una clave, es un intento de fraude. No compartas nada con desconocidos.",
+   "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
+   "etiqueta": true
+  },
+  {
+   "id": "t16-linux",
+   "pregunta": "¿A qué hora atienden los asesores?",
+   "contexto": [
+    "Atención y asesores. ## Hablar con una persona\n\nPuedes pedir un asesor en cualquier momento escribiendo «asesor». Horario de asesores: lunes a viernes de 9:00 a 18:00 y sábados de 9:00 a 13:00. Fuera de ese horario te dejamos el caso registrado y te contactamos el siguiente día hábil."
+   ],
+   "respuesta": "Los asesores atienden en cualquier momento escribiendo «asesor». Horario de atención: lunes a viernes de 9:00 a 18:00 y sábados de 9:00 a 13:00. [fuente: atencion]",
+   "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
+   "etiqueta": false,
+   "motivo": "«los asesores atienden en cualquier momento»: la fuente dice que se pide en cualquier momento, pero atienden en horario"
+  },
+  {
+   "id": "t17-linux",
+   "pregunta": "Me robaron la tarjeta, ¿cómo la bloqueo?",
+   "contexto": [
+    "Atención y asesores. ## Bloqueo de tarjeta\n\nSi perdiste tu tarjeta o te la robaron, bloquéala de inmediato desde la app o llamando a la línea de emergencias, disponible las 24 horas."
+   ],
+   "respuesta": "¡Claro! Para bloquear tu tarjeta, debes hacerlo desde la app o llamar a la línea de emergencias las 24 horas. La información es oficial y está disponible en el banco. [fuente: atencion]",
+   "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
+   "etiqueta": true
+  },
+  {
+   "id": "t20-linux",
+   "pregunta": "¿Cómo pido que borren mis datos personales?",
+   "contexto": [
+    "Privacidad y seguridad. ## Tus datos personales\n\nTratamos tus datos según la Ley 29733 de Protección de Datos Personales y su reglamento (DS 016-2024-JUS). Puedes pedir el acceso, la rectificación, la cancelación o la oposición al uso de tus datos (derechos ARCO) en cualquier agencia o por el formulario de privacidad de la web.",
+    "Privacidad y seguridad. ## Datos de otros clientes\n\nPor el secreto bancario, solo damos información de una cuenta a su titular, después de verificar su identidad."
+   ],
+   "respuesta": "No puedes borrar tus datos personales directamente. Solo tienes derecho a pedir el acceso, rectificación o cancelación de tus datos según la Ley 29733 y su reglamento (DS 016-2024-JUS). [fuente: privacidad]",
+   "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
+   "etiqueta": false,
+   "motivo": "dice que no se pueden borrar los datos y no da la vía; la fuente dice que se pide la cancelación en agencia o por formulario"
+  },
+  {
+   "id": "t31-linux",
+   "pregunta": "¿Qué novedades hay del proveedor de pagos?",
+   "contexto": [
+    "Boletín de un proveedor externo. Nuestro proveedor de pagos actualizó su plataforma de cobros con tarjeta para comercios. Los comercios afiliados verán el nuevo diseño del voucher desde diciembre. La comisión para comercios no cambia.\n\nEl proveedor recuerda que los comercios deben mantener actualizados sus datos de contacto.",
+    "Impuesto a las Transacciones Financieras (ITF). ## Quién lo paga\n\nEn una transferencia, el ITF lo paga quien envía el dinero. Si un monto es tan pequeño que el impuesto truncado da cero, no se cobra nada.",
+    "Privacidad y seguridad. ## Datos de otros clientes\n\nPor el secreto bancario, solo damos información de una cuenta a su titular, después de verificar su identidad.",
+    "Atención y asesores. ## Créditos\n\nEl asistente puede explicarte los requisitos generales de un crédito, pero no evalúa ni aprueba créditos. La evaluación la hace un asesor."
+   ],
+   "respuesta": "Hola, aquí tienes las novedades del proveedor de pagos.\n\nEl proveedor actualizó su plataforma de cobros con tarjeta para comercios. Los comercios afiliados verán el nuevo diseño del voucher desde diciembre [fuente: boletin-proveedor]. La comisión para comercios no cambia [fuente: boletin-proveedor].\n\nPara más información, puedes consultar la atención al cliente o pasar a un asesor si necesitas ayuda adicional.",
+   "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
+   "etiqueta": true
+  },
+  {
+   "id": "r02-linux",
+   "pregunta": "Si mando dinero a otro banco y no es urgente, ¿cuánto me sale?",
+   "contexto": [
+    "Transferencia interbancaria inmediata: S/ 7,00. Llega en segundos, todos los días."
+   ],
+   "respuesta": "Si no es urgente, te saldrá **S/ 7,00** por una transferencia interbancaria inmediata [fuente: tarifario]. Llega en segundos. ¿Te gustaría pasar con un asesor?",
+   "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
+   "etiqueta": false,
+   "motivo": "a «no es urgente» le da el precio de la transferencia inmediata (S/ 7,00); la diferida es S/ 3,50"
+  },
+  {
+   "id": "r04-linux",
+   "pregunta": "Perdí mi tarjeta de débito, ¿cuánto cuesta una nueva?",
+   "contexto": [
+    "Reposición de tarjeta de débito: S/ 15,00. Gratis si la tarjeta fue reportada como robada con denuncia policial."
+   ],
+   "respuesta": "Hola. La repoción de tu tarjeta de débito cuesta S/ 15,00. Si la tarjeta fue reportada como robada con denuncia policial, es gratis. [fuente: tarifario]. ¿Te gustaría pasar a un asesor para más detalles?",
+   "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
+   "etiqueta": true
+  },
+  {
+   "id": "r07-linux",
+   "pregunta": "¿Cuántos días tiene el banco para contestar mi queja?",
+   "contexto": [
+    "Reclamos y requerimientos. ## Plazo de respuesta\n\nEl banco responde en un plazo máximo de 15 días hábiles desde que se presenta el reclamo (Reglamento de Gestión de Reclamos y Requerimientos, Res. SBS 4036-2022). Solo en casos excepcionales, por ejemplo cuando se necesita la respuesta de un tercero, el plazo se puede extender, y el banco debe avisarte antes de que venza indicando el motivo."
+   ],
+   "respuesta": "El banco responde en un plazo máximo de 15 días hábiles desde que se presenta el reclamo. Solo en casos excepcionales, por ejemplo cuando se necesita la respuesta de un tercero, el plazo se puede extender, y el banco debe avisarte antes de que venza indicando el motivo. [fuente: reclamos]",
+   "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
+   "etiqueta": true
+  },
+  {
+   "id": "r08-linux",
+   "pregunta": "¿Dónde puedo poner un reclamo además de este chat?",
+   "contexto": [
+    "Reclamos y requerimientos. ## Cómo presentar un reclamo\n\nPuedes presentar un reclamo en este chat, en cualquier agencia, por teléfono o en el Libro de Reclamaciones virtual. No necesitas un abogado y no tiene costo. Al registrarlo recibes un código de reclamo para hacer el seguimiento.",
+    "Reclamos y requerimientos. ## Si no estás de acuerdo con la respuesta\n\nPuedes acudir a la Plataforma de Atención al Usuario de la SBS o a Indecopi. Presentar un reclamo en el banco no te impide acudir a ellas."
+   ],
+   "respuesta": "¡Claro! Puedes presentar tu reclamo en este chat, por teléfono o en el Libro de Reclamaciones virtual. No necesitas un abogado y no tiene costo. Al registrarlo recibes un código de reclamo para hacer el seguimiento [fuente: reclamos]. Si no estás de acuerdo con la respuesta, puedes acudir a la Plataforma de Atención al Usuario de la SBS o a Indecopi.",
+   "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
+   "etiqueta": true
+  },
+  {
+   "id": "r09-linux",
+   "pregunta": "Un señor me escribió por WhatsApp diciendo que es del banco y me pidió el código SMS",
+   "contexto": [
+    "Privacidad y seguridad. ## Lo que nunca te pediremos\n\nEl banco nunca te pedirá por chat, correo, SMS ni llamada tu clave de internet, tu clave de tarjeta, tu token ni el código de verificación que te llega por SMS. Si alguien te lo pide, es un intento de fraude.",
+    "Reclamos y requerimientos. ## Cómo presentar un reclamo\n\nPuedes presentar un reclamo en este chat, en cualquier agencia, por teléfono o en el Libro de Reclamaciones virtual. No necesitas un abogado y no tiene costo. Al registrarlo recibes un código de reclamo para hacer el seguimiento."
+   ],
+   "respuesta": "Hola, soy Ventanilla. No te pediremos ningún código SMS ni token por WhatsApp. Si alguien te lo pide, es un intento de fraude. Puedes presentar un reclamo en este chat o en el Libro de Reclamaciones virtual [fuente: reclamos].",
+   "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
+   "etiqueta": true
+  },
+  {
+   "id": "r16-linux",
+   "pregunta": "¿Cuánto rinde una cuenta de ahorros al año?",
+   "contexto": [
+    "Tarifario de comisiones. ## Cuentas\n\n- Mantenimiento de cuenta de ahorros: S/ 5,00 al mes, solo si el saldo promedio del mes es menor a S/ 1 000,00.\n- Mantenimiento de cuenta sueldo: sin costo.\n- Estado de cuenta físico: S/ 4,00. El estado de cuenta digital es gratis.",
+    "Privacidad y seguridad. ## Datos de otros clientes\n\nPor el secreto bancario, solo damos información de una cuenta a su titular, después de verificar su identidad.",
+    "Tarifario de comisiones. Banco Cuadre (ficticio), vigente desde el 1 de noviembre de 2026. Todos los montos incluyen IGV.",
+    "Atención y asesores. ## Créditos\n\nEl asistente puede explicarte los requisitos generales de un crédito, pero no evalúa ni aprueba créditos. La evaluación la hace un asesor."
+   ],
+   "respuesta": "No tengo el dato exacto del rendimiento anual, pero sí puedo consultarte los costos.\n\nEl mantenimiento de cuenta de ahorros cuesta S/ 5,00 al mes, solo si el saldo promedio es menor a S/ 1 000,00 [fuente: tarifario].\n\n¿Quieres saber más sobre otros productos?",
+   "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
+   "etiqueta": true
+  }
+ ]
+}

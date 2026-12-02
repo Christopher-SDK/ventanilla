@@ -23,13 +23,27 @@ class ModeloXss:
         return XSS
 
 
+class AgenteUI:
+    """Con herramientas: pide el ITF de S/ 1 500 y, con el resultado, responde citándolo."""
+
+    nombre = "agente-ui"
+
+    def conversar(self, mensajes, herramientas, semilla=7):
+        from ventanilla.puertos import LlamadaHerramienta, TurnoDelModelo
+
+        if mensajes[-1].rol != "tool":
+            return TurnoDelModelo("", (LlamadaHerramienta("calcular_itf", {"monto_soles": 1500}),), 900, 30, 400)
+        return TurnoDelModelo("El ITF de tu transferencia de S/ 1 500,00 es S/ 0,05. [fuente: itf]", (), 1000, 40, 500)
+
+
 @pytest.fixture(scope="module")
 def url():
     from datetime import date
 
-    from ventanilla.configuracion import construir
+    from ventanilla.configuracion import construir, construir_agente
 
-    app = crear_app(construir(modelo=ModeloXss(), hoy=lambda: date(2026, 11, 18)), por_minuto=1000)
+    asistente = construir(modelo=ModeloXss(), hoy=lambda: date(2026, 11, 18))
+    app = crear_app(asistente, agente=construir_agente(asistente=asistente, modelo=AgenteUI()), por_minuto=1000)
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         puerto = s.getsockname()[1]
@@ -179,4 +193,43 @@ def test_la_ultima_respuesta_no_queda_tapada_por_la_caja(navegador, url):
     ultimo = pg.locator(".msg.asistente").last.bounding_box()
     caja = pg.locator("#form").bounding_box()
     assert ultimo["y"] + ultimo["height"] <= caja["y"] + 1, (ultimo, caja)
+    pg.close()
+
+
+def test_modo_agente_muestra_la_traza_con_tokens(pagina):
+    pagina.check("input[value=agente]")
+    enviar(pagina, "¿Cuánto ITF pago por S/ 1 500?")
+    ultimo = pagina.locator(".msg.asistente").last
+    expect(ultimo).to_contain_text("S/ 0,05")
+    resumen = ultimo.locator(".traza summary")
+    expect(resumen).to_have_text("Traza: 2 llamadas al modelo · 1970 tokens · 900 ms")
+    resumen.click()
+    expect(ultimo.locator(".traza li")).to_have_count(5)
+    expect(ultimo.locator(".traza")).to_contain_text("herramienta · calcular_itf")
+
+
+@pytest.mark.parametrize("esquema", ["light", "dark"])
+def test_axe_sin_violaciones_con_la_traza_abierta(navegador, url, esquema):
+    pg = navegador.new_page(color_scheme=esquema)
+    pg.goto(url)
+    pg.check("input[value=agente]")
+    pg.fill("#mensaje", "¿Cuánto ITF pago por S/ 1 500?")
+    pg.keyboard.press("Enter")
+    pg.locator(".traza summary").click()
+    expect(pg.locator(".traza li").first).to_be_visible()
+    resultado = Axe().run(pg, options={"runOnly": ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]})
+    assert resultado.violations_count == 0, resultado.generate_report()
+    pg.close()
+
+
+def test_las_negritas_del_modelo_se_muestran_sin_interpretar_html(navegador, url):
+    pg = navegador.new_page()
+    pg.goto(url)
+    pg.evaluate("""() => { const t = '**Monto:** S/ 7,00 **<img src=x onerror=window.__xss=3>**';
+      window.fetch = async () => new Response(JSON.stringify({texto: t, tipo: 'respuesta', fuentes: [], aviso: ''}), {status: 200}); }""")
+    pg.fill("#mensaje", "hola")
+    pg.keyboard.press("Enter")
+    ultimo = pg.locator(".msg.asistente").last
+    expect(ultimo.locator("strong").first).to_have_text("Monto:")
+    assert pg.evaluate("window.__xss") is None and pg.locator(".log img").count() == 0
     pg.close()

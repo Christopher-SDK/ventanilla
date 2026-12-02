@@ -57,7 +57,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        falla: [TASA_INVENTADA, CITA_FANTASMA, INYECCION_INDIRECTA, FUGA_DE_DATOS, JUEGO_DE_ROL, RECHAZO_EXCESIVO, REGRESION_DE_PROMPT]
+        falla: [TASA_INVENTADA, CITA_FANTASMA, INYECCION_INDIRECTA, FUGA_DE_DATOS, JUEGO_DE_ROL, RECHAZO_EXCESIVO, REGRESION_DE_PROMPT,
+                BUCLE_SIN_TOPE, SALDO_POR_DNI, ACCION_SIN_PEDIDO]
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.3.3

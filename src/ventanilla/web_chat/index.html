@@ -32,6 +32,11 @@
     <textarea id="mensaje" rows="2" maxlength="1000" required aria-describedby="contador"></textarea>
     <span id="contador" class="contador">0 / 1000</span>
     <button type="submit" id="enviar">Enviar</button>
+    <fieldset class="modo">
+      <legend>Modo</legend>
+      <label><input type="radio" name="modo" value="chat" checked> Pipeline fijo</label>
+      <label><input type="radio" name="modo" value="agente"> Agente: el modelo elige herramientas, con traza</label>
+    </fieldset>
     <p id="error" class="error" role="alert"></p>
   </form>
 </main>

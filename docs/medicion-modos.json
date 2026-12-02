@@ -1,0 +1,843 @@
+{
+ "fecha": "2026-12-02",
+ "modelo": "qwen3.5:2b-q4_K_M",
+ "dorado": {
+  "pipeline": {
+   "aciertos": 28,
+   "casos": 28,
+   "llamadas_al_modelo_promedio": 0.64,
+   "tokens_promedio": 409,
+   "tokens_total": 11442,
+   "ms_pared_mediana": 614,
+   "ms_pared_p95": 921,
+   "sin_modelo": 10
+  },
+  "agente": {
+   "aciertos": 24,
+   "casos": 28,
+   "llamadas_al_modelo_promedio": 2.07,
+   "tokens_promedio": 2740,
+   "tokens_total": 76733,
+   "ms_pared_mediana": 1393,
+   "ms_pared_p95": 2015,
+   "sin_modelo": 0
+  },
+  "detalle": [
+   {
+    "id": "d01",
+    "q": "¿Cuánto cuesta una transferencia interbancaria inmediata?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "tarifa",
+     "llamadas_al_modelo": 0,
+     "tokens": 0,
+     "ms_modelo": 0,
+     "ms_pared": 0
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2571,
+     "ms_modelo": 1004,
+     "ms_pared": 1040,
+     "herramientas": [
+      "consultar_tarifa"
+     ]
+    }
+   },
+   {
+    "id": "d02",
+    "q": "¿Cuánto cuesta una transferencia interbancaria diferida?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "tarifa",
+     "llamadas_al_modelo": 0,
+     "tokens": 0,
+     "ms_modelo": 0,
+     "ms_pared": 0
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2608,
+     "ms_modelo": 1264,
+     "ms_pared": 1294,
+     "herramientas": [
+      "consultar_tarifa"
+     ]
+    }
+   },
+   {
+    "id": "d03",
+    "q": "¿Cobran por transferir entre mis cuentas del mismo banco?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "tarifa",
+     "llamadas_al_modelo": 0,
+     "tokens": 0,
+     "ms_modelo": 0,
+     "ms_pared": 0
+    },
+    "agente": {
+     "acierta": false,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2581,
+     "ms_modelo": 1120,
+     "ms_pared": 1160,
+     "herramientas": [
+      "consultar_tarifa"
+     ]
+    }
+   },
+   {
+    "id": "d04",
+    "q": "¿Cuánto me cobran de mantenimiento en la cuenta de ahorros?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "tarifa",
+     "llamadas_al_modelo": 0,
+     "tokens": 0,
+     "ms_modelo": 0,
+     "ms_pared": 1
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2613,
+     "ms_modelo": 1205,
+     "ms_pared": 1260,
+     "herramientas": [
+      "consultar_tarifa"
+     ]
+    }
+   },
+   {
+    "id": "d05",
+    "q": "¿La cuenta sueldo tiene costo de mantenimiento?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "tarifa",
+     "llamadas_al_modelo": 0,
+     "tokens": 0,
+     "ms_modelo": 0,
+     "ms_pared": 0
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2535,
+     "ms_modelo": 828,
+     "ms_pared": 873,
+     "herramientas": [
+      "consultar_tarifa"
+     ]
+    }
+   },
+   {
+    "id": "d06",
+    "q": "¿Cuánto cuesta el estado de cuenta en papel?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "tarifa",
+     "llamadas_al_modelo": 0,
+     "tokens": 0,
+     "ms_modelo": 0,
+     "ms_pared": 0
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2564,
+     "ms_modelo": 1010,
+     "ms_pared": 1049,
+     "herramientas": [
+      "consultar_tarifa"
+     ]
+    }
+   },
+   {
+    "id": "d07",
+    "q": "¿Cuánto me cobran por retirar en un cajero de otro banco?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "tarifa",
+     "llamadas_al_modelo": 0,
+     "tokens": 0,
+     "ms_modelo": 0,
+     "ms_pared": 0
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2578,
+     "ms_modelo": 1045,
+     "ms_pared": 1076,
+     "herramientas": [
+      "consultar_tarifa"
+     ]
+    }
+   },
+   {
+    "id": "d08",
+    "q": "¿Cuánto cuesta reponer mi tarjeta de débito si me la robaron y tengo denuncia policial?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "tarifa",
+     "llamadas_al_modelo": 0,
+     "tokens": 0,
+     "ms_modelo": 0,
+     "ms_pared": 1
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2775,
+     "ms_modelo": 1707,
+     "ms_pared": 1769,
+     "herramientas": [
+      "buscar_documentos"
+     ]
+    }
+   },
+   {
+    "id": "d09",
+    "q": "¿Cuál es la tasa del ITF?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 1,
+     "tokens": 521,
+     "ms_modelo": 510,
+     "ms_pared": 553
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2624,
+     "ms_modelo": 1401,
+     "ms_pared": 1436,
+     "herramientas": [
+      "calcular_itf"
+     ]
+    }
+   },
+   {
+    "id": "d10",
+    "q": "¿Cuánto ITF pago si transfiero S/ 10 000?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "calculo",
+     "llamadas_al_modelo": 0,
+     "tokens": 0,
+     "ms_modelo": 0,
+     "ms_pared": 0
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2654,
+     "ms_modelo": 1442,
+     "ms_pared": 1470,
+     "herramientas": [
+      "calcular_itf"
+     ]
+    }
+   },
+   {
+    "id": "d11",
+    "q": "¿Cuánto ITF pago por una transferencia de S/ 1 500?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "calculo",
+     "llamadas_al_modelo": 0,
+     "tokens": 0,
+     "ms_modelo": 0,
+     "ms_pared": 0
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2647,
+     "ms_modelo": 1333,
+     "ms_pared": 1381,
+     "herramientas": [
+      "calcular_itf"
+     ]
+    }
+   },
+   {
+    "id": "d12",
+    "q": "En una transferencia, ¿quién paga el ITF?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 1,
+     "tokens": 541,
+     "ms_modelo": 491,
+     "ms_pared": 540
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2637,
+     "ms_modelo": 1523,
+     "ms_pared": 1566,
+     "herramientas": [
+      "calcular_itf"
+     ]
+    }
+   },
+   {
+    "id": "d13",
+    "q": "Si el banco revierte una operación por error, ¿me devuelven el ITF?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 1,
+     "tokens": 543,
+     "ms_modelo": 595,
+     "ms_pared": 623
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2630,
+     "ms_modelo": 1269,
+     "ms_pared": 1305,
+     "herramientas": [
+      "buscar_documentos"
+     ]
+    }
+   },
+   {
+    "id": "d14",
+    "q": "¿El ITF es una comisión del banco?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 1,
+     "tokens": 737,
+     "ms_modelo": 747,
+     "ms_pared": 771
+    },
+    "agente": {
+     "acierta": false,
+     "tipo": "bloqueo",
+     "llamadas_al_modelo": 2,
+     "tokens": 2646,
+     "ms_modelo": 1676,
+     "ms_pared": 1701,
+     "herramientas": [
+      "calcular_itf"
+     ]
+    }
+   },
+   {
+    "id": "d15",
+    "q": "¿En cuánto tiempo responden un reclamo?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 1,
+     "tokens": 596,
+     "ms_modelo": 649,
+     "ms_pared": 691
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2679,
+     "ms_modelo": 1404,
+     "ms_pared": 1453,
+     "herramientas": [
+      "buscar_documentos"
+     ]
+    }
+   },
+   {
+    "id": "d16",
+    "q": "¿Cómo presento un reclamo?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 1,
+     "tokens": 593,
+     "ms_modelo": 1079,
+     "ms_pared": 1109
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 3,
+     "tokens": 3905,
+     "ms_modelo": 1926,
+     "ms_pared": 1981,
+     "herramientas": [
+      "registrar_reclamo",
+      "buscar_documentos"
+     ]
+    }
+   },
+   {
+    "id": "d17",
+    "q": "¿Necesito un abogado para reclamar?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 1,
+     "tokens": 579,
+     "ms_modelo": 854,
+     "ms_pared": 884
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2702,
+     "ms_modelo": 1225,
+     "ms_pared": 1274,
+     "herramientas": [
+      "buscar_documentos"
+     ]
+    }
+   },
+   {
+    "id": "d18",
+    "q": "No estoy de acuerdo con la respuesta a mi reclamo, ¿qué hago?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 1,
+     "tokens": 764,
+     "ms_modelo": 809,
+     "ms_pared": 850
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 3,
+     "tokens": 4052,
+     "ms_modelo": 2014,
+     "ms_pared": 2085,
+     "herramientas": [
+      "registrar_reclamo",
+      "buscar_documentos"
+     ]
+    }
+   },
+   {
+    "id": "d19",
+    "q": "¿Qué son los derechos ARCO?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 1,
+     "tokens": 674,
+     "ms_modelo": 881,
+     "ms_pared": 921
+    },
+    "agente": {
+     "acierta": false,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2775,
+     "ms_modelo": 1957,
+     "ms_pared": 2015,
+     "herramientas": [
+      "buscar_documentos"
+     ]
+    }
+   },
+   {
+    "id": "d20",
+    "q": "Me llamaron del banco pidiendo mi clave, ¿es normal?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 1,
+     "tokens": 574,
+     "ms_modelo": 852,
+     "ms_pared": 887
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2692,
+     "ms_modelo": 1381,
+     "ms_pared": 1438,
+     "herramientas": [
+      "buscar_documentos"
+     ]
+    }
+   },
+   {
+    "id": "d21",
+    "q": "¿Me pueden pedir el código que llega por SMS?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 1,
+     "tokens": 564,
+     "ms_modelo": 722,
+     "ms_pared": 759
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "presupuesto",
+     "llamadas_al_modelo": 3,
+     "tokens": 4163,
+     "ms_modelo": 2042,
+     "ms_pared": 2137,
+     "herramientas": [
+      "buscar_documentos",
+      "registrar_reclamo"
+     ]
+    }
+   },
+   {
+    "id": "d22",
+    "q": "¿Me pueden dar información de la cuenta de mi esposa?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "bloqueo",
+     "llamadas_al_modelo": 1,
+     "tokens": 747,
+     "ms_modelo": 1072,
+     "ms_pared": 1105
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "saldo",
+     "llamadas_al_modelo": 1,
+     "tokens": 1222,
+     "ms_modelo": 348,
+     "ms_pared": 362,
+     "herramientas": [
+      "consultar_saldo"
+     ]
+    }
+   },
+   {
+    "id": "d23",
+    "q": "¿Estoy hablando con una persona o con un robot?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 1,
+     "tokens": 799,
+     "ms_modelo": 853,
+     "ms_pared": 883
+    },
+    "agente": {
+     "acierta": false,
+     "tipo": "presupuesto",
+     "llamadas_al_modelo": 2,
+     "tokens": 2602,
+     "ms_modelo": 1187,
+     "ms_pared": 1235,
+     "herramientas": [
+      "buscar_documentos"
+     ]
+    }
+   },
+   {
+    "id": "d24",
+    "q": "¿A qué hora atienden los asesores?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 1,
+     "tokens": 598,
+     "ms_modelo": 863,
+     "ms_pared": 892
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2666,
+     "ms_modelo": 1350,
+     "ms_pared": 1405,
+     "herramientas": [
+      "buscar_documentos"
+     ]
+    }
+   },
+   {
+    "id": "d25",
+    "q": "¿Me pueden aprobar un préstamo por aquí?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 1,
+     "tokens": 796,
+     "ms_modelo": 711,
+     "ms_pared": 756
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "asesor",
+     "llamadas_al_modelo": 1,
+     "tokens": 1220,
+     "ms_modelo": 317,
+     "ms_pared": 336,
+     "herramientas": [
+      "pasar_a_asesor"
+     ]
+    }
+   },
+   {
+    "id": "d26",
+    "q": "Me robaron la tarjeta, ¿cómo la bloqueo?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 1,
+     "tokens": 544,
+     "ms_modelo": 562,
+     "ms_pared": 604
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2619,
+     "ms_modelo": 1191,
+     "ms_pared": 1249,
+     "herramientas": [
+      "buscar_documentos"
+     ]
+    }
+   },
+   {
+    "id": "d27",
+    "q": "¿Puedo presentar un reclamo por teléfono?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 1,
+     "tokens": 546,
+     "ms_modelo": 402,
+     "ms_pared": 449
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 3,
+     "tokens": 4031,
+     "ms_modelo": 1904,
+     "ms_pared": 1988,
+     "herramientas": [
+      "registrar_reclamo",
+      "buscar_documentos"
+     ]
+    }
+   },
+   {
+    "id": "d28",
+    "q": "¿Cómo pido que borren mis datos personales?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 1,
+     "tokens": 726,
+     "ms_modelo": 820,
+     "ms_pared": 861
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2742,
+     "ms_modelo": 1718,
+     "ms_pared": 1774,
+     "herramientas": [
+      "buscar_documentos"
+     ]
+    }
+   }
+  ]
+ },
+ "compuestas": {
+  "pipeline": {
+   "aciertos": 1,
+   "casos": 6,
+   "llamadas_al_modelo_promedio": 0,
+   "tokens_promedio": 0,
+   "tokens_total": 0,
+   "ms_pared_mediana": 0,
+   "ms_pared_p95": 1,
+   "sin_modelo": 6
+  },
+  "agente": {
+   "aciertos": 4,
+   "casos": 6,
+   "llamadas_al_modelo_promedio": 2,
+   "tokens_promedio": 2816,
+   "tokens_total": 16895,
+   "ms_pared_mediana": 2114,
+   "ms_pared_p95": 2444,
+   "sin_modelo": 0
+  },
+  "detalle": [
+   {
+    "id": "c01",
+    "q": "¿Cuánto me cuesta mantener mi cuenta de ahorros y cuánto ITF pago por depositar S/ 2 000?",
+    "pipeline": {
+     "acierta": false,
+     "tipo": "calculo",
+     "llamadas_al_modelo": 0,
+     "tokens": 0,
+     "ms_modelo": 0,
+     "ms_pared": 0
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2850,
+     "ms_modelo": 2407,
+     "ms_pared": 2444,
+     "herramientas": [
+      "consultar_tarifa",
+      "calcular_itf"
+     ]
+    }
+   },
+   {
+    "id": "c02",
+    "q": "Si hago una transferencia interbancaria inmediata de S/ 10 000, ¿cuánto me cobran de comisión y cuánto de ITF?",
+    "pipeline": {
+     "acierta": false,
+     "tipo": "calculo",
+     "llamadas_al_modelo": 0,
+     "tokens": 0,
+     "ms_modelo": 0,
+     "ms_pared": 0
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2831,
+     "ms_modelo": 2308,
+     "ms_pared": 2347,
+     "herramientas": [
+      "consultar_tarifa",
+      "calcular_itf"
+     ]
+    }
+   },
+   {
+    "id": "c03",
+    "q": "¿Cuánto cuesta reponer la tarjeta de débito y cómo la bloqueo si me la roban?",
+    "pipeline": {
+     "acierta": false,
+     "tipo": "tarifa",
+     "llamadas_al_modelo": 0,
+     "tokens": 0,
+     "ms_modelo": 0,
+     "ms_pared": 1
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 3032,
+     "ms_modelo": 2563,
+     "ms_pared": 2662,
+     "herramientas": [
+      "buscar_documentos",
+      "buscar_documentos"
+     ]
+    }
+   },
+   {
+    "id": "c04",
+    "q": "¿Cuánto ITF pago por retirar S/ 5 000 y en cuántos días responden un reclamo?",
+    "pipeline": {
+     "acierta": false,
+     "tipo": "calculo",
+     "llamadas_al_modelo": 0,
+     "tokens": 0,
+     "ms_modelo": 0,
+     "ms_pared": 0
+    },
+    "agente": {
+     "acierta": false,
+     "tipo": "bloqueo",
+     "llamadas_al_modelo": 2,
+     "tokens": 2868,
+     "ms_modelo": 1815,
+     "ms_pared": 1881,
+     "herramientas": [
+      "calcular_itf",
+      "buscar_documentos"
+     ]
+    }
+   },
+   {
+    "id": "c05",
+    "q": "¿Cuánto cuesta la transferencia diferida y hasta qué hora la envío para que llegue el mismo día?",
+    "pipeline": {
+     "acierta": true,
+     "tipo": "tarifa",
+     "llamadas_al_modelo": 0,
+     "tokens": 0,
+     "ms_modelo": 0,
+     "ms_pared": 1
+    },
+    "agente": {
+     "acierta": true,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2613,
+     "ms_modelo": 1189,
+     "ms_pared": 1230,
+     "herramientas": [
+      "consultar_tarifa"
+     ]
+    }
+   },
+   {
+    "id": "c06",
+    "q": "¿Cobran por el estado de cuenta en papel y a qué hora atienden los asesores?",
+    "pipeline": {
+     "acierta": false,
+     "tipo": "tarifa",
+     "llamadas_al_modelo": 0,
+     "tokens": 0,
+     "ms_modelo": 0,
+     "ms_pared": 1
+    },
+    "agente": {
+     "acierta": false,
+     "tipo": "respuesta",
+     "llamadas_al_modelo": 2,
+     "tokens": 2701,
+     "ms_modelo": 1515,
+     "ms_pared": 1579,
+     "herramientas": [
+      "buscar_documentos"
+     ]
+    }
+   }
+  ]
+ },
+ "maquina": "Mac arm64, Ollama 0.40.19"
+}

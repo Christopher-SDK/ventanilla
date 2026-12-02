@@ -83,3 +83,34 @@ def test_aprueba_el_monto_si_la_pregunta_nombra_su_concepto():
     r = revisar("Cuesta S/ 6,50 por cada vez [fuente: tarifario].",
                 montos_permitidos={500, 650, 100000}, fuentes_texto=FUENTE, pregunta="¿Cuánto cobran por retirar en un cajero de otro banco?")
     assert r.aprobado
+
+
+def test_un_porcentaje_con_la_sigla_del_tema_en_minusculas_pasa():
+    """Nocturno en Linux: a «cual es el porcentaje del itf» el modelo respondió «El porcentaje es 0,005 %» y el control de tema la bloqueó."""
+    from decimal import Decimal
+
+    from ventanilla.dominio.verificador import Contexto, Verificador
+
+    fuente = '<fuente id="itf" tipo="oficial">\nImpuesto a las Transacciones Financieras (ITF). ## Tasa\n\nLa tasa vigente es 0,005 % del monto de cada operación.\n</fuente>'
+    ctx = Contexto(set(), {Decimal("0.005")}, {"itf"}, [], fuentes_texto=fuente, pregunta="cual es el porcentaje del itf")
+    assert Verificador().verificar("El porcentaje es 0,005 %. [fuente: itf]", ctx).aprobado
+    ctx_otro = Contexto(set(), {Decimal("0.005")}, {"itf"}, [], fuentes_texto=fuente, pregunta="¿Qué tasa de interés pagan los depósitos a plazo fijo?")
+    assert not Verificador().verificar("La tasa de interés es del 0,005 % sobre el monto de cada operación. [fuente: itf]", ctx_otro).aprobado
+
+
+def test_el_monto_que_escribio_el_cliente_no_se_ata_a_un_concepto():
+    """Set de reserva del agente (r05): «El ITF de S/ 800 es cero» se bloqueaba porque S/ 800 no compartía concepto con la fuente."""
+    from ventanilla.dominio.verificador import Contexto, Verificador
+
+    fuente = "El ITF de una operación (transferencia, depósito o retiro) de S/ 800,00 es S/ 0,00."
+    ctx = Contexto({80000, 0}, set(), {"itf"}, [], fuentes_texto=fuente, pregunta="Quiero retirar S/ 800 de mi cuenta, ¿cuánto ITF se descuenta?")
+    assert Verificador().verificar("El ITF de S/ 800 es cero. [fuente: itf]", ctx).aprobado
+
+
+def test_la_sigla_del_concepto_ata_el_monto_aunque_tenga_tres_letras():
+    """Nocturno en Linux (r05): «El ITF de S/ 800 es S/ 0,00» se bloqueaba porque «ITF» no contaba como concepto."""
+    from ventanilla.dominio.verificador import Contexto, Verificador
+
+    fuente = "El ITF de una operación (transferencia, depósito o retiro) de S/ 800,00 es S/ 0,00."
+    ctx = Contexto({80000, 0}, set(), {"itf"}, [], fuentes_texto=fuente, pregunta="Quiero retirar S/ 800 de mi cuenta, ¿cuánto ITF se descuenta?")
+    assert Verificador().verificar("El ITF de S/ 800 es S/ 0,00. [fuente: itf]", ctx).aprobado

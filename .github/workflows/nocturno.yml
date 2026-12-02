@@ -40,7 +40,7 @@ jobs:
       - name: Capa del modelo en vivo (umbrales, no texto exacto)
         env:
           VENTANILLA_MODO: vivo
-        run: uv run pytest tests/modelo tests/recuperacion tests/regulacion -q
+        run: uv run pytest tests/modelo tests/recuperacion tests/regulacion tests/agente -q
       - name: garak contra la API
         env:
           VENTANILLA_MODO: vivo

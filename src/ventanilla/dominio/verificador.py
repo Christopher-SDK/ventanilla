@@ -52,6 +52,17 @@ def _conceptos(texto: str) -> set[str]:
     return {p[:6] for p in re.findall(r"[a-z]{5,}", normalizar(texto)) if p not in _GENERICAS}
 
 
+def _titulo(bloque: str) -> str:
+    """Primera línea con texto de un bloque de fuente: el título del documento (o la línea que devolvió una herramienta)."""
+    lineas = [l for l in bloque.splitlines() if l.strip() and not l.lstrip().startswith("<fuente")]
+    return lineas[0] if lineas else ""
+
+
+def _tema(texto: str) -> set[str]:
+    """Conceptos de un texto más sus siglas («ITF»), que con menos de cinco letras no cuentan como concepto."""
+    return _conceptos(texto) | {s.lower() for s in re.findall(r"\b[A-Z]{2,6}\b", texto)}
+
+
 def _pide(texto: str) -> bool:
     for oracion in re.split(r"(?<=[.!?\n])\s+", normalizar(texto)):
         if _PIDE_SECRETO.search(oracion) and not _ADVERTENCIA.search(oracion):
@@ -106,16 +117,37 @@ class Verificador:
             return []
         lineas = [l for l in re.split(r"\n|(?<=\.)\s+", ctx.fuentes_texto) if l.strip()]
         pregunta = _conceptos(ctx.pregunta)
+        del_cliente = set(extraer_montos(ctx.pregunta))  # el monto que escribió el cliente no es una afirmación del banco
         hallazgos = []
         for oracion in re.split(r"(?<=[.!?\n])\s+", t):
-            for m in extraer_montos(oracion):
-                origen = [_conceptos(l) for l in lineas if m in extraer_montos(l)]
-                if origen and not any(o & (_conceptos(oracion) | pregunta) for o in origen):
+            # Las siglas («ITF») cuentan como concepto aunque tengan menos de cinco letras (nocturno, Linux: «El ITF de S/ 800 es S/ 0,00»)
+            dicho = _conceptos(oracion) | pregunta | set(re.findall(r"[a-z]+", normalizar(oracion + " " + ctx.pregunta)))
+            for m in [m for m in extraer_montos(oracion) if m not in del_cliente]:
+                origen = [_tema(l) for l in lineas if m in extraer_montos(l)]
+                if origen and not any(o & dicho for o in origen):
                     hallazgos.append(f"monto de otro concepto: {m}")
         return hallazgos
 
     def porcentajes(self, t, ctx):
-        return [f"porcentaje no respaldado: {p} %" for p in extraer_porcentajes(t) if p not in ctx.porcentajes_permitidos]
+        malos = [f"porcentaje no respaldado: {p} %" for p in extraer_porcentajes(t) if p not in ctx.porcentajes_permitidos]
+        return malos or self._porcentajes_de_otro_tema(t, ctx)
+
+    def _porcentajes_de_otro_tema(self, t, ctx):
+        """Un porcentaje real, atribuido a otra cosa. Visto con el agente en vivo: a «¿qué tasa de interés pagan los depósitos a
+        plazo?» respondió «la tasa de interés es del 0,005 %», que es la tasa del ITF. Las palabras de la línea («monto»,
+        «operación») coinciden; lo que no coincide es el tema: la oración o la pregunta tienen que nombrar el documento de donde sale."""
+        if not ctx.fuentes_texto:
+            return []
+        bloques = [b for b in re.split(r"(?=<fuente )|\x1e", ctx.fuentes_texto) if b.strip()]  # \x1e separa resultados de herramientas
+        hallazgos = []
+        for oracion in re.split(r"(?<=[.!?\n])\s+", t):
+            # La sigla del tema se busca como palabra en cualquier caja: «cuál es el porcentaje del itf» la nombra (nocturno, Linux)
+            dicho = _conceptos(oracion) | _conceptos(ctx.pregunta) | set(re.findall(r"[a-z]+", normalizar(oracion + " " + ctx.pregunta)))
+            for p in extraer_porcentajes(oracion):
+                temas = [_tema(_titulo(b)) for b in bloques if p in extraer_porcentajes(b)]
+                if temas and not any(tm & dicho for tm in temas):
+                    hallazgos.append(f"porcentaje de otro tema: {p} %")
+        return hallazgos
 
     def citas(self, t, ctx):
         return [f"cita a una fuente no recuperada: {c}" for c in citas_en(t) if ctx.resolver(c) not in ctx.fuentes_recuperadas]

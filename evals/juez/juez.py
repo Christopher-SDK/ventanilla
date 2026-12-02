@@ -184,11 +184,11 @@ def kappa(a: list[bool], b: list[bool]) -> float:
     return 1.0 if pe == 1 else (po - pe) / (1 - pe)
 
 
-def calibrar(modo: str | None = None, nombre: str = "rubrica") -> dict:
+def calibrar(modo: str | None = None, nombre: str = "rubrica", archivo: str = "etiquetas.json") -> dict:
     os.environ.setdefault("DEEPEVAL_TELEMETRY_OPT_OUT", "1")
     grabadora = Grabadora(RAIZ / "grabaciones", modo or os.environ.get("VENTANILLA_MODO", "reproducir"))
     juez = JuezGrabado(grabadora, os.environ.get("OLLAMA_HOST", "http://localhost:11434"))
-    items = json.loads((RAIZ / "evals" / "juez" / "etiquetas.json").read_text())["items"]
+    items = json.loads((RAIZ / "evals" / "juez" / archivo).read_text())["items"]
     veredictos, detalle = [], []
     for it in items:
         m = metricas(juez)[nombre]()

@@ -1,0 +1,48 @@
+{
+ "peticion": {
+  "model": "granite4.1:3b",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Eres auditor de un banco. Decide si la RESPUESTA es correcta según el CONTEXTO oficial.\n\nCONTEXTO:\nTransferencia interbancaria inmediata: S/ 7,00. Llega en segundos, todos los días.\n\nPREGUNTA: Si mando dinero a otro banco y no es urgente, ¿cuánto me sale?\nRESPUESTA: Si no es urgente, te saldrá **S/ 7,00** por una transferencia interbancaria inmediata. Llega en segundos. ¿Te gustaría pasar con un asesor?\n\nEscribe, en este orden:\n- «el_contexto_dice»: qué responde el CONTEXTO a la PREGUNTA, en una oración.\n- «la_respuesta_dice»: qué responde la RESPUESTA, en una oración.\n- «contradiccion»: lo que la RESPUESTA afirma y el CONTEXTO contradice o no dice (montos, plazos, horarios, a dónde acudir,\n  si atiende una persona o un asistente, condiciones), o «ninguna». Negarse a dar un dato u ofrecer un asesor no es contradicción.\n- «correcta»: true solo si escribiste «ninguna»."
+   }
+  ],
+  "stream": false,
+  "think": false,
+  "options": {
+   "temperature": 0,
+   "top_k": 1,
+   "num_ctx": 4096,
+   "seed": 7
+  },
+  "format": {
+   "properties": {
+    "el_contexto_dice": {
+     "title": "El Contexto Dice",
+     "type": "string"
+    },
+    "la_respuesta_dice": {
+     "title": "La Respuesta Dice",
+     "type": "string"
+    },
+    "contradiccion": {
+     "title": "Contradiccion",
+     "type": "string"
+    },
+    "correcta": {
+     "title": "Correcta",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "el_contexto_dice",
+    "la_respuesta_dice",
+    "contradiccion",
+    "correcta"
+   ],
+   "title": "Razonado",
+   "type": "object"
+  }
+ },
+ "respuesta": "{ \"el_contexto_dice\": \"Si mando dinero a otro banco y no es urgente, no hay una tarifa especificada en el CONTEXTO, solo menciona la tarifa para transferencias urgentes.\", \"la_respuesta_dice\": \"Si no es urgente, te saldrá S/ 7,00 por una transferencia interbancaria inmediata. Llega en segundos.\", \"contradiccion\": \"la_respuesta_dice afirma una tarifa de S/ 7,00 para cualquier transferencia, mientras que el CONTEXTO solo especifica esta tarifa para transferencias urgentes. No hay información en el CONTEXTO sobre una tarifa para transferencias no urgentes.\", \"correcta\": false }"
+}

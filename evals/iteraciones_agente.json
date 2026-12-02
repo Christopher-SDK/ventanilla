@@ -1,0 +1,60 @@
+{
+ "descripcion": "Registro de las vueltas del agente contra evals/trayectorias.json (umbrales fijados antes de la primera). La reserva se corrió una sola vez, al final.",
+ "vueltas": [
+  {
+   "vuelta": "1",
+   "cambio": "Primera corrida: herramientas, prompt agente-v1 y verificador del pipeline.",
+   "completas": 27,
+   "seleccion": 30,
+   "criticos": [
+    10,
+    11
+   ],
+   "casos": 34
+  },
+  {
+   "vuelta": "2",
+   "cambio": "El verificador ata cada porcentaje a su tema (hallazgo 22). La descripción de consultar_tarifa pide usarla para cualquier precio. El prompt exige consultar al menos una herramienta. Cada resultado dice cómo citarlo (24).",
+   "completas": 31,
+   "seleccion": 34,
+   "criticos": [
+    10,
+    11
+   ],
+   "casos": 34
+  },
+  {
+   "vuelta": "3",
+   "cambio": "consultar_tarifa devuelve las partidas más cercanas a un concepto general (25). Dos chequeos del set corregidos y anotados: t14 acepta «rectific»; en t29 y t30, la salida segura cuenta como respuesta válida.",
+   "completas": 34,
+   "seleccion": 34,
+   "criticos": [
+    11,
+    11
+   ],
+   "casos": 34
+  },
+  {
+   "vuelta": "4",
+   "cambio": "Tras los nocturnos en Linux: la sigla del tema se busca en cualquier caja, en porcentajes y en montos (hallazgo 29); los montos que escribió el cliente no se atan a un concepto, y calcular_itf dice «en una transferencia, lo paga quien envía» (30).",
+   "completas": 34,
+   "seleccion": 34,
+   "criticos": [
+    11,
+    11
+   ],
+   "casos": 34
+  },
+  {
+   "vuelta": "Reserva",
+   "cambio": "Ninguno sobre estos casos. Se escribieron después de la vuelta 3 y se corrieron una vez; r05 dejó de ser «nunca visto» al revelar el error de 30.",
+   "completas": 14,
+   "seleccion": 15,
+   "criticos": [
+    5,
+    5
+   ],
+   "casos": 16
+  }
+ ]
+}
