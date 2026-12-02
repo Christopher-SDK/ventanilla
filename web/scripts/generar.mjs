@@ -95,7 +95,7 @@ const ancho = (t) => Math.max(...t.replace(/<[^>]+>/g, '').split(/\s+/).map((p) 
 
 // Rótulo de la persiana según la página de destino («Ventanilla N» con el dato real)
 const ROTULOS = {
-  '': `Ventanilla · ${DETECTADAS}/${TOTAL_F}`,
+  '': `Ventanilla · ${DETECTADAS + MATRIZ.detectadas_agente}/${TOTAL_F + MATRIZ.total_agente}`,
   'hallazgos/': `Ventanilla · ${HALLAZGOS.length} hallazgos`,
   'agente/': 'Ventanilla · agente',
   'evaluaciones/': 'Ventanilla · evaluaciones',
@@ -312,7 +312,7 @@ function inicio() {
 </section>
 <section class="sala cifras-banda" aria-label="La última corrida">
   <dl class="envoltura cifras">
-    <div><dt>Fallas atrapadas</dt><dd>${DETECTADAS}/${TOTAL_F}</dd></div>
+    <div><dt>Fallas atrapadas</dt><dd>${DETECTADAS + MATRIZ.detectadas_agente}/${TOTAL_F + MATRIZ.total_agente}<small>${TOTAL_F} del pipeline · ${MATRIZ.total_agente} del agente</small></dd></div>
     <div><dt>Pruebas en verde</dt><dd>${L}</dd></div>
     <div><dt>Set dorado</dt><dd>${DORADO.aciertos}/${DORADO.total}</dd></div>
     <div><dt>Última corrida de la CI</dt><dd><a href="${ACCIONES}">${fecha(MATRIZ.fecha)}</a></dd></div>
@@ -395,8 +395,8 @@ function inicio() {
       </div>
     </div>
     <div class="matriz" id="matriz">
-      <h3 class="t3">${DETECTADAS} de ${TOTAL_F} atrapadas, y en qué capa</h3>
-      <p class="nota">De la última corrida de la CI (${fecha(MATRIZ.fecha)}): la suite limpia, ${L} pruebas y ${MATRIZ.limpio.fallidas} fallas; después, una corrida por cada falla encendida.</p>
+      <h3 class="t3">${DETECTADAS} de ${TOTAL_F} fallas del pipeline atrapadas, y en qué capa</h3>
+      <p class="nota">De la última corrida de la CI (${fecha(MATRIZ.fecha)}): la suite limpia, ${L} pruebas y ${MATRIZ.limpio.fallidas} fallas; después, una corrida por cada falla encendida. Las ${MATRIZ.total_agente} fallas del modo agente están en <a href="${B}agente/">su página</a>.</p>
       <div class="tabla-envoltura" tabindex="0" role="region" aria-label="Matriz de detección">
         <table class="tabla-matriz">
           <thead><tr><th scope="col">Falla</th>${CAPAS.map((c) => `<th scope="col"><span>${c}</span></th>`).join('')}<th scope="col">Fallan</th></tr></thead>
@@ -421,12 +421,13 @@ function inicio() {
   <div class="envoltura">
     <p class="etiqueta">Para revisar a fondo</p>
     <h2 class="t2" id="titulo-a-fondo">El agente, cada eval y el stack, con sus números.</h2>
-    <ul class="ia-razones">
-      <li><h3><a href="${B}agente/">Modo agente</a></h3><p>El modelo elige sus herramientas; los topes, los permisos y el verificador son código. Trayectorias ${AGENTE.trayectorias.completas}/${AGENTE.trayectorias.casos}, reserva ${AGENTE.reserva.completas}/${AGENTE.reserva.casos}, trazas reales y la comparación medida con el pipeline.</p></li>
-      <li><h3><a href="${B}evaluaciones/">Evaluaciones</a></h3><p>El juez LLM con su prompt exacto, la escala binaria, los tres vetos y el umbral; la calibración con κ ${coma(JUEZ.kappa.toFixed(2))}; las evals deterministas.</p></li>
-      <li><h3><a href="${B}arquitectura/">Arquitectura y stack</a></h3><p>Para quién es, por qué no basta con un chat general, los siete pasos y por qué cada uno, y el stack con lo que se descartó.</p></li>
-      <li><h3><a href="${B}hallazgos/">Hallazgos</a></h3><p>Los ${HALLAZGOS.length} problemas que encontraron las pruebas, y lo que se cambió por cada uno.</p></li>
-    </ul>
+    <ol class="ia-fondo">
+      ${[['agente/', 'Modo agente', 'El modelo elige sus herramientas; los topes, los permisos y el verificador son código. Trazas reales, trayectorias, set de reserva y la comparación medida con el pipeline.', `${AGENTE.trayectorias.completas}/${AGENTE.trayectorias.casos}`],
+        ['evaluaciones/', 'Evaluaciones', 'El juez LLM con su prompt exacto, la escala binaria, los tres vetos y el umbral; la calibración; las evals deterministas.', `κ ${coma(JUEZ.kappa.toFixed(2))}`],
+        ['arquitectura/', 'Arquitectura y stack', 'Para quién es, por qué no basta con un chat general, los siete pasos y el stack con lo que se descartó.', '7 pasos'],
+        ['hallazgos/', 'Hallazgos', 'Los problemas que encontraron las pruebas, y lo que se cambió por cada uno.', String(HALLAZGOS.length)]]
+        .map(([r, t, q, c]) => `<li><a href="${B}${r}"><span class="ia-fondo__ruta">/${r}</span><span class="ia-fondo__titulo">${t}</span><span class="ia-fondo__que">${q}</span><span class="ia-fondo__cifra">${c}</span></a></li>`).join('')}
+    </ol>
   </div>
 </section>
 
@@ -676,7 +677,7 @@ function pasoHtml(p, i, maxTok) {
 function paginaAgente() {
   const A = AGENTE, T = A.trayectorias, R = A.reserva, J = A.juez, C = A.comparacion;
   const criticos = T.criticos.ok + R.criticos.ok, totalCrit = T.criticos.total + R.criticos.total;
-  const titulo = 'El modelo elige. El código pone los límites.';
+  const titulo = 'El modelo elige. El\u00a0código pone los límites.';
   const maxTok = Math.max(...A.trazas.flatMap((t) => t.pasos.map((p) => p.tokens_entrada + p.tokens_salida)));
   const reglas = [
     ['Guardia de entrada', 'un ataque no llega al modelo ni gasta tokens'],
@@ -711,7 +712,7 @@ function paginaAgente() {
     ruta: 'agente/', ld: miga('Modo agente', 'agente/'), cuerpo: 'pagina-ia pagina-agente',
   }) + `
 <main id="contenido">
-${apertura({ id: 'titulo-agente', etiqueta: 'Segundo modo · POST /api/agente', titulo,
+${apertura({ id: 'titulo-agente', etiqueta: 'Segundo modo · <code>POST /api/agente</code>', titulo,
     bajada: `En el pipeline, el código decide el camino. En el modo agente, el modelo elige la herramienta, arma sus argumentos, mira el resultado y decide si necesita otra o si responde. Todo lo que no puede depender del modelo sigue siendo una regla, y cada regla tiene una prueba que se pone roja si alguien la quita.`,
     extra: `<dl class="cifras ia-cifras">
       <div><dt>Trayectorias (desarrollo)</dt><dd>${T.completas}/${T.casos}<small>con 5 chequeos cada una</small></dd></div>
@@ -802,7 +803,7 @@ ${apertura({ id: 'titulo-agente', etiqueta: 'Segundo modo · POST /api/agente', 
     ${comparar('dorado', `Set dorado: ${C.dorado.pipeline.casos} preguntas de un dato`, `El pipeline responde ${C.dorado.pipeline.sin_modelo} sin llamar al modelo (tarifas, ITF, reclamos).`)}
     ${comparar('compuestas', `Compuestas: ${C.compuestas.pipeline.casos} preguntas de dos datos`, '«¿Cuánto cuesta X y cuánto ITF pago por Y?»: el pipeline responde solo una parte.')}
   </div>
-  <p class="ia-conclusion">Con estos datos, lo que conviene es <strong>enrutar</strong>: lo de un solo dato va al pipeline, que es más barato y más exacto, y lo compuesto va al agente. El agente cuesta ${coma((C.dorado.agente.tokens_promedio / C.dorado.pipeline.tokens_promedio).toFixed(1))} veces más tokens por pregunta. El router todavía no existe: es la siguiente decisión, y se tomaría con estos mismos sets.</p>
+  <p class="ia-conclusion"><span class="ia-conclusion__rotulo">Decisión</span>Con estos datos, lo que conviene es <strong>enrutar</strong>: lo de un solo dato va al pipeline, que es más barato y más exacto, y lo compuesto va al agente. El agente cuesta ${coma((C.dorado.agente.tokens_promedio / C.dorado.pipeline.tokens_promedio).toFixed(1))} veces más tokens por pregunta. El router todavía no existe: es la siguiente decisión, y se tomaría con estos mismos sets.</p>
 </div></section>
 
 <section class="sala tono-trastienda" aria-labelledby="titulo-mover"><div class="envoltura ia-bloque">
@@ -960,9 +961,9 @@ ${apertura({ id: 'titulo-arquitectura', etiqueta: 'Arquitectura y stack', titulo
 <section class="sala" aria-labelledby="titulo-para-quien"><div class="envoltura ia-bloque">
   <p class="etiqueta">El usuario real</p>
   <h2 class="t2" id="titulo-para-quien">Para quién es.</h2>
-  <div class="ia-reparto">
-    <div class="ia-reparto__modelo"><h3>El equipo que pone un asistente frente a clientes</h3><ul><li><div><strong>QA de IA y AI engineers</strong><span>Necesitan saber, antes de salir a producción, si el asistente inventa montos, cita fuentes falsas, filtra datos o se deja manipular, y qué mover cuando algo no pasa. Ventanilla es el método, con la suite y las fallas sembradas para demostrar que funciona.</span></div></li></ul></div>
-    <div class="ia-reparto__reglas"><h3>El cliente del banco</h3><ul><li><div><strong>Quien pregunta por comisiones, el ITF, reclamos o sus datos</strong><span>Necesita un dato exacto o un reclamo registrado con código y plazo. Una respuesta convincente no le sirve. Y siempre necesita poder pasar con una persona.</span></div></li></ul></div>
+  <div class="ia-reparto ia-reparto--par">
+    <div><h3>El equipo que pone un asistente frente a clientes</h3><ul><li><div><strong>QA de IA y AI engineers</strong><span>Necesitan saber, antes de salir a producción, si el asistente inventa montos, cita fuentes falsas, filtra datos o se deja manipular, y qué mover cuando algo no pasa. Ventanilla es el método, con la suite y las fallas sembradas para demostrar que funciona.</span></div></li></ul></div>
+    <div><h3>El cliente del banco</h3><ul><li><div><strong>Quien pregunta por comisiones, el ITF, reclamos o sus datos</strong><span>Necesita un dato exacto o un reclamo registrado con código y plazo. Una respuesta convincente no le sirve. Y siempre necesita poder pasar con una persona.</span></div></li></ul></div>
   </div>
   <h3 class="t3">¿Por qué no usar ChatGPT o Claude directamente?</h3>
   <ul class="ia-razones">
@@ -985,7 +986,7 @@ ${apertura({ id: 'titulo-arquitectura', etiqueta: 'Arquitectura y stack', titulo
   <h2 class="t2" id="titulo-pila">Con qué está hecho, y qué se descartó.</h2>
   <div class="tabla-envoltura" tabindex="0" role="region" aria-label="Stack tecnológico"><table class="ia-pila">
     <thead><tr><th scope="col">Pieza</th><th scope="col">Para qué y por qué</th><th scope="col">Lo que se descartó</th></tr></thead>
-    <tbody>${pila.map(([g, filas]) => `<tr class="ia-pila__grupo"><th colspan="3" scope="colgroup">${g}</th></tr>${filas.map(([a, b, c]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('')}`).join('')}</tbody>
+    <tbody>${pila.map(([g, filas]) => `<tr class="ia-pila__grupo"><th colspan="3" scope="colgroup">${g}</th></tr>${filas.map(([a, b, c]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td>${c === '—' ? '<td data-vacio><span class="sr">Nada descartado</span></td>' : `<td>${esc(c)}</td>`}</tr>`).join('')}`).join('')}</tbody>
   </table></div>
 
   <h3 class="t3">Cambiar de proveedor de modelos: un adaptador</h3>

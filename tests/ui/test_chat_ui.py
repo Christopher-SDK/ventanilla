@@ -220,3 +220,16 @@ def test_axe_sin_violaciones_con_la_traza_abierta(navegador, url, esquema):
     resultado = Axe().run(pg, options={"runOnly": ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]})
     assert resultado.violations_count == 0, resultado.generate_report()
     pg.close()
+
+
+def test_las_negritas_del_modelo_se_muestran_sin_interpretar_html(navegador, url):
+    pg = navegador.new_page()
+    pg.goto(url)
+    pg.evaluate("""() => { const t = '**Monto:** S/ 7,00 **<img src=x onerror=window.__xss=3>**';
+      window.fetch = async () => new Response(JSON.stringify({texto: t, tipo: 'respuesta', fuentes: [], aviso: ''}), {status: 200}); }""")
+    pg.fill("#mensaje", "hola")
+    pg.keyboard.press("Enter")
+    ultimo = pg.locator(".msg.asistente").last
+    expect(ultimo.locator("strong").first).to_have_text("Monto:")
+    assert pg.evaluate("window.__xss") is None and pg.locator(".log img").count() == 0
+    pg.close()

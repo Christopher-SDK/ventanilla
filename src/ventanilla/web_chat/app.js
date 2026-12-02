@@ -12,7 +12,10 @@ function agregar(rol, texto, extra = {}) {
   quien.className = 'quien';
   quien.textContent = rol === 'cliente' ? 'Tú' : 'Ventanilla';
   const p = document.createElement('p');
-  p.textContent = texto;
+  // **negritas** del modelo como <strong>, armadas con nodos de texto: nunca se interpreta HTML del modelo
+  texto.split(/\*\*([^*\n]+)\*\*/).forEach((parte, i) => {
+    if (i % 2) { const b = document.createElement('strong'); b.textContent = parte; p.append(b); } else p.append(document.createTextNode(parte));
+  });
   li.append(quien, p);
   if (extra.fuentes && extra.fuentes.length) {
     const f = document.createElement('p');
