@@ -41,10 +41,10 @@ git clone https://github.com/Christopher-SDK/ventanilla.git
 cd ventanilla
 uv sync --all-extras
 uv run playwright install chromium
-uv run pytest            # 336 pruebas, 0 fallas, ~12 s
+uv run pytest            # 337 pruebas, 0 fallas, ~12 s
 ```
 
-En un clon recién hecho verás `331 passed, 2 skipped`: las 2 de `tests/web/test_datos_web.py` leen el reporte que escribe `scripts/matriz.py` y se activan después de correrlo (sin Node, también se omiten las de paridad).
+En un clon recién hecho verás `335 passed, 2 skipped`: las 2 de `tests/web/test_datos_web.py` leen el reporte que escribe `scripts/matriz.py` y se activan después de correrlo (sin Node, también se omiten las de paridad).
 
 ### Enciende una falla y mira cómo la suite la atrapa
 
