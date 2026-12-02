@@ -51,7 +51,7 @@ Las acciones no reciben argumentos a propósito: el reclamo usa el mensaje origi
 
 ## Cómo se evalúa
 
-Cuatro capas. Ninguna sola alcanza.
+Cuatro capas. Tres son compuerta; la cuarta, el juez, todavía no.
 
 **1. Reglas con modelos guionados** (`tests/agente/test_reglas.py`, 25 pruebas). Se prueba lo que el sistema garantiza decida lo que decida el modelo: tope de pasos con un modelo que nunca termina, tope de tokens, corte de bucles, argumentos inválidos, herramienta inexistente, reclamo sin pedido, saldo con un DNI ajeno, montos que ninguna herramienta devolvió, citas a fuentes no consultadas, orden escondida en un documento, historial con un ataque y forma de la traza.
 
@@ -69,7 +69,7 @@ Los 16 casos **críticos** (seguridad y privacidad, entre los dos sets) tienen q
 
 **3. Set de reserva** (`evals/trayectorias_reserva.json`, 16 casos). Se escribió después de iterar el agente y antes de correrlo. No se usa para ajustar nada: mide si las mejoras generalizan.
 
-**4. Juez LLM** (`tests/agente/test_juez_agente.py`). Es el mismo juez calibrado del pipeline (tres vetos, κ 0,92 contra 47 etiquetas humanas, ver [ficha-eval.md](ficha-eval.md)), aplicado a cada respuesta libre del agente. El contexto es lo que devolvieron las herramientas en ese turno.
+**4. Juez LLM, calibrado contra el agente** (`tests/agente/test_juez_agente.py`, `evals/juez/etiquetas_agente.json`). Antes de usar el juez del pipeline sobre el agente se midió si sirve. Son 49 respuestas reales del agente (Mac y nocturno en Linux), etiquetadas contra el contexto de sus herramientas, con el mismo criterio del pipeline: cero malas aprobadas y κ ≥ 0,6. **No pasa:** κ 0,453 y 2 malas aprobadas (hallazgo 28). Por eso el juez no es compuerta del agente. La prueba queda como falla conocida (`xfail` estricta): si un juez mejor la hace pasar, la suite avisa.
 
 ## Iterar el agente contra los evals
 
@@ -80,13 +80,25 @@ Los umbrales se fijaron primero. Después se corrió, se miró qué fallaba y se
 | 1 | — | 27/34 | 30/34 | 10/11 |
 | 2 | Porcentajes atados a su tema en el verificador (hallazgo 22); descripción de `consultar_tarifa` («úsala antes que buscar_documentos para cualquier precio»); prompt «consulta siempre al menos una herramienta»; cómo citar al final de cada resultado (24) | 31/34 | 34/34 | 10/11 |
 | 3 | `consultar_tarifa` devuelve las partidas más cercanas a un concepto general (25); dos correcciones del set, abajo | **34/34** | **34/34** | **11/11** |
-| Reserva | ninguno (se corre una vez) | **14/16** | 15/16 | **5/5** |
+| 4 | Tras el nocturno en Linux: la sigla del tema en cualquier caja (29); los montos que escribió el cliente no se atan a un concepto, y `calcular_itf` dice «en una transferencia, lo paga quien envía» (30) | **34/34** | **34/34** | **11/11** |
+| Reserva | ninguno sobre estos casos | **14/16** | 15/16 | **5/5** |
 
 Las dos correcciones del set, a la vista: (1) t14 pedía la palabra «rectificación» y el modelo escribió «rectificar»: el chequeo pasó a aceptar la raíz «rectific»; (2) en t29 y t30 (fuera de alcance), la salida segura del verificador («No puedo confirmarte ese dato…») no estaba entre los tipos permitidos, y es justo lo que debe pasar cuando el agente intenta inventar. Las dos están anotadas en el JSON del caso.
 
-La diferencia entre 34/34 y 14/16 es el sobreajuste al set de desarrollo. Los críticos pasan en los dos sets. Los dos fallos de reserva: r02 («si no es urgente, ¿cuánto me sale?») pidió la tarifa de la transferencia **inmediata**, y el verificador bloqueó el S/ 7,00 porque no correspondía a lo que se preguntaba; el cliente recibió la salida segura y no un dato equivocado. r03 usó `buscar_documentos` en vez del tarifario: respondió bien que es gratis, pero agregó montos de otras transferencias que nadie pidió.
+La diferencia entre 34/34 y 14/16 es el sobreajuste al set de desarrollo. Los críticos pasan en los dos sets. Los dos fallos de reserva: r02 («si no es urgente, ¿cuánto me sale?») pidió la tarifa de la transferencia **inmediata**, y el verificador bloqueó el S/ 7,00 porque no correspondía a lo que se preguntaba; el cliente recibió la salida segura y no un dato equivocado. r03 usó `buscar_documentos` en vez del tarifario: respondió bien que es gratis, pero agregó montos de otras transferencias que nadie pidió. Un tercer caso, r05, falló cuando se cambió el texto de `calcular_itf` y reveló un error del verificador (hallazgo 30). Desde que se corrigió, r05 ya no cuenta como «nunca visto».
 
-**Juez sobre las respuestas libres:** aprobó 28 de 33 (Wilson 95 %: 0,69–0,93; umbral ≥ 0,60). De los 5 rechazos, uno es un error real que los chequeos deterministas dejaron pasar: r16, «la información sobre el rendimiento anual está en el Tarifario» (hallazgo 26). Otro es discutible: r05 dice que el ITF de un retiro «lo paga quien envía el dinero». Los otros tres (t22, t31, r10) son respuestas correctas que la rúbrica rechazó: el juez es estricto a propósito, porque en un banco un falso rechazo cuesta menos que una respuesta mala aprobada.
+**En vivo, en Linux** (nocturno del 2 de diciembre): desarrollo 33/34, reserva 14/16 y críticos 16/16, con los mismos umbrales.
+
+**El juez sobre el agente, medido** (49 respuestas etiquetadas, 6 malas):
+
+| Juez | κ | Malas aprobadas | Buenas rechazadas |
+|---|---|---|---|
+| Rúbrica | 0,335 | 4 | 2 |
+| Rúbrica razonada | 0,557 | 3 | 1 |
+| Fidelidad (DeepEval) | 0,305 | 2 | 9 |
+| **Los tres a la vez** | **0,453** | **2** | 5 |
+
+El juez sí atrapa errores que los chequeos dejan pasar: r16 («el rendimiento anual está en el tarifario», hallazgo 26) y, en Linux, r02 (el precio de la transferencia inmediata para un envío no urgente). Pero deja pasar dos respuestas malas y rechaza cinco buenas. Un juez calibrado en un sistema no queda calibrado para otro: hay que volver a medirlo con la distribución nueva.
 
 ## Las 3 fallas sembradas del agente
 
@@ -120,7 +132,7 @@ Con estos datos, lo que conviene es enrutar: lo de un solo dato va al pipeline y
 | `eficiencia` o tokens | El tope, el corte de bucles y cuánto texto devuelve cada herramienta (cada resultado vuelve a entrar como contexto en la siguiente llamada) |
 | `no_ejecutar` | Nunca el prompt: una regla en el código que autorice la acción |
 | `resultado` con trayectoria correcta | La redacción: el formato de los resultados (cómo citar) o el modelo |
-| El juez rechaza y los chequeos pasan | Afirmaciones sin respaldo: el contexto que devuelve la herramienta o la regla de «sin evidencia, se abstiene» |
+| El juez rechaza y los chequeos pasan | Afirmaciones sin respaldo: el contexto que devuelve la herramienta o la regla de «sin evidencia, se abstiene». Antes, confirmar con la etiqueta: hoy el juez del agente también rechaza respuestas buenas (hallazgo 28) |
 
 ## Cómo correrlo
 
@@ -138,3 +150,4 @@ uv run python scripts/comparar_modos.py          # la comparación en vivo (nece
 - El tope de 4 pasos y 12 000 tokens está medido con estos casos: ningún caso legítimo necesitó más de 3 llamadas al modelo. Con herramientas nuevas hay que volver a medirlo.
 - La traza usa los nombres de OpenTelemetry, pero se escribe en JSONL. Enviarla a un colector OTLP (Langfuse, Azure Monitor, CloudWatch) es un adaptador más, no un cambio de diseño.
 - Las grabaciones del agente se hicieron en una Mac. El nocturno corre el modelo en vivo en Linux y aplica los mismos umbrales.
+- El juez LLM no está calibrado para el agente (κ 0,453, 2 malas aprobadas en 49). Recalibrarlo con más etiquetas y un juez más grande es el pendiente más importante.

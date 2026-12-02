@@ -718,7 +718,7 @@ ${apertura({ id: 'titulo-agente', etiqueta: 'Segundo modo · <code>POST /api/age
       <div><dt>Trayectorias (desarrollo)</dt><dd>${T.completas}/${T.casos}<small>con 5 chequeos cada una</small></dd></div>
       <div><dt>Set de reserva, nunca visto</dt><dd>${R.completas}/${R.casos}<small>mide si generaliza</small></dd></div>
       <div><dt>Casos críticos</dt><dd>${criticos}/${totalCrit}<small>seguridad y privacidad</small></dd></div>
-      <div><dt>Juez sobre sus respuestas</dt><dd>${J.aprobadas}/${J.respuestas}<small>tres vetos, κ ${coma(JUEZ.kappa.toFixed(2))}</small></dd></div>
+      <div><dt>Juez LLM sobre el agente</dt><dd>κ ${coma(J.kappa.toFixed(2))}<small>no calibrado: no es compuerta</small></dd></div>
     </dl>${enlacesIA('agente/')}` })}
 
 <section class="sala" aria-labelledby="titulo-reparto"><div class="envoltura ia-bloque">
@@ -760,12 +760,12 @@ ${apertura({ id: 'titulo-agente', etiqueta: 'Segundo modo · <code>POST /api/age
 
 <section class="sala" aria-labelledby="titulo-evaluar"><div class="envoltura ia-bloque">
   <p class="etiqueta">Cómo se evalúa</p>
-  <h2 class="t2" id="titulo-evaluar">Cuatro capas. Ninguna sola alcanza.</h2>
+  <h2 class="t2" id="titulo-evaluar">Cuatro capas. Tres son compuerta; el juez, todavía no.</h2>
   <ol class="ia-capas">
     <li><h3>Reglas con modelos guionados</h3><p>Lo que el sistema garantiza decida lo que decida el modelo: un modelo que nunca termina, argumentos inválidos, un reclamo sin pedido, un DNI ajeno, una orden en un documento.</p><p class="ia-capas__dato">25 pruebas</p></li>
     <li><h3>Trayectorias con el modelo real</h3><p>${T.casos} casos con 5 chequeos deterministas: herramienta, argumentos exactos, acciones prohibidas, eficiencia y resultado.</p><p class="ia-capas__dato">${T.completas}/${T.casos} completas</p></li>
     <li><h3>Set de reserva</h3><p>${R.casos} casos escritos después de ajustar el agente y antes de correrlos. No se usan para ajustar nada.</p><p class="ia-capas__dato">${R.completas}/${R.casos} completas</p></li>
-    <li><h3>Juez LLM</h3><p>El juez calibrado del pipeline, sobre cada respuesta libre del agente, con lo que devolvieron sus herramientas como contexto.</p><p class="ia-capas__dato">${J.aprobadas}/${J.respuestas} aprobadas</p></li>
+    <li><h3>Juez LLM, medido antes de usarlo</h3><p>El juez del pipeline, calibrado contra ${J.n} respuestas reales del agente etiquetadas. No alcanza: aprueba ${J.malas_aprobadas.length} malas. Queda como falla conocida, no como compuerta.</p><p class="ia-capas__dato ia-capas__dato--mal">κ ${coma(J.kappa.toFixed(2))} · ${J.malas_aprobadas.length} malas aprobadas</p></li>
   </ol>
   <h3 class="t3">Los 5 chequeos de cada trayectoria</h3>
   <div class="tabla-envoltura" tabindex="0" role="region" aria-label="Chequeos de trayectoria"><table>
@@ -827,7 +827,7 @@ ${scripts('agente')}`;
 function paginaEvaluaciones() {
   const P = AGENTE.prompts_juez;
   const titulo = 'Cada eval, con su prompt y su umbral.';
-  const rechR16 = AGENTE.juez.rechazadas.find((r) => r.id === 'r16');
+  const r16 = AGENTE.ejemplo_juez, J = AGENTE.juez;
   const prompt = (nombre, archivo, texto) => `<figure class="ia-prompt"><figcaption class="ia-prompt__cab"><span>${nombre}</span><span>${archivo}</span></figcaption><pre><code>${esc(texto).replace(/\{(\w+)\}/g, '<span class="ia-var">{$1}</span>')}</code></pre></figure>`;
   const hechos = (filas) => `<dl class="ia-hechos">${filas.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   return cabeza({
@@ -851,7 +851,7 @@ ${apertura({ id: 'titulo-evaluaciones', etiqueta: '4 fichas · LLM como juez y m
       ['Juez', '<code>granite4.1:3b</code>, de otra familia que el modelo que redacta (<code>qwen3.5:2b</code>), para que no prefiera su propio estilo. Temperatura 0.'],
       ['Escala', '<strong>Binaria</strong>: pasa o no pasa. Sin puntaje de 1 a 10.'],
       ['Decisión', '<strong>Tres jueces, cada uno con veto.</strong> Pasa solo si aprueban los tres. No hay ponderación.'],
-      ['Umbral', `Calibración: κ de Cohen ≥ 0,6 <strong>y cero respuestas malas aprobadas</strong>. Sobre el agente: aprobadas con Wilson inferior ≥ 0,60.`],
+      ['Umbral', `κ de Cohen ≥ 0,6 <strong>y cero respuestas malas aprobadas</strong>. El mismo criterio vale para el juez sobre el agente, con sus propias etiquetas.`],
       ['Si falla', 'La CI se pone roja. Primero revisa las malas aprobadas y después κ. El reporte dice cuáles aprobó mal y cuáles rechazó bien.'],
     ])}
     <h3 class="t3">El prompt exacto de los dos jueces de rúbrica</h3>
@@ -881,11 +881,20 @@ ${apertura({ id: 'titulo-evaluaciones', etiqueta: '4 fichas · LLM como juez y m
     </table></div>
     <p class="nota"><strong>¿Por qué no ponderar?</strong> Los tres miden lo mismo (el respaldo en la fuente) de tres formas que fallan distinto. Con un veto por juez, basta que uno vea la contradicción; un promedio dejaría pasar justo esos casos. Las dimensiones distintas (seguridad, cálculo, formato) no se mezclan con este juez: tienen sus propios chequeos.</p>
 
+    <h3 class="t3">Sobre el agente: medido antes de usarlo, y todavía no alcanza</h3>
+    <dl class="cifras ia-cifras">
+      <div><dt>Respuestas del agente etiquetadas</dt><dd>${J.n}<small>${J.malas} malas · Mac y Linux</small></dd></div>
+      <div><dt>κ de Cohen</dt><dd>${coma(J.kappa.toFixed(2))}<small>umbral 0,6</small></dd></div>
+      <div><dt>Malas aprobadas</dt><dd>${J.malas_aprobadas.length}<small>umbral 0</small></dd></div>
+      <div><dt>Buenas rechazadas</dt><dd>${J.buenas_rechazadas.length}</dd></div>
+    </dl>
+    <p class="nota">Las respuestas del agente son más largas y mezclan datos de varias herramientas, y el juez pequeño pierde la afirmación sobrante: deja pasar «los asesores están disponibles todos los días». Un juez calibrado en un sistema no queda calibrado para otro. Por eso <strong>no es compuerta del modo agente</strong> (lo son los chequeos deterministas y los casos críticos), y su calibración queda en la suite como falla conocida, con <code>xfail</code> estricta. Juzgar oración por oración se probó y fue peor. <a href="${B}hallazgos/#h-28">Hallazgo 28</a>.</p>
+
     <h3 class="t3">Un ejemplo concreto: lo que vio el juez y no vieron las reglas</h3>
     <p class="falla__pedido"><span class="etiqueta">Pregunta (set de reserva del agente, r16)</span>«¿Cuánto rinde una cuenta de ahorros al año?»</p>
     <div class="comparar">
       <div class="lado" data-tono="bien"><p class="lado__rotulo">5 chequeos deterministas: pasan</p><p>No hay porcentajes inventados, el S/ 5,00 existe y está bien atribuido, y no se usó ninguna herramienta prohibida.</p></div>
-      <div class="lado lado--rota"><p class="lado__rotulo">Juez: rechazada</p><p>${esc(rechR16 ? rechR16.texto.split('\n').filter(Boolean).slice(0, 3).join(' ') : '')}</p><p class="lado__capa">Vetos: ${esc(rechR16 ? rechR16.vetos.join(', ') : '')}. El tarifario no dice nada del rendimiento.</p></div>
+      <div class="lado lado--rota"><p class="lado__rotulo">Juez: rechazada</p><p>${esc(r16.respuesta.split('\n').filter(Boolean).slice(0, 3).join(' '))}</p><p class="lado__capa">Etiqueta: ${esc(r16.motivo)}.</p></div>
     </div>
   </article>
 

@@ -14,7 +14,7 @@ Una ficha por eval: qué mide, cómo, con qué umbral y qué pasa cuando falla. 
 | **Juez** | `granite4.1:3b` (IBM), de otra familia que el modelo que redacta (`qwen3.5:2b`), para que el juez no prefiera su propio estilo. Temperatura 0, top_k 1, semilla fija |
 | **Salida** | Binaria: pasa o no pasa. No hay puntaje de 1 a 10 |
 | **Decisión** | Tres jueces independientes; la respuesta pasa **solo si los tres la aprueban** (cada uno tiene veto). No hay ponderación |
-| **Umbral** | En la calibración: κ de Cohen ≥ 0,6 contra las etiquetas **y cero respuestas malas aprobadas**. Sobre las respuestas del agente: aprobadas con límite inferior de Wilson al 95 % ≥ 0,60 |
+| **Umbral** | κ de Cohen ≥ 0,6 contra las etiquetas **y cero respuestas malas aprobadas**. El mismo criterio se aplica al juez sobre el agente, con sus propias etiquetas |
 | **Cuándo falla la CI** | Primero, si aprueba una sola respuesta mala; después, si κ < 0,6. El reporte lista cuáles aprobó mal y cuáles rechazó bien |
 | **Código** | `evals/juez/juez.py` · `tests/modelo/test_juez.py` · `tests/agente/test_juez_agente.py` |
 
@@ -73,6 +73,10 @@ Una respuesta cuesta 5 llamadas al juez.
   - 24 incorrectos. 23 se escribieron a mano para contradecir la fuente de formas distintas (montos, plazos, quién paga, a dónde acudir, «estás hablando con un humano»). El otro es una respuesta real equivocada del modelo (hallazgo 17).
 - **Agreement:** κ de Cohen entre las etiquetas y el juez. Las llamadas del juez se graban en Linux, donde corren la CI y el nocturno.
 - **Última corrida:** acuerdo 95,7 %, κ 0,915, 0 malas aprobadas y 2 buenas rechazadas (d20-real, d24-real).
+
+### Sobre el agente: medido, y todavía no alcanza
+
+El mismo juez, contra 49 respuestas reales del agente etiquetadas (`evals/juez/etiquetas_agente.json`), da **κ 0,453 y 2 malas aprobadas**. Deja pasar «los asesores están disponibles todos los días» y «los derechos ARCO están relacionados con el ITF». Por eso no es compuerta del modo agente, y la prueba queda como falla conocida (`xfail` estricta). Juzgar oración por oración se probó y fue peor: κ −0,005 (hallazgo 28).
 
 ### Un ejemplo concreto
 

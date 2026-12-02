@@ -605,6 +605,7 @@ section.ia-apertura { min-height: 0; justify-content: flex-start; }
 .ia-capas h3 { margin: 0 0 6px; font-size: 20px; font-weight: 700; font-stretch: 75%; line-height: 1.15; }
 .ia-capas p { margin: 0; font-size: 15px; color: var(--suave); }
 .ia-capas .ia-capas__dato { margin-top: 10px; font: 600 14px/1.3 var(--mono); color: var(--bien); }
+.ia-capas .ia-capas__dato--mal { color: var(--mal); }
 @media (max-width: 1000px) { .ia-capas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .ia-capas { grid-template-columns: minmax(0, 1fr); } }
 

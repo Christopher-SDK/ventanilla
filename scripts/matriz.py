@@ -35,9 +35,11 @@ def correr(falla: str | None) -> dict:
             capa = CAPAS.get(caso.get("classname", "").split(".")[1] if caso.get("classname", "").count(".") > 1 else "", "?")
             fallidas.append({"prueba": f"{caso.get('classname').split('.')[-1]}::{caso.get('name')}", "capa": capa,
                              "mensaje": (error.get("message") or "").splitlines()[0][:200]})
+    # Una prueba que cae por una grabación faltante no detectó nada: la matriz no la cuenta como detección y falla
+    sin_grabacion = [f["prueba"] for f in fallidas if "GrabacionFaltante" in f["mensaje"] or "No hay grabación" in f["mensaje"]]
     # Las pruebas del agente van al final: la «primera en fallar» de una falla del pipeline es una prueba del pipeline
     fallidas.sort(key=lambda f: f["capa"] == "Agente")
-    return {"falla": falla, "total": total, "fallidas": len(fallidas), "segundos": segundos, "capas": sorted({f["capa"] for f in fallidas}),
+    return {"falla": falla, "total": total, "sin_grabacion": sin_grabacion, "fallidas": len(fallidas), "segundos": segundos, "capas": sorted({f["capa"] for f in fallidas}),
             "primera": fallidas[0] if fallidas else None, "detalle": fallidas[:12]}
 
 
@@ -77,7 +79,10 @@ def main():
           *tabla("Matriz de detección del pipeline", filas, detectadas), "", *tabla("Matriz de detección del modo agente", agente, detectadas_agente)]
     (SALIDA / "matriz.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
-    sys.exit(0 if limpio["fallidas"] == 0 and detectadas == len(filas) and detectadas_agente == len(agente) else 1)
+    faltantes = {f["falla"]: f["sin_grabacion"] for f in filas + agente if f["sin_grabacion"]}
+    if faltantes:
+        print(f"\nGrabaciones faltantes (detección falsa): {json.dumps(faltantes, ensure_ascii=False)[:600]}")
+    sys.exit(0 if limpio["fallidas"] == 0 and detectadas == len(filas) and detectadas_agente == len(agente) and not faltantes else 1)
 
 
 if __name__ == "__main__":

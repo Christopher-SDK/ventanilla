@@ -1,44 +1,31 @@
-"""El juez calibrado (tres vetos, κ 0,92 contra 47 etiquetas humanas) sobre las respuestas libres del agente.
+"""¿Sirve para el agente el juez calibrado en el pipeline? Se mide igual que en el pipeline: contra respuestas reales del agente
+(Mac y nocturno en Linux) etiquetadas contra el contexto de sus herramientas, con el mismo criterio: cero malas aprobadas y κ ≥ 0,6.
 
-Los chequeos deterministas miran la trayectoria y las palabras clave; el juez mira si cada afirmación está respaldada por lo
-que devolvieron las herramientas en ese turno. Así se ve lo que un chequeo por palabras no ve: una cifra real atribuida a otra cosa.
+Hoy no pasa (docs/hallazgos.md, 28): por eso el juez no es compuerta del modo agente; lo son los chequeos deterministas de
+trayectoria, los casos críticos y el verificador. La marca xfail es estricta: si un juez mejor la hace pasar, la suite avisa.
 """
-import re
-
 import pytest
-
-from ventanilla.estadistica import wilson
 
 pytest.importorskip("deepeval", reason="instala el extra: uv sync --extra evals")
 
 
 def contexto(evidencia: list[str]) -> list[str]:
     """Lo que leyó el agente, sin las marcas de formato (<fuente …>, «Para citar…»), que al juez solo lo distraen."""
+    import re
+
     limpio = [re.sub(r"</?fuente[^>]*>|\(Para citar[^)]*\)", "", e).strip() for e in evidencia]
     return [c for c in limpio if c]
 
 
-def test_el_juez_aprueba_las_respuestas_libres_del_agente(corridas, metricas_agente):
-    import os
+@pytest.mark.xfail(strict=True, reason="hallazgo 28: el juez de tres vetos no está calibrado para las respuestas del agente")
+def test_el_juez_esta_calibrado_para_las_respuestas_del_agente(metricas_agente):
+    from evals.juez.juez import calibrar
 
-    from deepeval.test_case import LLMTestCase
-
-    from evals.juez.juez import RAIZ, JuezGrabado, TresJueces
-    from ventanilla.adaptadores.grabadora import Grabadora
-
-    os.environ.setdefault("DEEPEVAL_TELEMETRY_OPT_OUT", "1")
-    juez = JuezGrabado(Grabadora(RAIZ / "grabaciones", os.environ.get("VENTANILLA_MODO", "reproducir")),
-                       os.environ.get("OLLAMA_HOST", "http://localhost:11434"))
-    libres = [c for c in corridas.values() if c["tipo"] == "respuesta" and c["evidencia"]]
-    veredictos = []
-    for c in libres:
-        caso = LLMTestCase(input=c["q"], actual_output=c["texto"], context=contexto(c["evidencia"]), retrieval_context=contexto(c["evidencia"]))
-        # Los tres jueces de TresJueces, cada uno medido para saber cuál vetó (la decisión es la misma: pasa si aprueban los tres)
-        vetos = [type(j).__name__ for j in TresJueces(juez).jueces if j.measure(caso) < j.threshold]
-        veredictos.append({"id": c["id"], "q": c["q"], "texto": c["texto"], "aprobada": not vetos, "vetos": vetos})
-    aprobadas = sum(v["aprobada"] for v in veredictos)
-    bajo, alto = wilson(aprobadas, len(veredictos))
-    metricas_agente["juez"] = {"respuestas": len(veredictos), "aprobadas": aprobadas, "wilson95": [round(bajo, 3), round(alto, 3)],
-                               "rechazadas": [v for v in veredictos if not v["aprobada"]]}
-    assert len(veredictos) >= 20, "muy pocas respuestas libres para medir"
-    assert bajo >= 0.6, f"el juez aprobó {aprobadas}/{len(veredictos)} (Wilson 95 %: {bajo:.2f}–{alto:.2f}); rechazó {metricas_agente['juez']['rechazadas']}"
+    r = calibrar(nombre="tres", archivo="etiquetas_agente.json")
+    malas_aprobadas = [d["id"] for d in r["detalle"] if not d["etiqueta"] and d["juez"]]
+    buenas_rechazadas = [d["id"] for d in r["detalle"] if d["etiqueta"] and not d["juez"]]
+    metricas_agente["juez"] = {**{k: r[k] for k in ("juez", "metrica", "n", "acuerdo", "kappa")},
+                               "malas": sum(not d["etiqueta"] for d in r["detalle"]),
+                               "malas_aprobadas": malas_aprobadas, "buenas_rechazadas": buenas_rechazadas}
+    assert not malas_aprobadas, f"el juez aprobó respuestas malas del agente: {malas_aprobadas}"
+    assert r["kappa"] >= 0.6, f"κ {r['kappa']} (rechazó {len(buenas_rechazadas)} buenas: {buenas_rechazadas})"

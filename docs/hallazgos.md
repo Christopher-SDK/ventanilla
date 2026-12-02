@@ -147,3 +147,27 @@ En el set de reserva, a «¿Cuánto rinde una cuenta de ahorros al año?» el ag
 ## 27. En preguntas simples, el pipeline le gana al agente
 Medido en vivo con el set dorado (28 preguntas de un solo dato): el pipeline acierta 28/28 con 409 tokens de promedio (10 preguntas no llaman al modelo). El agente acierta 24/28 con 2 740 tokens y el doble de latencia. En 6 preguntas compuestas («¿cuánto cuesta X y cuánto ITF pago por Y?»), el pipeline acierta 1/6 (responde solo una de las dos partes) y el agente 4/6.
 **Cambio:** el agente no reemplaza al pipeline: queda como un segundo modo, con su propio endpoint. La recomendación, con estos datos, es enrutar: lo de un solo dato va al pipeline y lo compuesto al agente (docs/agente.md).
+
+## 28. El juez calibrado en el pipeline no sirve tal cual para el agente
+En el nocturno, con el modelo en vivo en Linux, el juez aprobó 25 de 34 respuestas libres del agente (Wilson 0,57, bajo el umbral de 0,60). Entre los rechazos había errores reales que el verificador dejó pasar: a «no es urgente» le dio el precio de la transferencia inmediata, y dijo que los datos personales no se pueden borrar. Pero también había respuestas correctas. La tasa de aprobadas mezclaba dos cosas: la calidad del agente y lo estricto que es el juez.
+No se bajó el umbral: se midió mejor, como en 16. Se etiquetaron 49 respuestas reales del agente (Mac y Linux) contra el contexto que le devolvieron sus herramientas, con el mismo criterio del pipeline (cero malas aprobadas y κ ≥ 0,6).
+
+| Juez (49 respuestas del agente, 6 malas) | κ | Malas aprobadas | Buenas rechazadas |
+|---|---|---|---|
+| Rúbrica | 0,335 | 4 | 2 |
+| Rúbrica razonada | 0,557 | 3 | 1 |
+| Fidelidad (DeepEval) | 0,305 | 2 | 9 |
+| **Los tres a la vez (el del pipeline)** | **0,453** | **2** | 5 |
+| Rúbrica oración por oración | −0,005 | 3 | 22 |
+
+El juez de tres vetos deja pasar «los asesores están disponibles todos los días» y «los derechos ARCO están relacionados con el ITF». Las respuestas del agente son más largas y mezclan datos de varias herramientas, y el juez pequeño pierde la afirmación sobrante. Juzgar oración por oración empeoró todo: sin el resto de la respuesta, el juez rechaza casi todo.
+**Cambio:** el juez no es compuerta del modo agente. Lo son los chequeos deterministas de trayectoria, los casos críticos y el verificador. La calibración sobre el agente queda en la suite como prueba de falla conocida (`xfail` estricta), y si un juez mejor la hace pasar, la suite avisa. Lo siguiente: más etiquetas y un juez más grande, medidos con este mismo set.
+
+## 29. En Linux, «cuál es el porcentaje del itf» perdió el 0,005 %
+El mismo nocturno encontró una regresión del cambio de 22. La regla que ata cada porcentaje a su tema buscaba la sigla «ITF» solo en mayúsculas. Una paráfrasis en minúsculas («cual es el porcentaje del itf») con una respuesta sin la sigla («El porcentaje es 0,005 %») quedaba bloqueada. La prueba metamórfica lo atrapó.
+**Cambio:** la sigla del tema se busca como palabra, en cualquier caja, en la oración y en la pregunta. Hay una prueba de regresión para el caso bueno y para el caso de 22.
+
+## 30. El monto que escribió el cliente se ataba a un concepto
+A «Quiero retirar S/ 800, ¿cuánto ITF se descuenta?», el agente respondió «El ITF de S/ 800 es cero», y el verificador lo bloqueó: S/ 800 no compartía concepto con la línea de la fuente («retirar» y «retiro» tienen raíces distintas). Ese monto no es una afirmación del banco: lo escribió el cliente.
+También cambió el texto de `calcular_itf`: decía «lo paga quien envía el dinero» para cualquier operación, y la fuente lo dice solo de las transferencias.
+**Cambio:** los montos de la pregunta del cliente no pasan por el control de concepto. Se notó en el caso r05 del set de reserva, así que r05 ya no cuenta como caso nunca visto; queda anotado en docs/agente.md.

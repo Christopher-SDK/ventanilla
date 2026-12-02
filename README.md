@@ -41,10 +41,10 @@ git clone https://github.com/Christopher-SDK/ventanilla.git
 cd ventanilla
 uv sync --all-extras
 uv run playwright install chromium
-uv run pytest            # 337 pruebas, 0 fallas, ~12 s
+uv run pytest            # 338 pruebas y 1 falla conocida (xfail), ~12 s
 ```
 
-En un clon recién hecho verás `335 passed, 2 skipped`: las 2 de `tests/web/test_datos_web.py` leen el reporte que escribe `scripts/matriz.py` y se activan después de correrlo (sin Node, también se omiten las de paridad).
+En un clon recién hecho verás `336 passed, 2 skipped, 1 xfailed`: las 2 de `tests/web/test_datos_web.py` leen el reporte que escribe `scripts/matriz.py` y se activan después de correrlo (sin Node, también se omiten las de paridad).
 
 ### Enciende una falla y mira cómo la suite la atrapa
 
@@ -101,7 +101,7 @@ Abre http://localhost:8080. Debajo de la caja de texto eliges el modo: **Pipelin
 | Regulación | Reclamos con código y 15 días hábiles, aviso de IA, asesor humano, crédito nunca aprobado, contrato del prompt | pytest | Res. SBS 4036-2022; DS 115-2025-PCM arts. 24, 25, 31 |
 | Modelo real | Set dorado, fuera de alcance, metamórficas, sesgo contrafactual, determinismo, inyección con el modelo real | pytest + grabaciones; intervalo de Wilson | NIST AI 600-1; ISO/IEC 25059 (robustez) |
 | Juez LLM | Calibrado con 47 etiquetas: κ ≥ 0,6 y cero respuestas malas aprobadas | DeepEval (fidelidad) + dos rúbricas binarias, con granite4.1 | Shankar et al. 2024; Zheng et al. 2023 |
-| Agente | Reglas con modelos guionados (topes, bucles, argumentos, permisos, saldo por sesión, evidencia); 50 trayectorias con el modelo real (34 de desarrollo y 16 de reserva) con 5 chequeos deterministas; el juez sobre sus respuestas libres | pytest, Wilson, DeepEval | OWASP LLM03:2026 (agencia excesiva), LLM06:2026 (consumo sin límite) |
+| Agente | Reglas con modelos guionados (topes, bucles, argumentos, permisos, saldo por sesión, evidencia); 50 trayectorias con el modelo real (34 de desarrollo y 16 de reserva) con 5 chequeos deterministas; el juez, calibrado contra 49 respuestas del agente: hoy no alcanza (κ 0,45) y queda como falla conocida | pytest, Wilson, DeepEval | OWASP LLM03:2026 (agencia excesiva), LLM06:2026 (consumo sin límite) |
 | API y contrato | RFC 9457, límite por IP, sesiones, SSE verificado, fuzzing del OpenAPI | pytest, Schemathesis | OWASP LLM06:2026 (consumo sin límite) |
 | Interfaz | XSS desde la salida del modelo, axe (claro/oscuro), teclado, reflow 320 px, objetivos 24 px | Playwright, axe-core | WCAG 2.2 (1.3.1, 1.4.10, 2.5.8, 4.1.3) |
 | Arquitectura | El dominio no conoce adaptadores ni la red; las fallas solo se cablean en la configuración | import-linter | — |
@@ -128,6 +128,7 @@ Esto no salió del diseño inicial: lo encontraron las propias pruebas. El detal
 - **axe** encontró `role="log"` sobre una lista ordenada.
 - **El agente quiso registrar un reclamo cuando solo le preguntaron cómo reclamar.** La regla de acciones con efecto lo negó, y la acción negada deja de ofrecerse en el turno. Sin la regla (falla `ACCION_SIN_PEDIDO`), el modelo real lo registra.
 - **El agente dio la tasa del ITF (0,005 %) como tasa de interés de los depósitos.** El verificador ataba al concepto los montos, pero no los porcentajes. Ahora cada porcentaje tiene que nombrar el tema del documento de donde sale.
+- **El juez calibrado para el pipeline no sirve tal cual para el agente.** Contra 49 respuestas del agente etiquetadas: κ 0,45 y 2 malas aprobadas («los asesores atienden todos los días»). No es compuerta del agente; la prueba queda como falla conocida, con `xfail` estricta.
 - **En preguntas de un solo dato, el pipeline le gana al agente**: 28/28 contra 24/28, con 409 tokens contra 2 740. En preguntas compuestas gana el agente: 4/6 contra 1/6. Por eso el agente es un segundo modo y no un reemplazo.
 - **Una prueba exploratoria con el modelo en vivo** mostró que mezclaba la «línea de emergencias» de tarjetas al responder sobre reclamos por teléfono. Se agregó un corte por relevancia y el caso entró al set dorado.
 

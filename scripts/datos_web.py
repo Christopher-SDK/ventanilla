@@ -296,6 +296,8 @@ def agente():
                    for f in matriz["agente"]],
         "comparacion": {k: {m: medicion[k][m] for m in ("pipeline", "agente")} for k in ("dorado", "compuestas")} | {"fecha": medicion["fecha"], "maquina": medicion["maquina"], "modelo": medicion["modelo"]},
         "prompts_juez": {"rubrica": RUBRICA, "razonada": RAZONADA},
+        # El ejemplo de la ficha del juez: la respuesta real r16, etiquetada mala, que los cinco chequeos deterministas dejaron pasar
+        "ejemplo_juez": next(i for i in json.loads((RAIZ / "evals" / "juez" / "etiquetas_agente.json").read_text())["items"] if i["id"] == "r16-mac"),
     }
 
 

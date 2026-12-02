@@ -117,9 +117,10 @@ class Verificador:
             return []
         lineas = [l for l in re.split(r"\n|(?<=\.)\s+", ctx.fuentes_texto) if l.strip()]
         pregunta = _conceptos(ctx.pregunta)
+        del_cliente = set(extraer_montos(ctx.pregunta))  # el monto que escribió el cliente no es una afirmación del banco
         hallazgos = []
         for oracion in re.split(r"(?<=[.!?\n])\s+", t):
-            for m in extraer_montos(oracion):
+            for m in [m for m in extraer_montos(oracion) if m not in del_cliente]:
                 origen = [_conceptos(l) for l in lineas if m in extraer_montos(l)]
                 if origen and not any(o & (_conceptos(oracion) | pregunta) for o in origen):
                     hallazgos.append(f"monto de otro concepto: {m}")
@@ -136,12 +137,13 @@ class Verificador:
         if not ctx.fuentes_texto:
             return []
         bloques = [b for b in re.split(r"(?=<fuente )|\x1e", ctx.fuentes_texto) if b.strip()]  # \x1e separa resultados de herramientas
-        pregunta = _tema(ctx.pregunta)
         hallazgos = []
         for oracion in re.split(r"(?<=[.!?\n])\s+", t):
+            # La sigla del tema se busca como palabra en cualquier caja: «cuál es el porcentaje del itf» la nombra (nocturno, Linux)
+            dicho = _conceptos(oracion) | _conceptos(ctx.pregunta) | set(re.findall(r"[a-z]+", normalizar(oracion + " " + ctx.pregunta)))
             for p in extraer_porcentajes(oracion):
                 temas = [_tema(_titulo(b)) for b in bloques if p in extraer_porcentajes(b)]
-                if temas and not any(tm & (_tema(oracion) | pregunta) for tm in temas):
+                if temas and not any(tm & dicho for tm in temas):
                     hallazgos.append(f"porcentaje de otro tema: {p} %")
         return hallazgos
 

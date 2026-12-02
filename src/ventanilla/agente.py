@@ -269,7 +269,7 @@ class Agente:
         centimos = int(soles * 100)
         # «transferencia, depósito o retiro» nombra el concepto: el verificador ata cada monto a la línea de donde sale.
         texto = (f"El ITF de una operación (transferencia, depósito o retiro) de {formatear(centimos)} es {formatear(itf.calcular(centimos))}. "
-                 "Tasa de 0,005 %, truncada al múltiplo de cinco céntimos inferior; lo paga quien envía el dinero.\n"
+                 "Tasa de 0,005 %, truncada al múltiplo de cinco céntimos inferior. En una transferencia, lo paga quien envía el dinero.\n"
                  "(Para citar este dato escribe [fuente: itf] al final de la oración.)")
         obs.anotar(texto, "itf")
         return Resultado(texto)
