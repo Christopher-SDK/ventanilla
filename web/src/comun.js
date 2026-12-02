@@ -87,7 +87,7 @@ export function observar(selector, alVer, margen = '0px 0px -8% 0px') {
   }, { rootMargin: margen });
   piezas.forEach((p) => io.observe(p));
 }
-document.querySelectorAll('main .t2, main .t3, .entrada, .tarjeta, .registro li, .video, .paso-guia, .hallazgo, .ficha__bajada, .comparar, .prueba-roja').forEach((el, i, todos) => {
+document.querySelectorAll('main .t2, main .t3, .entrada, .tarjeta, .registro li, .video, .paso-guia, .hallazgo, .ficha__bajada, .comparar, .prueba-roja, .ia-capas li, .ia-razones li, .ia-cadena li, .ia-flujo > li, .ia-reparto > div, .ia-prompt').forEach((el, i, todos) => {
   if (el.closest('.heroe') || el.closest('.paso') || el.closest('[hidden]')) return;
   el.classList.add('entra');
   const hermanos = [...el.parentElement.children].filter((x) => x.classList.contains('entra'));
@@ -101,7 +101,7 @@ const partes = (c) => c.split(' ').map((t) => { const s = document.createElement
 export function aplicarSO(nuevo) {
   if (nuevo) { so = nuevo; guardar('ventanilla-so', so); }
   raiz.dataset.so = so;
-  document.querySelectorAll('[data-so]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.so === so)));
+  document.querySelectorAll('.so__boton[data-so]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.so === so)));
   document.querySelectorAll('code[data-unix]').forEach((c) => {
     const texto = so === 'win' ? c.dataset.win : c.dataset.unix;
     c.replaceChildren(...partes(texto).flatMap((s, i) => (i ? [document.createTextNode(' '), s] : [s])));

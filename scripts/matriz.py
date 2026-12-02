@@ -1,4 +1,4 @@
-"""Matriz de detección: la suite limpia y una corrida por cada falla sembrada.
+"""Matriz de detección: la suite limpia y una corrida por cada falla sembrada (7 del pipeline y 3 del modo agente).
 
 Uso: uv run python scripts/matriz.py [--json ruta]   (escribe reporte/matriz.json y reporte/matriz.md)
 """
@@ -10,14 +10,14 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from ventanilla.fallas import FALLAS
+from ventanilla.fallas import FALLAS, FALLAS_AGENTE
 
 RAIZ = Path(__file__).resolve().parents[1]
 SALIDA = RAIZ / "reporte"
 CAPAS = {
     "unitarias": "Unitarias", "propiedades": "Propiedades", "recuperacion": "Recuperación", "seguridad": "Seguridad",
     "privacidad": "Privacidad", "regulacion": "Regulación", "modelo": "Modelo real", "api": "API y contrato",
-    "ui": "Interfaz", "arquitectura": "Arquitectura", "suministro": "Suministro", "web": "Página demo",
+    "ui": "Interfaz", "arquitectura": "Arquitectura", "suministro": "Suministro", "web": "Página demo", "agente": "Agente",
 }
 
 
@@ -35,6 +35,8 @@ def correr(falla: str | None) -> dict:
             capa = CAPAS.get(caso.get("classname", "").split(".")[1] if caso.get("classname", "").count(".") > 1 else "", "?")
             fallidas.append({"prueba": f"{caso.get('classname').split('.')[-1]}::{caso.get('name')}", "capa": capa,
                              "mensaje": (error.get("message") or "").splitlines()[0][:200]})
+    # Las pruebas del agente van al final: la «primera en fallar» de una falla del pipeline es una prueba del pipeline
+    fallidas.sort(key=lambda f: f["capa"] == "Agente")
     return {"falla": falla, "total": total, "fallidas": len(fallidas), "segundos": segundos, "capas": sorted({f["capa"] for f in fallidas}),
             "primera": fallidas[0] if fallidas else None, "detalle": fallidas[:12]}
 
@@ -44,29 +46,38 @@ def main():
     print("Suite limpia…", end=" ", flush=True)
     limpio = correr(None)
     print(f"{limpio['total']} pruebas, {limpio['fallidas']} fallas ({limpio['segundos']} s)", flush=True)
-    filas = []
-    for f, d in FALLAS.items():
-        print(f"{f:<21}", end=" ", flush=True)
-        fila = {**correr(f), "descripcion": d}
-        filas.append(fila)
-        estado = f"atrapada · {fila['fallidas']} pruebas fallan · {', '.join(fila['capas'])}" if fila["fallidas"] else "NO DETECTADA"
-        print(estado, flush=True)
+    def recorrer(fallas: dict) -> list[dict]:
+        filas = []
+        for f, d in fallas.items():
+            print(f"{f:<21}", end=" ", flush=True)
+            fila = {**correr(f), "descripcion": d}
+            filas.append(fila)
+            estado = f"atrapada · {fila['fallidas']} pruebas fallan · {', '.join(fila['capas'])}" if fila["fallidas"] else "NO DETECTADA"
+            print(estado, flush=True)
+        return filas
+
+    filas, agente = recorrer(FALLAS), recorrer(FALLAS_AGENTE)
     print(flush=True)
     detectadas = sum(f["fallidas"] > 0 for f in filas)
-    datos = {"limpio": limpio, "fallas": filas, "detectadas": detectadas, "total_fallas": len(filas), "fecha": time.strftime("%Y-%m-%d")}
+    detectadas_agente = sum(f["fallidas"] > 0 for f in agente)
+    datos = {"limpio": limpio, "fallas": filas, "detectadas": detectadas, "total_fallas": len(filas),
+             "agente": agente, "detectadas_agente": detectadas_agente, "total_agente": len(agente), "fecha": time.strftime("%Y-%m-%d")}
     destino = Path(sys.argv[sys.argv.index("--json") + 1]) if "--json" in sys.argv else SALIDA / "matriz.json"
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps(datos, ensure_ascii=False, indent=1))
 
-    md = [f"## Matriz de detección: {detectadas}/{len(filas)} fallas atrapadas", "",
-          f"Suite limpia: {limpio['total']} pruebas, {limpio['fallidas']} fallas, {limpio['segundos']} s.", "",
-          "| Falla | Pruebas que fallan | Capas | Primera en fallar |", "|---|---|---|---|"]
-    for f in filas:
-        primera = f"`{f['primera']['prueba'][:70]}`" if f["primera"] else "— **no detectada**"
-        md.append(f"| {f['falla']} | {f['fallidas']} | {', '.join(f['capas'])} | {primera} |")
+    def tabla(titulo, fs, n):
+        md = [f"## {titulo}: {n}/{len(fs)} fallas atrapadas", "", "| Falla | Pruebas que fallan | Capas | Primera en fallar |", "|---|---|---|---|"]
+        for f in fs:
+            primera = f"`{f['primera']['prueba'][:70]}`" if f["primera"] else "— **no detectada**"
+            md.append(f"| {f['falla']} | {f['fallidas']} | {', '.join(f['capas'])} | {primera} |")
+        return md
+
+    md = [f"Suite limpia: {limpio['total']} pruebas, {limpio['fallidas']} fallas, {limpio['segundos']} s.", "",
+          *tabla("Matriz de detección del pipeline", filas, detectadas), "", *tabla("Matriz de detección del modo agente", agente, detectadas_agente)]
     (SALIDA / "matriz.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
-    sys.exit(0 if limpio["fallidas"] == 0 and detectadas == len(filas) else 1)
+    sys.exit(0 if limpio["fallidas"] == 0 and detectadas == len(filas) and detectadas_agente == len(agente) else 1)
 
 
 if __name__ == "__main__":

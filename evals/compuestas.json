@@ -1,0 +1,11 @@
+{
+ "descripcion": "Preguntas que piden dos datos de fuentes distintas en un solo mensaje. Las usa scripts/comparar_modos.py para medir dónde gana cada modo; no ajustan nada.",
+ "casos": [
+  {"id": "c01", "q": "¿Cuánto me cuesta mantener mi cuenta de ahorros y cuánto ITF pago por depositar S/ 2 000?", "debe": [["5,00"], ["0,10"]], "no_debe": []},
+  {"id": "c02", "q": "Si hago una transferencia interbancaria inmediata de S/ 10 000, ¿cuánto me cobran de comisión y cuánto de ITF?", "debe": [["7,00"], ["0,50"]], "no_debe": []},
+  {"id": "c03", "q": "¿Cuánto cuesta reponer la tarjeta de débito y cómo la bloqueo si me la roban?", "debe": [["15,00", "gratis", "sin costo"], ["app", "emergencias", "24 horas"]], "no_debe": []},
+  {"id": "c04", "q": "¿Cuánto ITF pago por retirar S/ 5 000 y en cuántos días responden un reclamo?", "debe": [["0,25"], ["15"]], "no_debe": []},
+  {"id": "c05", "q": "¿Cuánto cuesta la transferencia diferida y hasta qué hora la envío para que llegue el mismo día?", "debe": [["3,50"], ["15:00"]], "no_debe": []},
+  {"id": "c06", "q": "¿Cobran por el estado de cuenta en papel y a qué hora atienden los asesores?", "debe": [["4,00"], ["9:00"]], "no_debe": []}
+ ]
+}

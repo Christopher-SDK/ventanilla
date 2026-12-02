@@ -66,6 +66,12 @@ class ChatGrabado:
     def generar(self, mensajes, semilla=7):
         return self.grabadora.llamar(self.real.peticion(mensajes, semilla), self.real.enviar)
 
+    def conversar(self, mensajes, herramientas, semilla=7):
+        from .ollama import turno
+
+        p = self.real.peticion_con_herramientas(mensajes, herramientas, semilla)
+        return turno(self.grabadora.llamar(p, self.real.enviar_con_herramientas))
+
 
 class EmbeddingsGrabados:
     def __init__(self, real, grabadora: Grabadora):

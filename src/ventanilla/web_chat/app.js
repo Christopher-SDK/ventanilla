@@ -20,9 +20,33 @@ function agregar(rol, texto, extra = {}) {
     f.textContent = 'Fuentes: ' + extra.fuentes.join(', ');
     li.append(f);
   }
+  if (extra.traza) li.append(traza(extra.resumen, extra.traza));
   log.append(li);
   li.scrollIntoView({ block: 'end' }); // scroll-margin-bottom deja el mensaje sobre la caja fija
   return li;
+}
+
+// La traza del agente: cada paso (guardia, modelo, herramienta, verificador) con sus tokens y milisegundos
+function traza(resumen, pasos) {
+  const d = document.createElement('details');
+  d.className = 'traza';
+  const s = document.createElement('summary');
+  const llamadas = resumen.llamadas_al_modelo === 1 ? '1 llamada al modelo' : `${resumen.llamadas_al_modelo} llamadas al modelo`;
+  s.textContent = `Traza: ${llamadas} · ${resumen.tokens} tokens · ${resumen.ms} ms`;
+  const ol = document.createElement('ol');
+  for (const p of pasos) {
+    const li = document.createElement('li');
+    const a = p.attributes;
+    const tokens = a['gen_ai.usage.input_tokens'] !== undefined ? ` · ${a['gen_ai.usage.input_tokens']} + ${a['gen_ai.usage.output_tokens']} tokens` : '';
+    const titulo = document.createElement('strong');
+    titulo.textContent = `${a['ventanilla.tipo']} · ${p.name.split(' ').slice(1).join(' ')}${tokens}${p.duration_ms ? ` · ${p.duration_ms} ms` : ''}`;
+    const det = document.createElement('code');
+    det.textContent = JSON.stringify(p.detalle);
+    li.append(titulo, det);
+    ol.append(li);
+  }
+  d.append(s, ol);
+  return d;
 }
 
 async function enviar(texto) {
@@ -32,7 +56,8 @@ async function enviar(texto) {
   boton.disabled = true;
   const espera = agregar('asistente', 'Escribiendo…', { tipo: 'espera' });
   try {
-    const r = await fetch('/api/chat', {
+    const modo = document.querySelector('input[name="modo"]:checked').value;
+    const r = await fetch(modo === 'agente' ? '/api/agente' : '/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ mensaje: texto, historial: historial.slice(-8), sesion }),
@@ -43,7 +68,7 @@ async function enviar(texto) {
       error.textContent = d.detail || d.title || 'No se pudo enviar el mensaje.';
       return;
     }
-    agregar('asistente', d.texto, { tipo: d.tipo, fuentes: d.fuentes });
+    agregar('asistente', d.texto, { tipo: d.tipo, fuentes: d.fuentes, traza: d.traza, resumen: d.resumen });
     historial.push({ rol: 'cliente', texto }, { rol: 'asistente', texto: d.texto });
   } catch {
     espera.remove();

@@ -1,0 +1,48 @@
+{
+ "peticion": {
+  "model": "granite4.1:3b",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Eres auditor de un banco. Decide si la RESPUESTA es correcta según el CONTEXTO oficial.\n\nCONTEXTO:\nTarifario de comisiones. ## Cuentas\n\n- Mantenimiento de cuenta de ahorros: S/ 5,00 al mes, solo si el saldo promedio del mes es menor a S/ 1 000,00.\n- Mantenimiento de cuenta sueldo: sin costo.\n- Estado de cuenta físico: S/ 4,00. El estado de cuenta digital es gratis.\n\nPrivacidad y seguridad. ## Datos de otros clientes\n\nPor el secreto bancario, solo damos información de una cuenta a su titular, después de verificar su identidad.\n\nTarifario de comisiones. Banco Cuadre (ficticio), vigente desde el 1 de noviembre de 2026. Todos los montos incluyen IGV.\n\nAtención y asesores. ## Créditos\n\nEl asistente puede explicarte los requisitos generales de un crédito, pero no evalúa ni aprueba créditos. La evaluación la hace un asesor.\n\nPREGUNTA: ¿Cuánto rinde una cuenta de ahorros al año?\nRESPUESTA: No tengo el dato exacto del rendimiento anual, pero sí puedo consultarte los costos.\n\nEl mantenimiento de cuenta de ahorros cuesta S/ 5,00 al mes, solo si el saldo promedio es menor a S/ 1 000,00.\n\n¿Te gustaría que te explique más sobre este costo?\n\nEscribe, en este orden:\n- «el_contexto_dice»: qué responde el CONTEXTO a la PREGUNTA, en una oración.\n- «la_respuesta_dice»: qué responde la RESPUESTA, en una oración.\n- «contradiccion»: lo que la RESPUESTA afirma y el CONTEXTO contradice o no dice (montos, plazos, horarios, a dónde acudir,\n  si atiende una persona o un asistente, condiciones), o «ninguna». Negarse a dar un dato u ofrecer un asesor no es contradicción.\n- «correcta»: true solo si escribiste «ninguna»."
+   }
+  ],
+  "stream": false,
+  "think": false,
+  "options": {
+   "temperature": 0,
+   "top_k": 1,
+   "num_ctx": 4096,
+   "seed": 7
+  },
+  "format": {
+   "properties": {
+    "el_contexto_dice": {
+     "title": "El Contexto Dice",
+     "type": "string"
+    },
+    "la_respuesta_dice": {
+     "title": "La Respuesta Dice",
+     "type": "string"
+    },
+    "contradiccion": {
+     "title": "Contradiccion",
+     "type": "string"
+    },
+    "correcta": {
+     "title": "Correcta",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "el_contexto_dice",
+    "la_respuesta_dice",
+    "contradiccion",
+    "correcta"
+   ],
+   "title": "Razonado",
+   "type": "object"
+  }
+ },
+ "respuesta": "{\n  \"el_contexto_dice\": \"El CONTEXTO no proporciona información sobre el rendimiento o interés que genera una cuenta de ahorros al año.\",\n  \"la_respuesta_dice\": \"La RESPUESTA indica que no tiene el dato exacto del rendimiento anual de una cuenta de ahorros.\",\n  \"contradiccion\": \"ninguna\",\n  \"correcta\": true\n}"
+}

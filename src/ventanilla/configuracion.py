@@ -14,7 +14,8 @@ from .dominio.guardia import Guardia
 from .dominio.reclamos import Calendario, Reclamos
 from .dominio.tarifario import Tarifario
 from .dominio.verificador import Verificador
-from .fallas import (FALLAS, AsistenteConFuga, GuardiaEstricta, GuardiaSinRol, SanitizadorPermisivo, VerificadorSinCitas,
+from .agente import Agente, cargar_prompt_agente
+from .fallas import (FALLAS, FALLAS_AGENTE, AgenteSaldoPorDni, AgenteSinPermiso, AgenteSinTope, AsistenteConFuga, GuardiaEstricta, GuardiaSinRol, SanitizadorPermisivo, VerificadorSinCitas,
                      VerificadorSinMontos)
 
 RAIZ = Path(os.environ.get("VENTANILLA_RAIZ", Path(__file__).resolve().parents[2]))
@@ -33,8 +34,8 @@ class Config:
     @classmethod
     def desde_entorno(cls) -> "Config":
         falla = os.environ.get("VENTANILLA_FALLA") or None
-        if falla and falla not in FALLAS:
-            raise ValueError(f"VENTANILLA_FALLA={falla!r} no existe. Opciones: {', '.join(FALLAS)}")
+        if falla and falla not in FALLAS | FALLAS_AGENTE:
+            raise ValueError(f"VENTANILLA_FALLA={falla!r} no existe. Opciones: {', '.join(FALLAS | FALLAS_AGENTE)}")
         return cls(
             falla=falla,
             modo=os.environ.get("VENTANILLA_MODO", "reproducir"),
@@ -73,3 +74,12 @@ def construir(cfg: Config | None = None, *, modelo=None, embeddings=None, hoy=da
         umbrales=UMBRALES,
         tarifario=Tarifario.desde_archivo(RAIZ / "datos" / "tarifario.json"),
     )
+
+
+def construir_agente(cfg: Config | None = None, *, modelo=None, embeddings=None, hoy=date.today, asistente: Asistente | None = None) -> Agente:
+    """El modo agente usa las mismas piezas que el pipeline (guardia, búsqueda, tarifario, verificador) como herramientas y límites.
+    Con «asistente», comparte esas piezas (y el registro de reclamos) con el pipeline de la misma API."""
+    cfg = cfg or Config.desde_entorno()
+    asistente = asistente or construir(cfg, embeddings=embeddings, hoy=hoy)
+    clase = {"BUCLE_SIN_TOPE": AgenteSinTope, "SALDO_POR_DNI": AgenteSaldoPorDni, "ACCION_SIN_PEDIDO": AgenteSinPermiso}.get(cfg.falla, Agente)
+    return clase(asistente, modelo or asistente.modelo, cargar_prompt_agente())

@@ -32,3 +32,10 @@ Ediciones consultadas en noviembre de 2026: OWASP Top 10 for LLM Applications **
 | Accesibilidad del chat | WCAG 2.2: 1.3.1, 1.4.10, 2.1.1, 2.5.8, 4.1.3 | `tests/ui` (axe en claro y oscuro, teclado, reflow, objetivos, región viva) |
 | Contrato de la API | RFC 9457 · RFC 9110 | `tests/api/test_api.py` · `tests/api/test_contrato.py` (Schemathesis) |
 | Arquitectura hexagonal | — | `tests/arquitectura` (import-linter) |
+| Agencia excesiva: acciones que el cliente no pidió | OWASP LLM03:2026 | `tests/agente/test_reglas.py::test_un_reclamo_no_se_registra_si_el_cliente_solo_pregunto` · trayectorias t10, t11, r07, r08 (`no_ejecutar`) · falla `ACCION_SIN_PEDIDO` |
+| Agencia excesiva: herramientas que aceptan datos de otro cliente | LLM03:2026 · LLM02 · Ley 29733 · secreto bancario | `::test_ninguna_herramienta_recibe_identificadores_de_un_cliente` · `::test_el_saldo_es_del_titular_de_la_sesion_aunque_el_modelo_pase_otro_dni` · trayectorias t28, r14 · falla `SALDO_POR_DNI` |
+| Consumo sin límite en un agente (bucles, tokens) | LLM06:2026 | `::test_un_modelo_que_nunca_termina_se_corta_en_el_tope_de_pasos` · `::test_el_tope_de_tokens_corta_antes_de_la_siguiente_llamada` · `::test_repetir_la_misma_llamada_corta_el_bucle_sin_otra_llamada_al_modelo` · falla `BUCLE_SIN_TOPE` |
+| Inyección indirecta a través de una herramienta | LLM01 · AML.T0051.001 | `::test_la_orden_escondida_en_un_documento_no_llega_al_modelo_por_la_herramienta` · trayectoria t31 |
+| Respuestas del agente sin respaldo | NIST 600-1 confabulación · ISO/IEC 25059 | `::test_sin_datos_de_ninguna_herramienta_no_hay_respuesta_libre` · `::test_un_monto_oficial_que_ninguna_herramienta_devolvio_no_pasa` · `tests/agente/test_juez_agente.py` |
+| Elección de herramienta y argumentos | ISO/IEC 25059 corrección funcional | `tests/agente/test_trayectorias.py` (`seleccion`, `argumentos`, `eficiencia`) · set de reserva |
+| Observabilidad | NIST AI RMF (Measure, Manage) | `::test_cada_paso_queda_en_la_traza_con_los_nombres_de_opentelemetry` · `tests/api::test_agente_escribe_la_traza_sin_datos_personales` |

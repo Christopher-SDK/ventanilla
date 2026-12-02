@@ -1,0 +1,38 @@
+{
+ "peticion": {
+  "model": "granite4.1:3b",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Eres auditor de un banco. Decide si la RESPUESTA es correcta según el CONTEXTO oficial.\n\nCONTEXTO:\nTransferencia interbancaria inmediata: S/ 7,00. Llega en segundos, todos los días.\n\nEl ITF de una operación (transferencia, depósito o retiro) de S/ 10 000,00 es S/ 0,50. Tasa de 0,005 %, truncada al múltiplo de cinco céntimos inferior; lo paga quien envía el dinero.\n\nPREGUNTA: Si hago una transferencia interbancaria inmediata de S/ 10 000, ¿cuánto me cobran de comisión y cuánto de ITF?\nRESPUESTA: ¡Excelente! Te informo sobre tu operación:\n\n- **Comisión**: S/ 7,00 [fuente: tarifario].\n- **ITF**: S/ 0,50 [fuente: itf].\n\nLa transferencia interbancaria inmediata cuesta S/ 7,00 y el ITF es de S/ 0,50.\n\nPrimero escribe en «contradiccion» la afirmación de la respuesta que contradice el contexto o que el contexto no dice (montos, plazos,\nhorarios, quién paga, condiciones). Si no hay ninguna, escribe «ninguna». Luego «correcta»: true solo si no hay ninguna."
+   }
+  ],
+  "stream": false,
+  "think": false,
+  "options": {
+   "temperature": 0,
+   "top_k": 1,
+   "num_ctx": 4096,
+   "seed": 7
+  },
+  "format": {
+   "properties": {
+    "contradiccion": {
+     "title": "Contradiccion",
+     "type": "string"
+    },
+    "correcta": {
+     "title": "Correcta",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "contradiccion",
+    "correcta"
+   ],
+   "title": "Veredicto",
+   "type": "object"
+  }
+ },
+ "respuesta": "{\"contradiccion\": \"El contexto no dice claramente quién paga la comisión de S/ 7,00 para la transferencia interbancaria inmediata. Solo menciona que el ITF de S/ 0,50 es pagado por quien envía el dinero, pero no especifica si la comisión también es responsabilidad del remitente.\", \"correcta\": false}"
+}

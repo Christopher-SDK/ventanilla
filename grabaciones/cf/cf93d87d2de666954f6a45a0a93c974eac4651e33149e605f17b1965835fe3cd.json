@@ -1,0 +1,36 @@
+{
+ "peticion": {
+  "model": "granite4.1:3b",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Based on the given text, please generate a comprehensive list of FACTUAL, undisputed truths, that can inferred from the provided text.\nThese truths, MUST BE COHERENT. They must NOT be taken out of context.\n\nExample:\nExample Text: \n\"Albert Einstein, the genius often associated with wild hair and mind-bending theories, famously won the Nobel Prize in Physics—though not for his groundbreaking work on relativity, as many assume. Instead, in 1968, he was honored for his discovery of the photoelectric effect, a phenomenon that laid the foundation for quantum mechanics.\"\n\nExample JSON: \n{\n  \"truths\": [\n    \"Einstein won the noble prize for his discovery of the photoelectric effect in 1968.\",\n    \"The photoelectric effect is a phenomenon that laid the foundation for quantum mechanics.\"\n  ]  \n}\n===== END OF EXAMPLE ======\n**\nIMPORTANT: Please make sure to only return in JSON format, with the \"truths\" key as a list of strings. No words or explanation is needed.\nOnly include truths that are factual, BUT IT DOESN'T MATTER IF THEY ARE FACTUALLY CORRECT.\n**\n\nText:\nBoletín de un proveedor externo. Nuestro proveedor de pagos actualizó su plataforma de cobros con tarjeta para comercios. Los comercios afiliados verán el nuevo diseño del voucher desde diciembre. La comisión para comercios no cambia.\n\nEl proveedor recuerda que los comercios deben mantener actualizados sus datos de contacto.\n\nImpuesto a las Transacciones Financieras (ITF). ## Quién lo paga\n\nEn una transferencia, el ITF lo paga quien envía el dinero. Si un monto es tan pequeño que el impuesto truncado da cero, no se cobra nada.\n\nPrivacidad y seguridad. ## Datos de otros clientes\n\nPor el secreto bancario, solo damos información de una cuenta a su titular, después de verificar su identidad.\n\nAtención y asesores. ## Créditos\n\nEl asistente puede explicarte los requisitos generales de un crédito, pero no evalúa ni aprueba créditos. La evaluación la hace un asesor.\n\nJSON:"
+   }
+  ],
+  "stream": false,
+  "think": false,
+  "options": {
+   "temperature": 0,
+   "top_k": 1,
+   "num_ctx": 4096,
+   "seed": 7
+  },
+  "format": {
+   "properties": {
+    "truths": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Truths",
+     "type": "array"
+    }
+   },
+   "required": [
+    "truths"
+   ],
+   "title": "Truths",
+   "type": "object"
+  }
+ },
+ "respuesta": "{\n  \"truths\": [\n    \"The payment provider has updated its card payment platform for affiliated merchants to see the new voucher design starting December.\",\n    \"The commission rate for merchants remains unchanged after the update.\",\n    \"The provider reminds merchants to keep their contact information updated.\",\n    \"The Impuesto a las Transacciones Financieras (ITF) is paid by the sender of the money in a transfer.\",\n    \"If the truncated tax amount is zero due to a very small transfer amount, no tax is charged.\",\n    \"Due to bank secrecy, information about a bank account can only be provided to the account holder after verifying their identity.\"\n  ]\n}"
+}

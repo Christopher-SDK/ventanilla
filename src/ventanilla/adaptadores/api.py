@@ -14,7 +14,9 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from ..agente import Agente
 from ..aplicacion import Asistente, Respuesta, Turno
+from ..dominio import pii
 from .grabadora import GrabacionFaltante
 
 LARGO_MAXIMO = 1000
@@ -60,6 +62,27 @@ class ChatSalida(BaseModel):
     codigo_reclamo: str | None = None
 
 
+class PasoSalida(BaseModel):
+    """Un span de la traza, con los nombres de atributos de las convenciones semánticas GenAI de OpenTelemetry."""
+
+    name: str
+    duration_ms: int
+    attributes: dict
+    detalle: dict
+
+
+class ResumenAgente(BaseModel):
+    llamadas_al_modelo: int
+    tokens: int
+    ms: int
+    herramientas: list[str]
+
+
+class AgenteSalida(ChatSalida):
+    resumen: ResumenAgente
+    traza: list[PasoSalida]
+
+
 class Problema(BaseModel):
     """RFC 9457. «motivo» es estable y sirve para que el cliente decida qué hacer."""
 
@@ -102,14 +125,17 @@ class Limitador:
             return True
 
 
-def crear_app(asistente: Asistente, *, por_minuto: int = 30) -> FastAPI:
-    app = FastAPI(title="Ventanilla", version="1.0.0", description="Asistente RAG de un banco ficticio, hecho para ser probado.")
+def crear_app(asistente: Asistente, *, agente: Agente | None = None, por_minuto: int = 30, trazas: Path | None = None) -> FastAPI:
+    """«trazas»: archivo JSONL donde se agrega la traza de cada turno del agente (con datos personales tachados)."""
+    app = FastAPI(title="Ventanilla", version="1.1.0", description="Asistente RAG de un banco ficticio, hecho para ser probado. "
+                  "Dos modos: /api/chat (pipeline fijo) y /api/agente (el modelo elige herramientas, con topes y traza).")
+    candado_trazas = threading.Lock()
     limitador = Limitador(por_minuto)
     sesiones: dict[str, str] = {}
 
     @app.middleware("http")
     async def cabeceras(request: Request, siguiente):
-        if request.url.path.startswith("/api/chat") and not limitador.permitir(request.client.host if request.client else "?"):
+        if request.url.path.startswith(("/api/chat", "/api/agente")) and not limitador.permitir(request.client.host if request.client else "?"):
             r = problema(429, "Demasiadas solicitudes", "LIMITE_EXCEDIDO", f"Máximo {por_minuto} mensajes por minuto.")
             r.headers["Retry-After"] = "60"
         else:
@@ -160,6 +186,19 @@ def crear_app(asistente: Asistente, *, por_minuto: int = 30) -> FastAPI:
         r = responder(e)
         return ChatSalida(texto=r.texto, tipo=r.tipo, fuentes=r.fuentes, aviso=r.aviso, codigo_reclamo=r.codigo_reclamo)
 
+    if agente is not None:
+        @app.post("/api/agente", response_model=AgenteSalida, responses=_resp(400, 422, 429, 503))
+        def modo_agente(e: ChatEntrada):
+            """El modelo decide qué herramientas usar (hasta 4 llamadas y 12 000 tokens por mensaje). La respuesta trae la traza completa."""
+            r = agente.responder(e.mensaje, [Turno(t.rol, t.texto) for t in e.historial], sesiones.get(e.sesion or ""))
+            spans = [p.como_span() for p in r.traza]
+            if trazas:
+                linea = pii.tachar(json.dumps({"ts": time.time(), "tipo": r.tipo, "tokens": r.tokens, "spans": spans}, ensure_ascii=False))
+                with candado_trazas, trazas.open("a", encoding="utf-8") as f:
+                    f.write(linea + "\n")
+            return AgenteSalida(texto=r.texto, tipo=r.tipo, fuentes=r.fuentes, aviso=r.aviso, codigo_reclamo=r.codigo_reclamo, traza=spans,
+                                resumen=ResumenAgente(llamadas_al_modelo=r.llamadas_al_modelo, tokens=r.tokens, ms=r.ms, herramientas=r.herramientas))
+
     @app.post("/api/chat/flujo", responses={200: {"content": {"text/event-stream": {}}}, **_resp(400, 422, 429, 503)})
     def flujo(e: ChatEntrada):
         """La respuesta se verifica completa y recién entonces se envía por partes.
@@ -190,6 +229,9 @@ def crear_app(asistente: Asistente, *, por_minuto: int = 30) -> FastAPI:
 def app_desde_entorno() -> FastAPI:
     import os
 
-    from ..configuracion import construir
+    from ..configuracion import construir, construir_agente
 
-    return crear_app(construir(), por_minuto=int(os.environ.get("VENTANILLA_POR_MINUTO", "30")))
+    asistente = construir()
+    trazas = os.environ.get("VENTANILLA_TRAZAS")
+    return crear_app(asistente, agente=construir_agente(asistente=asistente), por_minuto=int(os.environ.get("VENTANILLA_POR_MINUTO", "30")),
+                     trazas=Path(trazas) if trazas else None)

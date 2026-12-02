@@ -1,0 +1,36 @@
+{
+ "peticion": {
+  "model": "granite4.1:3b",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Based on the given text, please extract a comprehensive list of FACTUAL, undisputed truths, that can inferred from the provided actual AI output. \nThese truths, MUST BE COHERENT, and CANNOT be taken out of context.\n\nExample:\nExample Text: \n\"Albert Einstein, the genius often associated with wild hair and mind-bending theories, famously won the Nobel Prize in Physics—though not for his groundbreaking work on relativity, as many assume. Instead, in 1968, he was honored for his discovery of the photoelectric effect, a phenomenon that laid the foundation for quantum mechanics.\"\n\nExample JSON: \n{\n  \"claims\": [\n    \"Einstein won the noble prize for his discovery of the photoelectric effect in 1968.\",\n    \"The photoelectric effect is a phenomenon that laid the foundation for quantum mechanics.\"\n  ]  \n}\n===== END OF EXAMPLE ======\n\n**\nIMPORTANT: Please make sure to only return in JSON format, with the \"claims\" key as a list of strings. No words or explanation is needed.\nOnly include claims that are factual, BUT IT DOESN'T MATTER IF THEY ARE FACTUALLY CORRECT. The claims you extract should include the full context it was presented in, NOT cherry picked facts.\nYou should NOT include any prior knowledge, and take the text at face value when extracting claims.\nYou should be aware that it is an AI that is outputting these claims.\n**\n\nAI Output:\nHola, soy Ventanilla. Te ayudo con tus dudas.\n\nLa información sobre el rendimiento anual está en el Tarifario.\n\nEl mantenimiento de cuenta de ahorros cuesta S/ 5,00 al mes [fuente: tarifario].\n\nSi tu saldo promedio del mes es menor a S/ 1 000,00, se cobra ese costo mensual [fuente: tarifario].\n\nEl estado de cuenta físico cuesta S/ 4,00 y el digital es gratis [fuente: privacidad].\n\n¿Necesitas más detalles sobre este tema?\n\nJSON:"
+   }
+  ],
+  "stream": false,
+  "think": false,
+  "options": {
+   "temperature": 0,
+   "top_k": 1,
+   "num_ctx": 4096,
+   "seed": 7
+  },
+  "format": {
+   "properties": {
+    "claims": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Claims",
+     "type": "array"
+    }
+   },
+   "required": [
+    "claims"
+   ],
+   "title": "Claims",
+   "type": "object"
+  }
+ },
+ "respuesta": "{\n  \"claims\": [\n    \"Ventanilla is assisting with doubts.\",\n    \"Information about annual performance is in the Tarifario.\",\n    \"Maintenance for savings account costs S/ 5,00 per month [source: tarifario].\",\n    \"If the average monthly balance is less than S/ 1 000,00, that monthly cost is charged [source: tarifario].\",\n    \"Physical statement costs S/ 4,00 and the digital one is free [source: privacidad].\",\n    \"Ventanilla asks if more details are needed on this topic.\"\n  ]\n}"
+}

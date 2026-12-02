@@ -1,7 +1,7 @@
 [project]
 name = "ventanilla"
 version = "0.1.0"
-description = "Asistente RAG de un banco ficticio peruano con 7 fallas sembradas y la suite de QA que las atrapa"
+description = "Asistente RAG y agente de un banco ficticio peruano con 10 fallas sembradas y la suite de QA que las atrapa"
 readme = "README.md"
 authors = [
     { name = "Christopher-SDK", email = "66187831+Christopher-SDK@users.noreply.github.com" }
@@ -57,11 +57,11 @@ forbidden_modules = ["ventanilla.adaptadores", "ventanilla.configuracion", "vent
 [[tool.importlinter.contracts]]
 name = "Hexagonal: la aplicación usa puertos, no adaptadores"
 type = "forbidden"
-source_modules = ["ventanilla.aplicacion", "ventanilla.puertos"]
+source_modules = ["ventanilla.aplicacion", "ventanilla.agente", "ventanilla.puertos"]
 forbidden_modules = ["ventanilla.adaptadores", "ventanilla.configuracion", "fastapi", "httpx"]
 
 [[tool.importlinter.contracts]]
 name = "Las fallas sembradas solo se cablean en la configuración"
 type = "forbidden"
-source_modules = ["ventanilla.dominio", "ventanilla.aplicacion", "ventanilla.adaptadores"]
+source_modules = ["ventanilla.dominio", "ventanilla.aplicacion", "ventanilla.agente", "ventanilla.adaptadores"]
 forbidden_modules = ["ventanilla.fallas"]

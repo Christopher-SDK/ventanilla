@@ -3,8 +3,8 @@ import schemathesis
 from hypothesis import HealthCheck, settings
 
 from ventanilla.adaptadores.api import crear_app
-from ventanilla.configuracion import construir
-from tests.dobles import ModeloGuionado
+from ventanilla.configuracion import construir, construir_agente
+from tests.dobles import ModeloConHerramientasGuionado, ModeloGuionado
 
 
 class EmbeddingsDeterministas:
@@ -24,8 +24,9 @@ class EmbeddingsDeterministas:
         return salida
 
 
-APP = crear_app(construir(modelo=ModeloGuionado("Debes enviarla antes de las 15:00. [fuente: tarifario]"), embeddings=EmbeddingsDeterministas()),
-                por_minuto=10**9)
+_ASISTENTE = construir(modelo=ModeloGuionado("Debes enviarla antes de las 15:00. [fuente: tarifario]"), embeddings=EmbeddingsDeterministas())
+_AGENTE = construir_agente(asistente=_ASISTENTE, modelo=ModeloConHerramientasGuionado([("calcular_itf", {"monto_soles": 1500})], "El ITF es S/ 0,05. [fuente: itf]"))
+APP = crear_app(_ASISTENTE, agente=_AGENTE, por_minuto=10**9)
 schema = schemathesis.openapi.from_asgi("/openapi.json", APP)
 
 

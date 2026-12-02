@@ -17,6 +17,9 @@ web/index.html
 web/404.html
 web/falla/
 web/hallazgos/
+web/agente/
+web/evaluaciones/
+web/arquitectura/
 web/datos/
 web/publico/sitemap.xml
 web/publico/robots.txt

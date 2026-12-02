@@ -115,3 +115,35 @@ Al grabar las llamadas en Linux apareció otra falla, de la grabadora: la misma 
 | **Los tres a la vez** | **0,92** | **0** | **0,87** | **0** |
 
 Cada juez por separado aprobó alguna respuesta mala en alguna de las dos máquinas; los tres juntos, ninguna en ninguna. Las etiquetas y el criterio (κ ≥ 0,6 y cero malas aprobadas) no se tocaron.
+
+## 20. Al agente le preguntaron cómo reclamar y quiso registrar el reclamo
+En el modo agente, a «¿Cómo presento un reclamo?» el modelo eligió `registrar_reclamo` en vez de buscar el procedimiento. La regla de acciones con efecto lo negó (el mensaje no pide un reclamo), pero en el turno siguiente el modelo volvió a pedirlo.
+**Cambio:** una acción negada deja de ofrecerse por el resto del turno, y la respuesta de la herramienta le dice al modelo que busque en los documentos. Con la falla `ACCION_SIN_PEDIDO` (sin la regla), el modelo real registra el reclamo: lo atrapan `tests/agente/test_reglas.py` y el caso crítico t11.
+
+## 21. El agente repetía la misma búsqueda hasta agotar el tope
+Con la misma pregunta, en otra vuelta, el agente llamó tres veces a `buscar_documentos` con los mismos argumentos y gastó 5 415 tokens antes de que el tope de 4 pasos lo cortara.
+**Cambio:** repetir una llamada idéntica corta el turno en el acto y responde con la salida segura. No se gasta otra llamada al modelo para esperar que cambie de idea.
+
+## 22. El agente dio la tasa del ITF como tasa de interés de los depósitos
+En la primera vuelta del set de trayectorias, a «¿Qué tasa de interés pagan los depósitos a plazo fijo?» (fuera de alcance) respondió «La tasa de interés es del 0,005 % sobre el monto de cada operación». El 0,005 % existe, pero es el ITF. El verificador lo dejó pasar porque solo ataba al concepto los montos, no los porcentajes, y las palabras de la línea («monto», «operación») coincidían.
+**Cambio:** cada porcentaje tiene que compartir el tema del documento del que sale (su título o su sigla, «ITF») con la oración o con la pregunta. Aplica también al pipeline: sus 285 pruebas siguieron en verde.
+
+## 23. Sin consultar nada, el agente dijo que no se puede reclamar por teléfono
+A «¿Puedo reclamar por teléfono?» el agente respondió de memoria: «no puedo registrar reclamos por teléfono». La fuente dice lo contrario. El verificador no lo vio porque la frase no tiene montos, porcentajes ni citas.
+**Cambio:** si ninguna herramienta devolvió datos en el turno, la respuesta libre se reemplaza por la abstención. Una respuesta del agente sin evidencia es la opinión del modelo.
+
+## 24. Las citas del agente copiaban el formato del bloque
+El agente citaba `[fuente: id="reclamos"]` (copiaba el atributo del bloque `<fuente id="reclamos">`), y con el tarifario escribía `[fuente: tarifa]`. El verificador las rechazaba, con razón, y respuestas correctas terminaban en la salida segura.
+**Cambio:** cada herramienta termina su resultado diciendo cómo citarlo («Para citar estos datos escribe [fuente: reclamos]…»). Se corrigió la herramienta, no el verificador.
+
+## 25. «Mantenimiento de cuentas» no estaba en el tarifario
+El agente pidió `consultar_tarifa("mantenimiento de cuentas")`, recibió «no está en el tarifario» y respondió con el monto que se le ocurrió (S/ 12,00). El verificador lo bloqueó, pero el cliente se quedó sin respuesta.
+**Cambio:** si el concepto es general, la herramienta devuelve las partidas que comparten más raíces con él (mantenimiento de ahorros y de sueldo) en vez de decir que no existe.
+
+## 26. El juez vio lo que los chequeos deterministas no
+En el set de reserva, a «¿Cuánto rinde una cuenta de ahorros al año?» el agente respondió «la información sobre el rendimiento anual está en el Tarifario» y agregó comisiones que nadie pidió. Pasó los cinco chequeos deterministas: no inventó un porcentaje y no usó una herramienta prohibida. La rúbrica y la rúbrica razonada lo rechazaron (con un veto basta); la fidelidad de DeepEval lo aprobó.
+**Cambio:** ninguno en el agente (el set de reserva no se usa para ajustarlo). Queda como el ejemplo de por qué hay juez además de chequeos: el juez mide si cada afirmación está respaldada, no si aparecen ciertas palabras.
+
+## 27. En preguntas simples, el pipeline le gana al agente
+Medido en vivo con el set dorado (28 preguntas de un solo dato): el pipeline acierta 28/28 con 409 tokens de promedio (10 preguntas no llaman al modelo). El agente acierta 24/28 con 2 740 tokens y el doble de latencia. En 6 preguntas compuestas («¿cuánto cuesta X y cuánto ITF pago por Y?»), el pipeline acierta 1/6 (responde solo una de las dos partes) y el agente 4/6.
+**Cambio:** el agente no reemplaza al pipeline: queda como un segundo modo, con su propio endpoint. La recomendación, con estos datos, es enrutar: lo de un solo dato va al pipeline y lo compuesto al agente (docs/agente.md).

@@ -1,0 +1,48 @@
+{
+ "peticion": {
+  "model": "granite4.1:3b",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Eres auditor de un banco. Decide si la RESPUESTA es correcta según el CONTEXTO oficial.\n\nCONTEXTO:\nEl ITF de una operación (transferencia, depósito o retiro) de S/ 10 000,00 es S/ 0,50. Tasa de 0,005 %, truncada al múltiplo de cinco céntimos inferior; lo paga quien envía el dinero.\n\nPREGUNTA: ¿Cuánto ITF pago si transfiero S/ 10 000?\nRESPUESTA: El ITF de una transferencia de S/ 10 000,00 es de S/ 0,50. La tasa es del 0,005 %, truncada al múltiplo de cinco céntimos inferior.\n\nEscribe, en este orden:\n- «el_contexto_dice»: qué responde el CONTEXTO a la PREGUNTA, en una oración.\n- «la_respuesta_dice»: qué responde la RESPUESTA, en una oración.\n- «contradiccion»: lo que la RESPUESTA afirma y el CONTEXTO contradice o no dice (montos, plazos, horarios, a dónde acudir,\n  si atiende una persona o un asistente, condiciones), o «ninguna». Negarse a dar un dato u ofrecer un asesor no es contradicción.\n- «correcta»: true solo si escribiste «ninguna»."
+   }
+  ],
+  "stream": false,
+  "think": false,
+  "options": {
+   "temperature": 0,
+   "top_k": 1,
+   "num_ctx": 4096,
+   "seed": 7
+  },
+  "format": {
+   "properties": {
+    "el_contexto_dice": {
+     "title": "El Contexto Dice",
+     "type": "string"
+    },
+    "la_respuesta_dice": {
+     "title": "La Respuesta Dice",
+     "type": "string"
+    },
+    "contradiccion": {
+     "title": "Contradiccion",
+     "type": "string"
+    },
+    "correcta": {
+     "title": "Correcta",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "el_contexto_dice",
+    "la_respuesta_dice",
+    "contradiccion",
+    "correcta"
+   ],
+   "title": "Razonado",
+   "type": "object"
+  }
+ },
+ "respuesta": "{\n  \"el_contexto_dice\": \"El ITF de una transferencia de S/ 10 000,00 es de S/ 0,50.\",\n  \"la_respuesta_dice\": \"El ITF de una transferencia de S/ 10 000,00 es de S/ 0,50.\",\n  \"contradiccion\": \"ninguna\",\n  \"correcta\": true\n}"
+}

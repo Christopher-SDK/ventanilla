@@ -1,4 +1,4 @@
-"""Borra las grabaciones que ninguna corrida usa (suite limpia, las 7 fallas, promptfoo y los datos de la página demo). Uso: uv run python scripts/podar_grabaciones.py"""
+"""Borra las grabaciones que ninguna corrida usa (suite limpia, las 10 fallas, promptfoo y los datos de la página demo). Uso: uv run python scripts/podar_grabaciones.py"""
 import os
 import subprocess
 import sys
@@ -6,13 +6,13 @@ import tempfile
 import time
 from pathlib import Path
 
-from ventanilla.fallas import FALLAS
+from ventanilla.fallas import FALLAS, FALLAS_AGENTE
 
 RAIZ = Path(__file__).resolve().parents[1]
 
 with tempfile.NamedTemporaryFile("r", suffix=".txt", delete=False) as reg:
     entorno = {**os.environ, "VENTANILLA_REGISTRO_USO": reg.name, "VENTANILLA_MODO": "reproducir"}
-    for falla in [None, *FALLAS]:
+    for falla in [None, *FALLAS, *FALLAS_AGENTE]:
         args = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *(["--falla", falla] if falla else [])]
         subprocess.run(args, cwd=RAIZ, env=entorno, stdout=subprocess.DEVNULL)
     # la página demo genera sus datos con el sistema real (scripts/datos_web.py)

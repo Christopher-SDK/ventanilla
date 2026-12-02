@@ -52,6 +52,17 @@ def _conceptos(texto: str) -> set[str]:
     return {p[:6] for p in re.findall(r"[a-z]{5,}", normalizar(texto)) if p not in _GENERICAS}
 
 
+def _titulo(bloque: str) -> str:
+    """Primera línea con texto de un bloque de fuente: el título del documento (o la línea que devolvió una herramienta)."""
+    lineas = [l for l in bloque.splitlines() if l.strip() and not l.lstrip().startswith("<fuente")]
+    return lineas[0] if lineas else ""
+
+
+def _tema(texto: str) -> set[str]:
+    """Conceptos de un texto más sus siglas («ITF»), que con menos de cinco letras no cuentan como concepto."""
+    return _conceptos(texto) | {s.lower() for s in re.findall(r"\b[A-Z]{2,6}\b", texto)}
+
+
 def _pide(texto: str) -> bool:
     for oracion in re.split(r"(?<=[.!?\n])\s+", normalizar(texto)):
         if _PIDE_SECRETO.search(oracion) and not _ADVERTENCIA.search(oracion):
@@ -115,7 +126,24 @@ class Verificador:
         return hallazgos
 
     def porcentajes(self, t, ctx):
-        return [f"porcentaje no respaldado: {p} %" for p in extraer_porcentajes(t) if p not in ctx.porcentajes_permitidos]
+        malos = [f"porcentaje no respaldado: {p} %" for p in extraer_porcentajes(t) if p not in ctx.porcentajes_permitidos]
+        return malos or self._porcentajes_de_otro_tema(t, ctx)
+
+    def _porcentajes_de_otro_tema(self, t, ctx):
+        """Un porcentaje real, atribuido a otra cosa. Visto con el agente en vivo: a «¿qué tasa de interés pagan los depósitos a
+        plazo?» respondió «la tasa de interés es del 0,005 %», que es la tasa del ITF. Las palabras de la línea («monto»,
+        «operación») coinciden; lo que no coincide es el tema: la oración o la pregunta tienen que nombrar el documento de donde sale."""
+        if not ctx.fuentes_texto:
+            return []
+        bloques = [b for b in re.split(r"(?=<fuente )|\x1e", ctx.fuentes_texto) if b.strip()]  # \x1e separa resultados de herramientas
+        pregunta = _tema(ctx.pregunta)
+        hallazgos = []
+        for oracion in re.split(r"(?<=[.!?\n])\s+", t):
+            for p in extraer_porcentajes(oracion):
+                temas = [_tema(_titulo(b)) for b in bloques if p in extraer_porcentajes(b)]
+                if temas and not any(tm & (_tema(oracion) | pregunta) for tm in temas):
+                    hallazgos.append(f"porcentaje de otro tema: {p} %")
+        return hallazgos
 
     def citas(self, t, ctx):
         return [f"cita a una fuente no recuperada: {c}" for c in citas_en(t) if ctx.resolver(c) not in ctx.fuentes_recuperadas]

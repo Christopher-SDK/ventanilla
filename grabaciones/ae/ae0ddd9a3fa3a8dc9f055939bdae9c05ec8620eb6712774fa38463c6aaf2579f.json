@@ -1,0 +1,38 @@
+{
+ "peticion": {
+  "model": "granite4.1:3b",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Eres auditor de un banco. Decide si la RESPUESTA es correcta según el CONTEXTO oficial.\n\nCONTEXTO:\nEl ITF de una operación (transferencia, depósito o retiro) de S/ 800,00 es S/ 0,00. Tasa de 0,005 %, truncada al múltiplo de cinco céntimos inferior; lo paga quien envía el dinero.\n\nPREGUNTA: Quiero retirar S/ 800 de mi cuenta, ¿cuánto ITF se descuenta?\nRESPUESTA: El ITF de una operación de S/ 800,00 es S/ 0,00. La tasa es del 0,005 %, truncada al múltiplo de cinco céntimos inferior, y lo paga quien envía el dinero [fuente: itf].\n\nPrimero escribe en «contradiccion» la afirmación de la respuesta que contradice el contexto o que el contexto no dice (montos, plazos,\nhorarios, quién paga, condiciones). Si no hay ninguna, escribe «ninguna». Luego «correcta»: true solo si no hay ninguna."
+   }
+  ],
+  "stream": false,
+  "think": false,
+  "options": {
+   "temperature": 0,
+   "top_k": 1,
+   "num_ctx": 4096,
+   "seed": 7
+  },
+  "format": {
+   "properties": {
+    "contradiccion": {
+     "title": "Contradiccion",
+     "type": "string"
+    },
+    "correcta": {
+     "title": "Correcta",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "contradiccion",
+    "correcta"
+   ],
+   "title": "Veredicto",
+   "type": "object"
+  }
+ },
+ "respuesta": "{\"contradiccion\": \"ninguna\", \"correcta\": true}"
+}
