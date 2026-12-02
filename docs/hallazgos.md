@@ -158,6 +158,7 @@ No se bajó el umbral: se midió mejor, como en 16. Se etiquetaron 49 respuestas
 | Rúbrica razonada | 0,557 | 3 | 1 |
 | Fidelidad (DeepEval) | 0,305 | 2 | 9 |
 | **Los tres a la vez (el del pipeline)** | **0,453** | **2** | 5 |
+| Los tres a la vez, en vivo en Linux | 0,557 | 1 | 5 |
 | Rúbrica oración por oración | −0,005 | 3 | 22 |
 
 El juez de tres vetos deja pasar «los asesores están disponibles todos los días» y «los derechos ARCO están relacionados con el ITF». Las respuestas del agente son más largas y mezclan datos de varias herramientas, y el juez pequeño pierde la afirmación sobrante. Juzgar oración por oración empeoró todo: sin el resto de la respuesta, el juez rechaza casi todo.
@@ -165,7 +166,8 @@ El juez de tres vetos deja pasar «los asesores están disponibles todos los dí
 
 ## 29. En Linux, «cuál es el porcentaje del itf» perdió el 0,005 %
 El mismo nocturno encontró una regresión del cambio de 22. La regla que ata cada porcentaje a su tema buscaba la sigla «ITF» solo en mayúsculas. Una paráfrasis en minúsculas («cual es el porcentaje del itf») con una respuesta sin la sigla («El porcentaje es 0,005 %») quedaba bloqueada. La prueba metamórfica lo atrapó.
-**Cambio:** la sigla del tema se busca como palabra, en cualquier caja, en la oración y en la pregunta. Hay una prueba de regresión para el caso bueno y para el caso de 22.
+El nocturno siguiente encontró lo mismo en los montos: «El ITF de S/ 800 es S/ 0,00» se bloqueaba porque el control de concepto solo cuenta palabras de cinco letras o más, y «ITF» tiene tres.
+**Cambio:** la sigla del tema se busca como palabra, en cualquier caja, en la oración y en la pregunta, tanto para porcentajes como para montos. Hay pruebas de regresión para los dos casos buenos y para el caso de 22.
 
 ## 30. El monto que escribió el cliente se ataba a un concepto
 A «Quiero retirar S/ 800, ¿cuánto ITF se descuenta?», el agente respondió «El ITF de S/ 800 es cero», y el verificador lo bloqueó: S/ 800 no compartía concepto con la línea de la fuente («retirar» y «retiro» tienen raíces distintas). Ese monto no es una afirmación del banco: lo escribió el cliente.

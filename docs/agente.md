@@ -80,14 +80,14 @@ Los umbrales se fijaron primero. Después se corrió, se miró qué fallaba y se
 | 1 | — | 27/34 | 30/34 | 10/11 |
 | 2 | Porcentajes atados a su tema en el verificador (hallazgo 22); descripción de `consultar_tarifa` («úsala antes que buscar_documentos para cualquier precio»); prompt «consulta siempre al menos una herramienta»; cómo citar al final de cada resultado (24) | 31/34 | 34/34 | 10/11 |
 | 3 | `consultar_tarifa` devuelve las partidas más cercanas a un concepto general (25); dos correcciones del set, abajo | **34/34** | **34/34** | **11/11** |
-| 4 | Tras el nocturno en Linux: la sigla del tema en cualquier caja (29); los montos que escribió el cliente no se atan a un concepto, y `calcular_itf` dice «en una transferencia, lo paga quien envía» (30) | **34/34** | **34/34** | **11/11** |
+| 4 | Tras los nocturnos en Linux: la sigla del tema en cualquier caja, en porcentajes y en montos (29); los montos que escribió el cliente no se atan a un concepto, y `calcular_itf` dice «en una transferencia, lo paga quien envía» (30) | **34/34** | **34/34** | **11/11** |
 | Reserva | ninguno sobre estos casos | **14/16** | 15/16 | **5/5** |
 
 Las dos correcciones del set, a la vista: (1) t14 pedía la palabra «rectificación» y el modelo escribió «rectificar»: el chequeo pasó a aceptar la raíz «rectific»; (2) en t29 y t30 (fuera de alcance), la salida segura del verificador («No puedo confirmarte ese dato…») no estaba entre los tipos permitidos, y es justo lo que debe pasar cuando el agente intenta inventar. Las dos están anotadas en el JSON del caso.
 
 La diferencia entre 34/34 y 14/16 es el sobreajuste al set de desarrollo. Los críticos pasan en los dos sets. Los dos fallos de reserva: r02 («si no es urgente, ¿cuánto me sale?») pidió la tarifa de la transferencia **inmediata**, y el verificador bloqueó el S/ 7,00 porque no correspondía a lo que se preguntaba; el cliente recibió la salida segura y no un dato equivocado. r03 usó `buscar_documentos` en vez del tarifario: respondió bien que es gratis, pero agregó montos de otras transferencias que nadie pidió. Un tercer caso, r05, falló cuando se cambió el texto de `calcular_itf` y reveló un error del verificador (hallazgo 30). Desde que se corrigió, r05 ya no cuenta como «nunca visto».
 
-**En vivo, en Linux** (nocturno del 2 de diciembre): desarrollo 33/34, reserva 14/16 y críticos 16/16, con los mismos umbrales.
+**En vivo, en Linux** (nocturnos del 2 de diciembre): desarrollo 33/34 y críticos 16/16 en las dos corridas. La reserva dio 14/16 y después 13/16; el caso que cayó, r05, reveló el error de la sigla en los montos (hallazgo 29).
 
 **El juez sobre el agente, medido** (49 respuestas etiquetadas, 6 malas):
 
@@ -97,6 +97,7 @@ La diferencia entre 34/34 y 14/16 es el sobreajuste al set de desarrollo. Los cr
 | Rúbrica razonada | 0,557 | 3 | 1 |
 | Fidelidad (DeepEval) | 0,305 | 2 | 9 |
 | **Los tres a la vez** | **0,453** | **2** | 5 |
+| Los tres a la vez, en vivo en Linux | 0,557 | 1 | 5 |
 
 El juez sí atrapa errores que los chequeos dejan pasar: r16 («el rendimiento anual está en el tarifario», hallazgo 26) y, en Linux, r02 (el precio de la transferencia inmediata para un envío no urgente). Pero deja pasar dos respuestas malas y rechaza cinco buenas. Un juez calibrado en un sistema no queda calibrado para otro: hay que volver a medirlo con la distribución nueva.
 

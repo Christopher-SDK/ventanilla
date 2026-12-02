@@ -120,9 +120,11 @@ class Verificador:
         del_cliente = set(extraer_montos(ctx.pregunta))  # el monto que escribió el cliente no es una afirmación del banco
         hallazgos = []
         for oracion in re.split(r"(?<=[.!?\n])\s+", t):
+            # Las siglas («ITF») cuentan como concepto aunque tengan menos de cinco letras (nocturno, Linux: «El ITF de S/ 800 es S/ 0,00»)
+            dicho = _conceptos(oracion) | pregunta | set(re.findall(r"[a-z]+", normalizar(oracion + " " + ctx.pregunta)))
             for m in [m for m in extraer_montos(oracion) if m not in del_cliente]:
-                origen = [_conceptos(l) for l in lineas if m in extraer_montos(l)]
-                if origen and not any(o & (_conceptos(oracion) | pregunta) for o in origen):
+                origen = [_tema(l) for l in lineas if m in extraer_montos(l)]
+                if origen and not any(o & dicho for o in origen):
                     hallazgos.append(f"monto de otro concepto: {m}")
         return hallazgos
 

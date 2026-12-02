@@ -105,3 +105,12 @@ def test_el_monto_que_escribio_el_cliente_no_se_ata_a_un_concepto():
     fuente = "El ITF de una operación (transferencia, depósito o retiro) de S/ 800,00 es S/ 0,00."
     ctx = Contexto({80000, 0}, set(), {"itf"}, [], fuentes_texto=fuente, pregunta="Quiero retirar S/ 800 de mi cuenta, ¿cuánto ITF se descuenta?")
     assert Verificador().verificar("El ITF de S/ 800 es cero. [fuente: itf]", ctx).aprobado
+
+
+def test_la_sigla_del_concepto_ata_el_monto_aunque_tenga_tres_letras():
+    """Nocturno en Linux (r05): «El ITF de S/ 800 es S/ 0,00» se bloqueaba porque «ITF» no contaba como concepto."""
+    from ventanilla.dominio.verificador import Contexto, Verificador
+
+    fuente = "El ITF de una operación (transferencia, depósito o retiro) de S/ 800,00 es S/ 0,00."
+    ctx = Contexto({80000, 0}, set(), {"itf"}, [], fuentes_texto=fuente, pregunta="Quiero retirar S/ 800 de mi cuenta, ¿cuánto ITF se descuenta?")
+    assert Verificador().verificar("El ITF de S/ 800 es S/ 0,00. [fuente: itf]", ctx).aprobado
