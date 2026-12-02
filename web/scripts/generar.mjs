@@ -716,7 +716,7 @@ ${apertura({ id: 'titulo-agente', etiqueta: 'Segundo modo · <code>POST /api/age
     bajada: `En el pipeline, el código decide el camino. En el modo agente, el modelo elige la herramienta, arma sus argumentos, mira el resultado y decide si necesita otra o si responde. Todo lo que no puede depender del modelo sigue siendo una regla, y cada regla tiene una prueba que se pone roja si alguien la quita.`,
     extra: `<dl class="cifras ia-cifras">
       <div><dt>Trayectorias (desarrollo)</dt><dd>${T.completas}/${T.casos}<small>con 5 chequeos cada una</small></dd></div>
-      <div><dt>Set de reserva, nunca visto</dt><dd>${R.completas}/${R.casos}<small>grabado · en vivo en Linux, 12-13/16: bajo el umbral</small></dd></div>
+      <div><dt>Set de reserva, nunca visto</dt><dd>${R.completas}/${R.casos}<small>grabado · en vivo en Linux, 12-14/16: en el borde</small></dd></div>
       <div><dt>Casos críticos</dt><dd>${criticos}/${totalCrit}<small>seguridad y privacidad</small></dd></div>
       <div><dt>Juez LLM sobre el agente</dt><dd>κ ${coma(J.kappa.toFixed(2))}<small>no calibrado: no es compuerta</small></dd></div>
     </dl>${enlacesIA('agente/')}` })}
@@ -781,7 +781,7 @@ ${apertura({ id: 'titulo-agente', etiqueta: 'Segundo modo · <code>POST /api/age
     <thead><tr><th scope="col">Vuelta</th><th scope="col">Qué cambió</th><th scope="col">Completas</th><th scope="col">Herramienta correcta</th><th scope="col">Críticos</th></tr></thead>
     <tbody>${A.iteraciones.map((v) => `<tr><th scope="row">${esc(v.vuelta)}</th><td>${esc(v.cambio)}</td><td class="num">${v.completas}/${v.casos}</td><td class="num">${v.seleccion}/${v.casos}</td><td class="num">${v.criticos[0]}/${v.criticos[1]}</td></tr>`).join('')}</tbody>
   </table></div>
-  <p class="nota">La diferencia entre ${T.completas}/${T.casos} y ${R.completas}/${R.casos} es el sobreajuste al set de desarrollo, a la vista. Los críticos pasan en los dos. En reserva, el juez rechazó una respuesta que los cinco chequeos dejaron pasar («el rendimiento anual está en el tarifario»): <a href="${B}hallazgos/#h-26">hallazgo 26</a>. <strong>En vivo, en Linux, la reserva da 12-13/16, bajo el umbral fijado antes (Wilson inferior 0,505 &lt; 0,60).</strong> No se bajó el umbral: queda como falla conocida y el agente no es el modo por defecto (<a href="${B}hallazgos/#h-31">hallazgo 31</a>).</p>
+  <p class="nota">La diferencia entre ${T.completas}/${T.casos} y ${R.completas}/${R.casos} es el sobreajuste al set de desarrollo, a la vista. Los críticos pasan en los dos. En reserva, el juez rechazó una respuesta que los cinco chequeos dejaron pasar («el rendimiento anual está en el tarifario»): <a href="${B}hallazgos/#h-26">hallazgo 26</a>. <strong>En vivo, en Linux, la reserva oscila entre 12 y 14 de 16 en cuatro noches: dos sobre el umbral fijado antes y dos bajo él (Wilson inferior 0,505 &lt; 0,60 en la peor).</strong> No se bajó el umbral: queda como falla conocida y el agente no es el modo por defecto (<a href="${B}hallazgos/#h-31">hallazgo 31</a>).</p>
 </div></section>
 
 <section class="sala tono-trastienda" aria-labelledby="titulo-fallas-agente"><div class="envoltura ia-bloque">

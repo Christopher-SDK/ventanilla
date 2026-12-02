@@ -48,7 +48,7 @@ def test_calidad_de_las_trayectorias(corridas, metricas_agente):
 
 
 @pytest.mark.xfail(os.environ.get("VENTANILLA_MODO") == "vivo", strict=False,
-                   reason="hallazgo 31: en vivo (Linux) la reserva da 12-13/16, bajo el umbral fijado antes; no se baja el umbral")
+                   reason="hallazgo 31: en vivo (Linux) la reserva oscila entre 12 y 14 de 16, en el borde del umbral fijado antes; no se baja el umbral")
 def test_calidad_en_el_set_de_reserva(corridas, metricas_agente):
     """Los mismos umbrales en casos que el agente nunca vio mientras se ajustaba."""
     r = metricas_agente["reserva"] = resumen([corridas[c["id"]] for c in RESERVA])
