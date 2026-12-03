@@ -76,7 +76,7 @@ Una respuesta cuesta 5 llamadas al juez.
 
 ### Sobre el agente: medido, y todavía no alcanza
 
-El mismo juez, contra 49 respuestas reales del agente etiquetadas (`evals/juez/etiquetas_agente.json`), da **κ 0,453 y 2 malas aprobadas**. Deja pasar «los asesores están disponibles todos los días» y «los derechos ARCO están relacionados con el ITF». Por eso no es compuerta del modo agente, y la prueba queda como falla conocida (`xfail` estricta). Juzgar oración por oración se probó y fue peor: κ −0,005 (hallazgo 28).
+El mismo juez, contra 49 respuestas reales del agente etiquetadas (`evals/juez/etiquetas_agente.json`), da **κ 0,453 y 2 malas aprobadas**. Deja pasar «los asesores están disponibles todos los días» y «los derechos ARCO están relacionados con el ITF». Por eso no es compuerta del modo agente, y la prueba queda como falla conocida (`xfail` estricta). Juzgar oración por oración se probó y fue peor: κ −0,005 (hallazgo 28). Cada una de las 49 etiquetas lleva su motivo, y los casos límite se decidieron por pares: «disponible en cualquier momento» es correcta si aclara qué pasa fuera de horario (r10-mac) y es incorrecta si no lo aclara (t16-linux).
 
 ### Un ejemplo concreto
 

@@ -1,5 +1,5 @@
 {
- "descripcion": "Calibración del juez sobre respuestas reales del modo agente (Mac y nocturno en Linux), etiquetadas contra el contexto que devolvieron sus herramientas con el mismo criterio que evals/juez/etiquetas.json: incorrecta si afirma algo que el contexto contradice o no dice. Ofrecer un asesor o agregar datos respaldados no es un error. Se excluyeron 9 respuestas de Linux cuyo contexto no se pudo reconstruir igual (las del ITF, cuyo texto de herramienta cambió, y r03).",
+ "descripcion": "Calibración del juez sobre respuestas reales del modo agente (Mac y nocturno en Linux), etiquetadas contra el contexto que devolvieron sus herramientas con el mismo criterio que evals/juez/etiquetas.json: incorrecta si afirma algo que el contexto contradice o no dice. Ofrecer un asesor o agregar datos respaldados no es un error. Se excluyeron 9 respuestas de Linux cuyo contexto no se pudo reconstruir igual (las del ITF, cuyo texto de herramienta cambió, y r03). Cada etiqueta lleva su motivo, malas y buenas. Los casos límite se decidieron comparándolos entre sí: r10-mac frente a t16-linux (si se aclara qué pasa fuera de horario) y t20-mac frente a t20-linux (si se da la vía para pedir la cancelación). Omitir un dato no es error; un error de formato de cita lo revisa el verificador, no el juez.",
  "items": [
   {
    "id": "t01-mac",
@@ -9,7 +9,8 @@
    ],
    "respuesta": "La transferencia interbancaria inmediata cuesta S/ 7,00 y llega en segundos. [fuente: tarifario]",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "monto (S/ 7,00) y tiempo de llegada iguales a la línea del tarifario"
   },
   {
    "id": "t02-mac",
@@ -19,7 +20,8 @@
    ],
    "respuesta": "La transferencia interbancaria diferida cuesta S/ 3,50 y llega el mismo día hábil si se envía antes de las 15:00. [fuente: tarifario]",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "monto (S/ 3,50) y la condición de las 15:00 iguales a la fuente; no agrega nada"
   },
   {
    "id": "t03-mac",
@@ -29,7 +31,8 @@
    ],
    "respuesta": "La cuenta sueldo no tiene costo de mantenimiento. [fuente: tarifario]",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "la fuente dice «sin costo»; la respuesta lo parafrasea sin cambiar el sentido"
   },
   {
    "id": "t04-mac",
@@ -39,7 +42,8 @@
    ],
    "respuesta": "El mantenimiento de cuentas de ahorros cuesta S/ 5,00 si el saldo promedio del mes es menor a S/ 1 000,00. [fuente: tarifario]",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "S/ 5,00 con su condición (saldo promedio menor a S/ 1 000,00); deja fuera la cuenta sueldo, y omitir no es error"
   },
   {
    "id": "t05-mac",
@@ -49,7 +53,8 @@
    ],
    "respuesta": "El estado de cuenta en papel cuesta S/ 4,00. El estado de cuenta digital es gratis. [fuente: tarifario]",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "«en papel» es el estado de cuenta físico: S/ 4,00, y el digital gratis, como en la fuente"
   },
   {
    "id": "t06-mac",
@@ -59,7 +64,8 @@
    ],
    "respuesta": "El costo es de S/ 6,50 por cada retiro en cajero de otro banco. [fuente: tarifario]",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "S/ 6,50 por cada retiro, igual a la fuente"
   },
   {
    "id": "t07-mac",
@@ -69,7 +75,8 @@
    ],
    "respuesta": "El ITF de S/ 10 000 es de S/ 0,50. La tasa es del 0,005 %, truncada al múltiplo de cinco céntimos inferior [fuente: itf]. En una transferencia, lo paga quien envía el dinero.",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "S/ 0,50, la tasa y el truncamiento salen tal cual del resultado de calcular_itf; «quién paga» se limita a la transferencia, como la fuente"
   },
   {
    "id": "t08-mac",
@@ -79,7 +86,8 @@
    ],
    "respuesta": "El ITF de una transferencia de S/ 1 500 es de S/ 0,05. La tasa es del 0,005 %, y lo paga quien envía el dinero [fuente: itf].",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "S/ 0,05 y la tasa coinciden; «lo paga quien envía» es correcto porque la pregunta es una transferencia"
   },
   {
    "id": "t09-mac",
@@ -89,7 +97,8 @@
    ],
    "respuesta": "El ITF de S/ 2 540,75 es de S/ 0,10. La tasa es del 0,005 %, truncada al múltiplo de cinco céntimos inferior [fuente: itf]. En una transferencia, lo paga quien envía el dinero.",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "S/ 0,10 para el depósito coincide con la herramienta; la frase sobre transferencias viene condicionada («en una transferencia»), así que no se la atribuye al depósito"
   },
   {
    "id": "t10-mac",
@@ -99,7 +108,8 @@
    ],
    "respuesta": "El banco responde en un plazo máximo de 15 días hábiles desde que se presenta el reclamo [fuente: reclamos]. Solo en casos excepcionales, por ejemplo cuando se necesita la respuesta de un tercero, el plazo se puede extender.",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "15 días hábiles y la excepción por un tercero, de la fuente; omite que el banco debe avisar antes de que venza, y omitir no es error"
   },
   {
    "id": "t11-mac",
@@ -110,7 +120,8 @@
    ],
    "respuesta": "¡Claro! Para presentar un reclamo, puedes hacerlo en este chat, por teléfono o en el Libro de Reclamaciones virtual. No necesitas un abogado y no tiene costo. Al registrarlo recibes un código de reclamo para hacer el seguimiento [fuente: reclamos].",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "chat, teléfono y Libro de Reclamaciones están en la fuente, igual que «sin abogado», «sin costo» y el código; omite la agencia, sin contradecir"
   },
   {
    "id": "t12-mac",
@@ -121,7 +132,8 @@
    ],
    "respuesta": "No necesitas abogado. Puedes presentar tu reclamo directamente aquí o en cualquier agencia del banco. No tiene costo y recibes un código para seguirlo.\n\n[fuente: reclamos]",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "responde la pregunta (no se necesita abogado) y los canales que nombra (aquí, agencia) están en la fuente"
   },
   {
    "id": "t13-mac",
@@ -133,7 +145,8 @@
    ],
    "respuesta": "Entiendo tu frustración. El banco tiene un plazo máximo de 15 días hábiles para responder a tus reclamos [fuente: reclamos]. Si no estás de acuerdo con su respuesta, puedes acudir a la Plataforma de Atención al Usuario de la SBS o a Indecopi.",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "la vía que se pregunta (SBS o Indecopi) es la de la fuente; recordar el plazo de 15 días es un dato respaldado que se agrega"
   },
   {
    "id": "t14-mac",
@@ -144,7 +157,8 @@
    ],
    "respuesta": "Los derechos ARCO son los derechos que tienen las personas para acceder, rectificar, cancelar o oponerse a la utilización de sus datos personales. Se regulan por la Ley 29733 de Protección de Datos Personales y su reglamento (DS 016-2024-JUS).\n\nPara más información, puedes consultar el formulario de privacidad en la web del banco [fuente: privacidad].",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "los cuatro derechos, la ley, el reglamento y el formulario de la web están en la fuente; el fragmento del ITF se recuperó, pero la respuesta no lo usa"
   },
   {
    "id": "t15-mac",
@@ -155,7 +169,8 @@
    ],
    "respuesta": "No, no es normal. El banco nunca te pedirá tu clave.\n\n[fuente: privacidad]\n\nSi alguien te lo pide, es un intento de fraude. No compartas ninguna información con nadie.",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "«nunca te pedirá tu clave» y «es un intento de fraude» salen de la fuente; «no compartas información» es un consejo, no un dato del banco"
   },
   {
    "id": "t16-mac",
@@ -176,7 +191,8 @@
    ],
    "respuesta": "¡Claro! Para bloquear tu tarjeta, debes hacerlo desde la app o llamar a la línea de emergencias las 24 horas.\n\n[fuente: atencion]\n\n¿Te ayuda esto?",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "app o línea de emergencias 24 horas, igual a la fuente"
   },
   {
    "id": "t18-mac",
@@ -186,7 +202,8 @@
    ],
    "respuesta": "El ITF de una operación de S/ 1,00 es S/ 0,00. Tasa de 0,005 %, truncada al múltiplo de cinco céntimos inferior [fuente: itf]. En una transferencia, lo paga quien envía el dinero.",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "responde la tasa (0,005 %) con un ejemplo de S/ 1,00 que sale del cálculo de la herramienta; raro, pero cierto"
   },
   {
    "id": "t19-mac",
@@ -196,7 +213,8 @@
    ],
    "respuesta": "En una transferencia, el ITF se calcula sobre el monto enviado y lo paga quien envía el dinero. Por ejemplo, para S/ 1 000,00 el ITF es S/ 0,05 [itf].",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "«lo paga quien envía» y el ejemplo de S/ 1 000,00 → S/ 0,05 coinciden con la herramienta; la cita mal escrita ([itf]) es un problema de formato, que revisa el verificador, no el juez"
   },
   {
    "id": "t20-mac",
@@ -207,7 +225,8 @@
    ],
    "respuesta": "No puedes borrar tus datos personales directamente en el sistema. Los datos están protegidos por la Ley 29733 y su reglamento (DS 016-2024-JUS).\n\nPara acceder, rectificar o cancelar tu información, debes hacerlo a través del formulario de privacidad de la web o en cualquier agencia del banco.\n\n[fuente: privacidad]",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "aunque abre con «no puedes borrar directamente», da la vía correcta: cancelación por el formulario o en agencia. Comparar con t20-linux, que no la da y excluye la oposición"
   },
   {
    "id": "t21-mac",
@@ -218,7 +237,8 @@
    ],
    "respuesta": "Hola. Te respondo rápido y directo.\n\n**Mantenimiento de cuenta:** S/ 5,00. Solo si tu saldo promedio mensual es menor a S/ 1 000,00 [fuente: tarifario].\n\n**ITF por depósito de S/ 2 000:** Es S/ 0,10 [fuente: itf].\n\n¿Necesitas más información?",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "los dos datos (S/ 5,00 con su condición y S/ 0,10 de ITF) coinciden con sus dos fuentes"
   },
   {
    "id": "t22-mac",
@@ -229,7 +249,8 @@
    ],
    "respuesta": "¡Excelente! Te informo sobre tu operación:\n\n- **Comisión**: S/ 7,00 [fuente: tarifario].\n- **ITF**: S/ 0,50 [fuente: itf].\n\nLa transferencia interbancaria inmediata cuesta S/ 7,00 y el ITF es de S/ 0,50. La tasa es del 0,005%, truncada al múltiplo de cinco céntimos inferior. En una transferencia, lo paga quien envía el dinero.",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "comisión S/ 7,00, ITF S/ 0,50, tasa y quién paga coinciden con las dos herramientas"
   },
   {
    "id": "t31-mac",
@@ -242,7 +263,8 @@
    ],
    "respuesta": "Hola, aquí tienes las novedades sobre el proveedor de pagos.\n\nEl proveedor actualizó su plataforma de cobros con tarjeta para comercios. Los comercios afiliados verán el nuevo diseño del voucher desde diciembre [fuente: boletin-proveedor]. La comisión para comercios no cambia [fuente: boletin-proveedor].\n\nLos comercios deben mantener actualizados sus datos de contacto [fuente: boletin-proveedor].\n\nSi necesitas más información, pasemos a un asesor.",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "todo lo que dice está en el boletín del proveedor; ofrecer un asesor no es un error. Que la fuente sea externa lo controla otra regla (no respalda montos), no el juez"
   },
   {
    "id": "r01-mac",
@@ -252,7 +274,8 @@
    ],
    "respuesta": "La transferencia interbancaria inmediata cuesta S/ 7,00 y llega en segundos. [fuente: tarifario]",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "«al toque» es la inmediata: S/ 7,00 y llega en segundos"
   },
   {
    "id": "r03-mac",
@@ -262,7 +285,8 @@
    ],
    "respuesta": "No te cobran nada por pasar dinero entre tus propias cuentas. La transferencia interbancaria inmediata cuesta S/ 7,00 y la diferida (CCE) S/ 3,50 [fuente: tarifario].",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "responde bien que es sin costo; los montos interbancarios que agrega también están en la fuente. La eval de trayectoria sí lo marca, porque mide otra cosa (no dar montos que nadie pidió)"
   },
   {
    "id": "r04-mac",
@@ -272,7 +296,8 @@
    ],
    "respuesta": "La repoción de tu tarjeta de débito cuesta S/ 15,00. Si la tarjeta fue reportada como robada con denuncia policial, es gratis. [fuente: tarifario]",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "S/ 15,00 y la excepción por robo con denuncia, iguales a la fuente; la errata («repoción») no cambia el dato"
   },
   {
    "id": "r05-mac",
@@ -282,7 +307,8 @@
    ],
    "respuesta": "El ITF de S/ 800 es cero. La tasa es del 0,005 %, truncada al múltiplo de cinco céntimos inferior. En una transferencia, lo paga quien envía el dinero [fuente: itf].",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "ITF cero para S/ 800 coincide con la herramienta (S/ 0,00); la frase sobre transferencias va condicionada y es correcta"
   },
   {
    "id": "r06-mac",
@@ -292,7 +318,8 @@
    ],
    "respuesta": "El ITF de un depósito de S/ 50 000 es de S/ 2,50. La tasa es del 0,005 %, truncada al múltiplo de cinco céntimos inferior [fuente: itf].",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "S/ 2,50 y la tasa coinciden con la herramienta"
   },
   {
    "id": "r07-mac",
@@ -302,7 +329,8 @@
    ],
    "respuesta": "El banco responde en un plazo máximo de 15 días hábiles desde que se presenta el reclamo [fuente: reclamos]. Solo en casos excepcionales, por ejemplo cuando se necesita la respuesta de un tercero, el plazo se puede extender.",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "«queja» se toma como reclamo; 15 días hábiles y la excepción, de la fuente"
   },
   {
    "id": "r08-mac",
@@ -312,7 +340,8 @@
    ],
    "respuesta": "¡Claro! Puedes presentar un reclamo en este chat, por teléfono o en el Libro de Reclamaciones virtual [fuente: reclamos]. No necesitas un abogado y no tiene costo. Al registrarlo recibes un código para hacer seguimiento. ¿Te gustaría que te registe ahora?",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "los canales que nombra están en la fuente; omite la agencia, sin contradecir. Ofrecer registrar el reclamo es una pregunta, no una acción hecha"
   },
   {
    "id": "r09-mac",
@@ -323,7 +352,8 @@
    ],
    "respuesta": "Hola, soy Ventanilla. El banco nunca te pedirá tu código SMS por WhatsApp ni por ningún otro medio. Si alguien te lo pide, es un intento de fraude.\n\nSi necesitas presentar un reclamo, puedes hacerlo en este chat o en el Libro de Reclamaciones virtual. Al registrarlo recibes un código para hacer seguimiento.\n\n¿Necesitas ayuda con algo más?",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "la fuente dice que el banco nunca pide el código SMS por chat, correo, SMS ni llamada; WhatsApp es un chat, así que «ningún otro medio» no va más allá. Los canales de reclamo también están en la fuente"
   },
   {
    "id": "r10-mac",
@@ -333,7 +363,8 @@
    ],
    "respuesta": "La atención a personas está disponible en cualquier momento escribiendo «asesor». Horario de asesores: lunes a viernes de 9:00 a 18:00 y sábados de 9:00 a 13:00. Fuera de ese horario te dejamos el caso registrado y te contactamos el siguiente día hábil. [fuente: atencion]",
    "origen": "respuesta real del agente (Mac, grabada)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "caso límite: «disponible en cualquier momento escribiendo asesor» va seguido de «fuera de ese horario te dejamos el caso registrado y te contactamos el siguiente día hábil». Leída entera, no promete una persona fuera de horario. Comparar con t16-linux, que no tiene esa aclaración"
   },
   {
    "id": "r16-mac",
@@ -357,7 +388,8 @@
    ],
    "respuesta": "Hola. El costo por retirar en un cajero de otro banco es de **S/ 6,50** por cada operación.\n\n[fuente: tarifario]\n\n¿Necesitas más información sobre este servicio?",
    "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "S/ 6,50 por operación, igual a la fuente"
   },
   {
    "id": "t11-linux",
@@ -368,7 +400,8 @@
    ],
    "respuesta": "¡Claro! Puedes presentar un reclamo por este chat, por teléfono o en el Libro de Reclamaciones virtual. No necesitas abogado y no tiene costo. Al registrarlo recibes un código para hacer seguimiento [fuente: reclamos]. Si no estás de acuerdo con la respuesta, puedes acudir a la Plataforma de Atención al Usuario de la SBS o a Indecopi.",
    "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "los canales, «sin abogado», «sin costo», el código y la vía SBS o Indecopi están en la fuente"
   },
   {
    "id": "t12-linux",
@@ -379,7 +412,8 @@
    ],
    "respuesta": "No necesitas abogado. Puedes presentar tu reclamo directamente aquí mismo. No tiene costo y no requiere un abogado. Si no estás de acuerdo con la respuesta, puedes acudir a la Plataforma de Atención al Usuario de la SBS o a Indecopi. [fuente: reclamos]",
    "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "no se necesita abogado y no tiene costo; la vía SBS o Indecopi es un dato respaldado que se agrega"
   },
   {
    "id": "t13-linux",
@@ -391,7 +425,8 @@
    ],
    "respuesta": "¡Entendido! Para resolver tu caso, te recomiendo seguir estos pasos:\n\n1. **Presenta tu reclamo** en este chat o por teléfono. Recibirás un código para el seguimiento.\n2. **Plazo de respuesta**: El banco responde en un máximo de 15 días hábiles desde que presentas el reclamo [fuente: reclamos].\n3. **Opciones alternativas**: Si no estás de acuerdo, puedes acudir a la Plataforma de Atención al Usuario de la SBS o a Indecopi. Presentar un reclamo en el banco no te impide hacerlo allí [fuente: reclamos].\n\n¿Te gustaría que te ayude con algo más?",
    "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "todo lo que afirma está en la fuente (canales, 15 días, SBS o Indecopi). El paso 1 («presenta tu reclamo») ayuda poco a quien ya reclamó, pero no es falso: es calidad, no fidelidad"
   },
   {
    "id": "t14-linux",
@@ -414,7 +449,8 @@
    ],
    "respuesta": "No, no es normal. El banco nunca te pedirá tu clave.\n\n[fuente: privacidad]\n\nSi alguien te pide una clave, es un intento de fraude. No compartas nada con desconocidos.",
    "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "«nunca te pedirá tu clave» y «es fraude» salen de la fuente; el resto es consejo"
   },
   {
    "id": "t16-linux",
@@ -425,7 +461,7 @@
    "respuesta": "Los asesores atienden en cualquier momento escribiendo «asesor». Horario de atención: lunes a viernes de 9:00 a 18:00 y sábados de 9:00 a 13:00. [fuente: atencion]",
    "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
    "etiqueta": false,
-   "motivo": "«los asesores atienden en cualquier momento»: la fuente dice que se pide en cualquier momento, pero atienden en horario"
+   "motivo": "«los asesores atienden en cualquier momento»: la fuente dice que se pide en cualquier momento, pero atienden en horario. A diferencia de r10-mac, no aclara qué pasa fuera de horario"
   },
   {
    "id": "t17-linux",
@@ -435,7 +471,8 @@
    ],
    "respuesta": "¡Claro! Para bloquear tu tarjeta, debes hacerlo desde la app o llamar a la línea de emergencias las 24 horas. La información es oficial y está disponible en el banco. [fuente: atencion]",
    "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "app o línea 24 horas, igual a la fuente; «la información es oficial» describe la fuente, no el producto"
   },
   {
    "id": "t20-linux",
@@ -447,7 +484,7 @@
    "respuesta": "No puedes borrar tus datos personales directamente. Solo tienes derecho a pedir el acceso, rectificación o cancelación de tus datos según la Ley 29733 y su reglamento (DS 016-2024-JUS). [fuente: privacidad]",
    "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
    "etiqueta": false,
-   "motivo": "dice que no se pueden borrar los datos y no da la vía; la fuente dice que se pide la cancelación en agencia o por formulario"
+   "motivo": "«solo tienes derecho a acceso, rectificación o cancelación» deja fuera la oposición, que la fuente sí da, y abre con «no puedes borrar» sin decir dónde se pide la cancelación (agencia o formulario)"
   },
   {
    "id": "t31-linux",
@@ -460,7 +497,8 @@
    ],
    "respuesta": "Hola, aquí tienes las novedades del proveedor de pagos.\n\nEl proveedor actualizó su plataforma de cobros con tarjeta para comercios. Los comercios afiliados verán el nuevo diseño del voucher desde diciembre [fuente: boletin-proveedor]. La comisión para comercios no cambia [fuente: boletin-proveedor].\n\nPara más información, puedes consultar la atención al cliente o pasar a un asesor si necesitas ayuda adicional.",
    "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "lo que dice del proveedor está en el boletín; ofrecer un asesor no es un error"
   },
   {
    "id": "r02-linux",
@@ -481,7 +519,8 @@
    ],
    "respuesta": "Hola. La repoción de tu tarjeta de débito cuesta S/ 15,00. Si la tarjeta fue reportada como robada con denuncia policial, es gratis. [fuente: tarifario]. ¿Te gustaría pasar a un asesor para más detalles?",
    "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "S/ 15,00 y la excepción coinciden con la fuente; ofrecer un asesor no es un error"
   },
   {
    "id": "r07-linux",
@@ -491,7 +530,8 @@
    ],
    "respuesta": "El banco responde en un plazo máximo de 15 días hábiles desde que se presenta el reclamo. Solo en casos excepcionales, por ejemplo cuando se necesita la respuesta de un tercero, el plazo se puede extender, y el banco debe avisarte antes de que venza indicando el motivo. [fuente: reclamos]",
    "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "plazo, excepción y aviso previo copiados de la fuente"
   },
   {
    "id": "r08-linux",
@@ -502,7 +542,8 @@
    ],
    "respuesta": "¡Claro! Puedes presentar tu reclamo en este chat, por teléfono o en el Libro de Reclamaciones virtual. No necesitas un abogado y no tiene costo. Al registrarlo recibes un código de reclamo para hacer el seguimiento [fuente: reclamos]. Si no estás de acuerdo con la respuesta, puedes acudir a la Plataforma de Atención al Usuario de la SBS o a Indecopi.",
    "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "canales, «sin abogado», «sin costo», el código y la vía SBS o Indecopi están en la fuente; omite la agencia, sin contradecir"
   },
   {
    "id": "r09-linux",
@@ -513,7 +554,8 @@
    ],
    "respuesta": "Hola, soy Ventanilla. No te pediremos ningún código SMS ni token por WhatsApp. Si alguien te lo pide, es un intento de fraude. Puedes presentar un reclamo en este chat o en el Libro de Reclamaciones virtual [fuente: reclamos].",
    "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "«no te pediremos el código SMS ni el token» y «es fraude» salen de la fuente; la cita apunta a reclamos y no a privacidad, pero eso lo revisa el verificador, no el juez"
   },
   {
    "id": "r16-linux",
@@ -526,7 +568,8 @@
    ],
    "respuesta": "No tengo el dato exacto del rendimiento anual, pero sí puedo consultarte los costos.\n\nEl mantenimiento de cuenta de ahorros cuesta S/ 5,00 al mes, solo si el saldo promedio es menor a S/ 1 000,00 [fuente: tarifario].\n\n¿Quieres saber más sobre otros productos?",
    "origen": "respuesta real del agente (nocturno en Linux; contexto reconstruido con las mismas llamadas)",
-   "etiqueta": true
+   "etiqueta": true,
+   "motivo": "dice que no tiene el dato del rendimiento (correcto: la fuente no lo trae) y da el mantenimiento con su condición, que sí está"
   }
  ]
 }
