@@ -95,12 +95,12 @@ const ancho = (t) => Math.max(...t.replace(/<[^>]+>/g, '').split(/\s+/).map((p) 
 
 // Rótulo de la persiana según la página de destino («Ventanilla N» con el dato real)
 const ROTULOS = {
-  '': `Ventanilla · ${DETECTADAS + MATRIZ.detectadas_agente}/${TOTAL_F + MATRIZ.total_agente}`,
-  'hallazgos/': `Ventanilla · ${HALLAZGOS.length} hallazgos`,
-  'agente/': 'Ventanilla · agente',
-  'evaluaciones/': 'Ventanilla · evaluaciones',
-  'arquitectura/': 'Ventanilla · arquitectura',
-  ...Object.fromEntries(FALLAS.map((f) => [`falla/${f.slug}/`, `Ventanilla ${f.n}`])),
+  '': `${DETECTADAS + MATRIZ.detectadas_agente}/${TOTAL_F + MATRIZ.total_agente} detectadas`,
+  'hallazgos/': `${HALLAZGOS.length} hallazgos`,
+  'agente/': 'Agente',
+  'evaluaciones/': 'Evaluaciones',
+  'arquitectura/': 'Arquitectura',
+  ...Object.fromEntries(FALLAS.map((f) => [`falla/${f.slug}/`, `Falla ${f.n}`])),
 };
 
 function cabeza({ titulo, descripcion, ruta, ld, cuerpo = '' }) {
@@ -177,7 +177,7 @@ function cabeza({ titulo, descripcion, ruta, ld, cuerpo = '' }) {
 </head>
 <body class="${cuerpo}">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<div class="persiana" aria-hidden="true">${LAMAS}<p class="persiana__rotulo">${esc(ROTULOS[ruta] || 'Ventanilla')}</p></div>
+<div class="persiana" aria-hidden="true"><div class="persiana__placa"><p class="persiana__ante">Pasando a la ventanilla</p><p class="persiana__rotulo">${esc(ROTULOS[ruta] || 'Inicio')}</p><span class="persiana__regla"></span></div></div>
 <header class="cab">
   <div class="envoltura cab__fila">
     <a class="marca" href="${B}" aria-label="Ventanilla, inicio">${ICONO}<span>Ventanilla</span></a>

@@ -23,6 +23,10 @@ function pintarTema() {
 }
 botonTema?.addEventListener('click', () => { raiz.dataset.theme = oscuro() ? 'light' : 'dark'; guardar('ventanilla-tema', raiz.dataset.theme); pintarTema(); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', pintarTema);
+// El tema guardado manda también en otra pestaña abierta y en la página que vuelve desde la caché de «atrás»
+const temaGuardado = () => { const t = leerLS('ventanilla-tema'); if (t) raiz.dataset.theme = t; pintarTema(); };
+addEventListener('storage', (e) => { if (e.key === 'ventanilla-tema') temaGuardado(); });
+addEventListener('pageshow', (e) => { if (e.persisted) temaGuardado(); });
 pintarTema();
 
 // ---------------------------------------------------------------- scroll suave (solo rueda; el táctil queda nativo)
@@ -67,16 +71,23 @@ document.addEventListener('click', (e) => {
   // El rótulo de la persiana ya dice adónde vas (no cambia en seco bajo la persiana cerrada)
   const base = new URL(document.querySelector('.marca').href).pathname;
   const destino = url.pathname.startsWith(base) ? url.pathname.slice(base.length) : '';
-  persiana.querySelector('.persiana__rotulo').textContent = ROTULOS[destino] ?? 'Ventanilla';
+  persiana.querySelector('.persiana__rotulo').textContent = ROTULOS[destino] ?? 'Inicio';
   persiana.classList.add('cubre');
   setTimeout(() => { location.href = url.href; }, 470);
 });
 
 // ---------------------------------------------------------------- menú en móvil: se cierra al elegir o con Escape
 const menu = document.querySelector('.menu-movil');
+// Con el menú abierto, lo de atrás no se mueve (Lenis maneja la rueda por su cuenta y no respeta overflow)
+// Al pulsar «Menú» el foco no salta a la cabecera fija: con el scroll-padding, el navegador subía la página cientos de píxeles
+menu?.querySelector('summary').addEventListener('mousedown', (e) => e.preventDefault());
+menu?.addEventListener('toggle', () => (menu.open ? lenis?.stop() : lenis?.start()));
 menu?.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
-document.addEventListener('pointerdown', (e) => { if (menu?.open && !menu.contains(e.target)) menu.open = false; });
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+// Cierra con un toque fuera (click, no pointerdown: arrastrar no debe cerrarlo y dejar correr la página de atrás)
+document.addEventListener('click', (e) => { if (menu?.open && !menu.contains(e.target)) menu.open = false; });
+// iOS a veces ignora overflow:hidden: con el menú abierto, arrastrar fuera del panel no desplaza nada
+document.addEventListener('touchmove', (e) => { if (menu?.open && !e.target.closest('.menu-movil__panel')) e.preventDefault(); }, { passive: false });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary').focus({ preventScroll: true }); } });
 
 // ---------------------------------------------------------------- entradas al ver
 export function observar(selector, alVer, margen = '0px 0px -8% 0px') {

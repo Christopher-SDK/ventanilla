@@ -221,11 +221,20 @@ with sync_playwright() as p:
     check('la pausa detiene solo su video', estados == [True, False, False], str(estados))
 
     # 8 · tema claro/oscuro recordado
-    pm = b.new_page(viewport={'width': 1280, 'height': 800}, color_scheme='light')
+    ctx_tema = b.new_context(viewport={'width': 1280, 'height': 800}, color_scheme='light')
+    pm = ctx_tema.new_page()
     pm.goto(U + '/')
     pm.locator('#tema').click()
     pm.reload(); pm.wait_for_timeout(300)
     check('el tema oscuro se recuerda', pm.evaluate("document.documentElement.dataset.theme") == 'dark')
+    # Otra pestaña que ya estaba abierta y una página que vuelve desde la caché de «atrás» siguen el tema guardado
+    po = ctx_tema.new_page(); po.goto(U + '/agente/'); po.wait_for_timeout(300)
+    pm.locator('#tema').click(); pm.wait_for_timeout(300)
+    check('el tema cambiado en otra pestaña se aplica', po.evaluate("document.documentElement.dataset.theme") == 'light'
+          and po.get_attribute('#tema', 'aria-pressed') == 'false')
+    po.evaluate("document.documentElement.dataset.theme = 'light'; localStorage.setItem('ventanilla-tema', 'dark'); dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}))")
+    check('al volver desde la caché manda el tema guardado', po.evaluate("document.documentElement.dataset.theme") == 'dark'
+          and po.get_attribute('#tema', 'aria-pressed') == 'true')
 
     # 9 · fichas: comandos, vecinas y el nombre que viaja
     pfi = b.new_page(viewport={'width': 1440, 'height': 900})
@@ -250,6 +259,32 @@ with sync_playwright() as p:
     pp.wait_for_timeout(1800)
     tapada = pp.evaluate("document.documentElement.classList.contains('llegando') || getComputedStyle(document.querySelector('.persiana')).visibility === 'visible'")
     check('la persiana sube después de navegar', not tapada)
+
+    # 10b · el rótulo de la persiana cabe entero (antes se cortaba a la derecha y las lamas lo cruzaban)
+    for w, h in [(1440, 900), (1152, 988), (360, 740)]:
+        pr = b.new_page(viewport={'width': w, 'height': h})
+        pr.goto(U + '/hallazgos/'); pr.wait_for_timeout(400)
+        pr.evaluate("document.querySelector('.persiana__rotulo').textContent = JSON.parse(document.getElementById('rotulos').textContent)['evaluaciones/']; document.querySelector('.persiana').classList.add('cubre')")
+        pr.wait_for_timeout(700)
+        izq, der = pr.evaluate("(() => { const r = document.querySelector('.persiana__rotulo').getBoundingClientRect(); return [r.left, r.right]; })()")
+        check(f'el rótulo de la persiana cabe entero a {w} px', izq >= 0 and der <= w, f'{izq:.0f}–{der:.0f}')
+        pr.close()
+
+    # 10c · con el menú abierto, la página de atrás no se mueve (rueda con Lenis) y al cerrarlo vuelve a moverse
+    pmn = b.new_page(viewport={'width': 1000, 'height': 800})
+    pmn.goto(U + '/'); pmn.wait_for_timeout(800)
+    pmn.mouse.move(500, 400); pmn.mouse.wheel(0, 600); pmn.wait_for_timeout(1500)
+    y0 = pmn.evaluate('scrollY')
+    bb = pmn.locator('.menu-movil summary').bounding_box(); pmn.mouse.click(bb['x'] + 20, bb['y'] + 20); pmn.wait_for_timeout(400)
+    y_abrir = pmn.evaluate('scrollY')
+    pmn.mouse.move(500, 700)
+    for _ in range(6): pmn.mouse.wheel(0, 400); pmn.wait_for_timeout(60)
+    pmn.wait_for_timeout(800); y1 = pmn.evaluate('scrollY')
+    check('abrir el menú no hace saltar la página', y_abrir == y0, f'{y0} → {y_abrir}')
+    check('con el menú abierto la rueda no mueve lo de atrás', y1 == y0, f'{y0} → {y1}')
+    pmn.keyboard.press('Escape'); pmn.wait_for_timeout(300)
+    pmn.mouse.wheel(0, 400); pmn.wait_for_timeout(900)
+    check('al cerrar el menú la rueda vuelve a mover', pmn.evaluate('scrollY') > y1, str(pmn.evaluate('scrollY')))
 
     # 11 · hallazgos: los 15, con sus tablas
     ph = b.new_page(viewport={'width': 1280, 'height': 900})

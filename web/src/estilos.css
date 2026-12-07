@@ -74,7 +74,7 @@ section.sala { padding-block: clamp(72px, 12vh, 140px); }
 .boton-tema svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .menu-movil { display: none; position: relative; }
 @media (pointer: coarse) { .chip { min-height: 44px; } }
-html:has(.menu-movil[open]) { overflow: hidden; }
+html:has(.menu-movil[open]), html:has(.menu-movil[open]) body { overflow: hidden; overscroll-behavior: none; }
 .marca { min-height: 44px; }
 .indice-hallazgos { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 24px; }
 .indice-hallazgos a { min-width: 44px; min-height: 44px; display: grid; place-items: center; border: 1px solid var(--linea); border-radius: 6px; color: var(--texto); text-decoration: none; font: 700 18px/1 var(--sans); font-stretch: 75%; font-variant-numeric: tabular-nums; transition: border-color .2s var(--entrar), background-color .2s var(--entrar); }
@@ -438,11 +438,21 @@ section.ficha__apertura--clara { background: var(--fondo); color: var(--texto); 
 .persiana-chica.baja { clip-path: inset(0); transition: clip-path .42s var(--cubrir); }
 .persiana-chica.sube { clip-path: inset(0 0 100% 0); transition: clip-path .38s var(--cubrir); }
 .persiana-chica--baja { clip-path: inset(0 0 30% 0); }
-.persiana { position: fixed; inset: 0; z-index: 100; visibility: hidden; display: flex; flex-direction: column; gap: 2px; pointer-events: none; clip-path: inset(0 0 100% 0); background: var(--fondo); }
-.persiana span { flex: 1; background: var(--lama); }
-.persiana__rotulo { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; font-weight: 800; font-stretch: 68%; font-size: clamp(36px, 8vw, 120px); letter-spacing: -.03em; color: var(--fondo); }
+.persiana { position: fixed; inset: 0; z-index: 100; visibility: hidden; display: grid; place-items: center; padding: var(--g); pointer-events: none; clip-path: inset(0 0 100% 0); background: #16181d; color: #f6f7f9; }
+[data-theme="dark"] .persiana { background: #1c2028; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .persiana { background: #1c2028; } }
+.persiana__placa { display: grid; justify-items: start; gap: 14px; max-width: min(100%, 1100px); }
+.persiana__ante { margin: 0; font: 500 clamp(12px, 1.2vw, 15px)/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #9aa3b2; }
+.persiana__rotulo { margin: 0; font-weight: 800; font-stretch: 68%; font-size: clamp(44px, min(14vw, 17vh), 156px); line-height: .9; letter-spacing: -.02em; overflow-wrap: anywhere; text-wrap: balance; }
+.persiana__regla { width: 100%; height: 3px; background: #7fb4ff; transform: scaleX(0); transform-origin: left; }
+.persiana__ante, .persiana__rotulo { opacity: 0; transform: translateY(18px); }
 .persiana.cubre { visibility: visible; clip-path: inset(0); transition: clip-path .42s var(--cubrir); }
+.persiana.cubre :is(.persiana__ante, .persiana__rotulo) { opacity: 1; transform: none; transition: opacity .3s var(--entrar) .14s, transform .45s var(--entrar) .14s; }
+.persiana.cubre .persiana__rotulo { transition-delay: .2s; }
+.persiana.cubre .persiana__regla { transform: none; transition: transform .5s var(--cubrir) .12s; }
+html.llegando .persiana :is(.persiana__ante, .persiana__rotulo, .persiana__regla) { opacity: 1; transform: none; }
 .persiana.descubre { visibility: visible; clip-path: inset(0 0 100% 0); transition: clip-path .38s var(--cubrir); }
+.persiana.descubre :is(.persiana__ante, .persiana__rotulo, .persiana__regla) { opacity: 1; transform: none; }
 
 /* View Transitions: nunca un fundido. La página nueva entra con la persiana; al volver, al revés. El nombre de la falla viaja. */
 ::view-transition-old(root) { animation: none; }
